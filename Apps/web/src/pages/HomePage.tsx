@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -56,6 +56,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const [activeSlide, setActiveSlide] = useState(0)
+  const [galleryPaused, setGalleryPaused] = useState(false)
   const dragStartX = useRef<number | null>(null)
 
   const today = useMemo(() => new Date(), [])
@@ -86,6 +87,14 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const totalSlides = ARENA_GALLERY_SLIDES.length
   const currentSlideObj = ARENA_GALLERY_SLIDES[activeSlide]
+
+  useEffect(() => {
+    if (galleryPaused) return
+    const timer = window.setInterval(() => {
+      setActiveSlide((i) => (i + 1) % totalSlides)
+    }, 3600)
+    return () => window.clearInterval(timer)
+  }, [galleryPaused, totalSlides])
 
   const prevSlide = () => setActiveSlide((i) => (i - 1 + totalSlides) % totalSlides)
   const nextSlide = () => setActiveSlide((i) => (i + 1) % totalSlides)
@@ -214,10 +223,10 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div
-              onClick={() => onNavigate('verifikasi')}
+              onClick={() => onNavigate('booking')}
               role="button"
               tabIndex={0}
-              onKeyDown={(e) => e.key === 'Enter' && onNavigate('verifikasi')}
+              onKeyDown={(e) => e.key === 'Enter' && onNavigate('booking')}
               className="w-full max-w-[275px] cursor-pointer overflow-hidden rounded-xl border border-white/80 bg-white p-2.5 text-left text-[#111318] shadow-[0_24px_48px_-14px_rgba(8,36,86,0.32)] transition duration-300 hover:z-30 hover:scale-[1.03] sm:-ml-4"
               style={{
                 transform: `rotate(4deg) translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.4}px, 0)`,
@@ -234,9 +243,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </span>
               </div>
               <div className="px-1.5 pt-2.5 pb-1">
-                <p className="text-xs font-extrabold text-[#111318]">Verifikasi Petugas GOR</p>
+                <p className="text-xs font-extrabold text-[#111318]">Check-In QR 15 Menit</p>
                 <p className="mt-0.5 text-[11px] text-[#5B6475]">
-                  Scan QR di lokasi untuk memulai &amp; menyelesaikan billing sesi.
+                  Tunjukkan QR tiket Anda ke petugas lapangan untuk mulai bermain.
                 </p>
               </div>
             </div>
@@ -305,16 +314,23 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
-          {/* 3D Curved Carousel (crisp rounded-xl frames) */}
+          {/* 3D Curved Carousel (crisp rounded-xl frames, auto-sliding with pause on hover) */}
           <div
             className="stage-perspective relative mx-auto mt-10 h-[340px] w-full select-none sm:h-[390px]"
-            onPointerDown={(e) => (dragStartX.current = e.clientX)}
+            onMouseEnter={() => setGalleryPaused(true)}
+            onMouseLeave={() => setGalleryPaused(false)}
+            onPointerDown={(e) => {
+              setGalleryPaused(true)
+              dragStartX.current = e.clientX
+            }}
             onPointerUp={(e) => {
-              if (dragStartX.current === null) return
-              const delta = e.clientX - dragStartX.current
-              if (delta > 45) prevSlide()
-              else if (delta < -45) nextSlide()
-              dragStartX.current = null
+              if (dragStartX.current !== null) {
+                const delta = e.clientX - dragStartX.current
+                if (delta > 45) prevSlide()
+                else if (delta < -45) nextSlide()
+                dragStartX.current = null
+              }
+              setGalleryPaused(false)
             }}
           >
             <div className="preserve-3d relative flex h-full w-full items-center justify-center">

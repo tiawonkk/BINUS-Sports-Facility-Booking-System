@@ -247,16 +247,38 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
               Reservasi &amp; Verifikasi Lapangan Serbaguna
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-white/75">
-              Terhubung langsung dengan database real-time Supabase. Daftar sebagai User Book untuk
-              memesan jadwal, atau masuk sebagai Petugas GOR untuk scan QR check-in.
+              Daftar atau masuk sebagai User untuk memesan jadwal lapangan, atau masuk sebagai Admin
+              GOR untuk memverifikasi kehadiran &amp; scan QR peserta.
             </p>
           </div>
 
-          <div className="relative z-10 space-y-3 border-t border-white/15 pt-5 text-xs">
+          <div className="relative z-10 space-y-2.5 border-t border-white/15 pt-5 text-xs">
+            <div className="rounded-md border border-white/15 bg-white/10 p-3 backdrop-blur-sm">
+              <div className="flex items-center gap-1.5 font-bold text-[#38BDF8]">
+                <UserCheck className="h-3.5 w-3.5" />
+                <span>Akun User (Pemesanan Lapangan)</span>
+              </div>
+              <p className="font-mono-code mt-1 text-[11px] text-white/85">
+                Email: mahasiswa@binus.ac.id
+              </p>
+              <p className="font-mono-code text-[11px] text-white/85">Sandi: binus2026</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthTab('login')
+                  setEmailInput('mahasiswa@binus.ac.id')
+                  setPasswordInput('binus2026')
+                }}
+                className="mt-2 rounded bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-white/25"
+              >
+                Isi Otomatis Akun User
+              </button>
+            </div>
+
             <div className="rounded-md border border-white/15 bg-white/10 p-3 backdrop-blur-sm">
               <div className="flex items-center gap-1.5 font-bold text-[#D4FF3F]">
                 <QrCode className="h-3.5 w-3.5" />
-                <span>Akun Petugas Lapangan GOR (Verifikasi QR)</span>
+                <span>Akun Admin / Petugas GOR (Scan QR)</span>
               </div>
               <p className="font-mono-code mt-1 text-[11px] text-white/85">
                 Email: petugas.gor@binus.ac.id
@@ -271,7 +293,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
                 }}
                 className="mt-2 rounded bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-white/25"
               >
-                Isi Otomatis Akun Petugas GOR
+                Isi Otomatis Akun Admin GOR
               </button>
             </div>
           </div>
@@ -382,8 +404,8 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
           <div className="mt-6 flex items-start gap-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-[11px] text-[#475569]">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0E74D8]" />
             <span>
-              Semua akun &amp; reservasi disimpan secara real-time di database Supabase
-              (<code className="font-mono-code">BINUS-GOR-Booking</code>). Tidak ada data dummy.
+              Seluruh reservasi &amp; status kehadiran tersinkronisasi secara real-time dengan
+              proteksi anti double-booking.
             </span>
           </div>
         </div>

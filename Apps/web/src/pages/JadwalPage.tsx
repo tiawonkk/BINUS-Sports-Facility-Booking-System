@@ -209,9 +209,8 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({
       <div className="mt-6 flex items-start gap-2 rounded-md border border-[#E2E8F0] bg-white p-3.5 text-xs text-[#475569]">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0E74D8]" />
         <span>
-          Data jadwal di atas diambil langsung secara real-time dari tabel{' '}
-          <code className="font-mono-code">bookings</code> Supabase. Jika belum ada pengguna yang
-          memesan pada tanggal terpilih, semua slot mendatang akan tampil kosong.
+          Jadwal di atas tersinkronisasi secara real-time. Setiap slot yang berhasil dipesan akan
+          langsung mengunci seluruh ruang Lapangan Serbaguna pada jam tersebut.
         </span>
       </div>
     </div>

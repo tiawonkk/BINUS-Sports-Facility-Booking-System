@@ -3,7 +3,6 @@ import {
   BellRing,
   CalendarDays,
   ClipboardList,
-  Database,
   Home,
   LogIn,
   LogOut,
@@ -21,7 +20,6 @@ interface NavbarProps {
   onNavigate: (page: PageRoute) => void
   currentUser: UserAccount | null
   bookings: BookingRecord[]
-  supabaseConnected: boolean
   onLogout: () => void
 }
 
@@ -30,7 +28,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate,
   currentUser,
   bookings,
-  supabaseConnected,
   onLogout,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -69,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       id: 'verifikasi',
       label: 'Verifikasi QR GOR',
       icon: <QrCode className="h-3.5 w-3.5" />,
-      show: true,
+      show: currentUser?.role === 'gor_verifier',
     },
   ]
 
@@ -130,8 +127,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onNavigate('home')}
             className="flex items-center gap-2.5 text-left"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#111318] text-xs font-extrabold text-[#D4FF3F]">
-              B
+            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#111318] text-sm font-extrabold tracking-tight text-[#D4FF3F]">
+              B.
             </span>
             <div>
               <div className="text-sm leading-none font-extrabold tracking-tight text-[#111318]">
@@ -167,21 +164,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               })}
           </nav>
 
-          {/* Right: Supabase Status + Auth/Profile */}
+          {/* Right: Auth/Profile */}
           <div className="hidden items-center gap-2 md:flex">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5 text-[11px] font-semibold text-[#334155]"
-              title="Status Database Supabase"
-            >
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  supabaseConnected ? 'bg-[#16A34A]' : 'bg-[#DC2626]'
-                }`}
-              />
-              <Database className="h-3 w-3 text-[#64748B]" />
-              <span>{supabaseConnected ? 'Supabase Live' : 'Offline'}</span>
-            </span>
-
             {currentUser ? (
               <div className="flex items-center gap-1.5">
                 <button

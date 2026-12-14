@@ -44,7 +44,6 @@ export default function App() {
   const [court, setCourt] = useState<MultipurposeCourt>(DEFAULT_COURT)
   const [bookings, setBookings] = useState<BookingRecord[]>([])
   const [overrides, setOverrides] = useState<ScheduleOverride[]>([])
-  const [supabaseConnected, setSupabaseConnected] = useState(false)
 
   // Shared selection state across Jadwal -> Booking navigation
   const [selectedDate, setSelectedDate] = useState<string>(() => formatDateISO())
@@ -68,7 +67,6 @@ export default function App() {
     setCourt(res.court)
     setBookings(res.bookings)
     setOverrides(res.overrides)
-    setSupabaseConnected(res.connected)
   }, [])
 
   useEffect(() => {
@@ -110,7 +108,6 @@ export default function App() {
         onNavigate={navigate}
         currentUser={currentUser}
         bookings={bookings}
-        supabaseConnected={supabaseConnected}
         onLogout={handleLogout}
       />
 
@@ -210,8 +207,6 @@ export default function App() {
             <span>06:00–19:00 WIB</span>
             <span>·</span>
             <span>Check-In QR 15 Menit Sebelum Mulai</span>
-            <span>·</span>
-            <span>Supabase Realtime</span>
           </div>
         </div>
       </footer>

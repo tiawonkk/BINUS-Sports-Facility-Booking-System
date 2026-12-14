@@ -322,7 +322,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
             <div className="rounded-lg border border-[#111318]/20 bg-[#111318] p-6 text-white shadow-md">
               <span className="inline-flex items-center gap-1.5 rounded bg-[#14532D] px-2.5 py-1 text-[11px] font-bold text-[#86EFAC]">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                Reservasi Tersimpan di Supabase
+                Reservasi Terkonfirmasi
               </span>
 
               <div className="mt-5 flex flex-col items-center rounded-md bg-white p-5 text-[#111318]">
@@ -456,7 +456,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
                 {submitting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Mengunci Slot di Supabase...</span>
+                    <span>Mengunci Slot Jadwal...</span>
                   </>
                 ) : (
                   <span>Konfirmasi Booking &amp; Terbitkan QR</span>
