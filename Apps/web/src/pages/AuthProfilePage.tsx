@@ -132,8 +132,8 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
             <div className="mt-5 flex items-start gap-2.5 rounded-md border border-[#FDE68A] bg-[#FFFBEB] p-3.5 text-xs text-[#92400E]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
-                Data profil (Nama Lengkap, NIM/NIP, Jurusan/Unit, dan No. WhatsApp/HP) digunakan
-                oleh Petugas Lapangan GOR saat verifikasi QR Check-In di lokasi.
+                Data profil meliputi Nama Lengkap, NIM atau NIP, Jurusan atau Unit, dan No. HP
+                digunakan oleh Petugas Lapangan GOR saat verifikasi QR Check-In di lokasi.
               </span>
             </div>
           )}
@@ -152,7 +152,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#334155]">NIM / NIP</label>
+                <label className="block text-xs font-bold text-[#334155]">NIM atau NIP</label>
                 <input
                   type="text"
                   required
@@ -163,7 +163,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#334155]">Jurusan / Unit Kerja</label>
+                <label className="block text-xs font-bold text-[#334155]">Jurusan atau Unit Kerja</label>
                 <input
                   type="text"
                   required
@@ -174,7 +174,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#334155]">No. HP / WhatsApp</label>
+                <label className="block text-xs font-bold text-[#334155]">No. HP atau WhatsApp</label>
                 <input
                   type="tel"
                   required
@@ -256,7 +256,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
             <div className="rounded-md border border-white/15 bg-white/10 p-3 backdrop-blur-sm">
               <div className="flex items-center gap-1.5 font-bold text-[#38BDF8]">
                 <UserCheck className="h-3.5 w-3.5" />
-                <span>Akun User (Pemesanan Lapangan)</span>
+                <span>Akun User · Pemesanan Lapangan</span>
               </div>
               <p className="font-mono-code mt-1 text-[11px] text-white/85">
                 Email: mahasiswa@binus.ac.id
@@ -278,7 +278,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
             <div className="rounded-md border border-white/15 bg-white/10 p-3 backdrop-blur-sm">
               <div className="flex items-center gap-1.5 font-bold text-[#D4FF3F]">
                 <QrCode className="h-3.5 w-3.5" />
-                <span>Akun Admin / Petugas GOR (Scan QR)</span>
+                <span>Akun Admin Petugas GOR · Scan QR</span>
               </div>
               <p className="font-mono-code mt-1 text-[11px] text-white/85">
                 Email: petugas.gor@binus.ac.id
@@ -330,7 +330,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
               }`}
             >
               <UserPlus className="h-3.5 w-3.5" />
-              <span>Sign Up (User Book Baru)</span>
+              <span>Sign Up Akun Baru</span>
             </button>
           </div>
 
@@ -342,7 +342,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
             </h1>
             <p className="mt-1 text-xs text-[#64748B]">
               {authTab === 'login'
-                ? 'Masuk dengan Email/NIM/NIP Anda (User Book atau Petugas Lapangan GOR).'
+                ? 'Masuk dengan Email, NIM, atau NIP Anda sebagai User atau Petugas GOR.'
                 : 'Buat akun baru, lalu lengkapi profil Anda agar bisa langsung memesan Lapangan Serbaguna.'}
             </p>
           </div>
@@ -353,7 +353,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
           >
             <div>
               <label className="block text-xs font-bold text-[#334155]">
-                {authTab === 'login' ? 'Email / NIM / NIP' : 'Email Aktif (BINUS / Pribadi)'}
+                {authTab === 'login' ? 'Email, NIM, atau NIP' : 'Email Aktif'}
               </label>
               <input
                 type={authTab === 'signup' ? 'email' : 'text'}

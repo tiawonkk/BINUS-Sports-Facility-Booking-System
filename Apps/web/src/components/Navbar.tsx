@@ -91,9 +91,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               {nextActiveBooking.info.isCheckInWindow ? (
                 <span>
                   <strong>Waktunya Check-In!</strong> Sesi{' '}
-                  <span className="font-mono-code">{nextActiveBooking.booking.booking_code}</span> (
-                  {formatSlotRange(nextActiveBooking.booking.slot_hour)} WIB) segera dimulai — scan QR
-                  ke Petugas GOR sekarang.
+                  <span className="font-mono-code">{nextActiveBooking.booking.booking_code}</span>{' '}
+                  pukul {formatSlotRange(nextActiveBooking.booking.slot_hour)} WIB segera dimulai —
+                  scan QR ke Petugas GOR sekarang.
                 </span>
               ) : (
                 <span>
@@ -101,9 +101,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span className="font-mono-code text-[#D4FF3F]">
                     {nextActiveBooking.booking.booking_code}
                   </span>{' '}
-                  ({nextActiveBooking.booking.booking_date} ·{' '}
-                  {formatSlotRange(nextActiveBooking.booking.slot_hour)} WIB). Harap hadir 15 menit
-                  sebelum mulai ({nextActiveBooking.info.checkInDeadline}).
+                  tanggal {nextActiveBooking.booking.booking_date} pukul{' '}
+                  {formatSlotRange(nextActiveBooking.booking.slot_hour)} WIB. Harap hadir 15 menit
+                  sebelum mulai pada {nextActiveBooking.info.checkInDeadline}.
                 </span>
               )}
             </div>
@@ -198,7 +198,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-md bg-[#0E74D8] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0B5FB5]"
               >
                 <LogIn className="h-3.5 w-3.5" />
-                <span>Masuk / Daftar</span>
+                <span>Masuk atau Daftar</span>
               </button>
             )}
           </div>
@@ -249,7 +249,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       }}
                       className="text-xs font-bold text-[#111318]"
                     >
-                      {currentUser.full_name} ({currentUser.role === 'gor_verifier' ? 'Petugas GOR' : 'User Book'})
+                      {currentUser.full_name} · {currentUser.role === 'gor_verifier' ? 'Petugas GOR' : 'User Book'}
                     </button>
                     <button
                       type="button"
@@ -271,7 +271,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }}
                     className="w-full rounded-md bg-[#0E74D8] py-2.5 text-xs font-bold text-white"
                   >
-                    Masuk / Daftar Akun
+                    Masuk atau Daftar Akun
                   </button>
                 )}
               </div>

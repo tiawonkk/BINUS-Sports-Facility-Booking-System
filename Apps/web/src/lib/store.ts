@@ -166,7 +166,7 @@ export async function loginUser(params: {
   const input = params.emailOrIdentifier.trim()
   const password = params.password.trim()
   if (!input || !password) {
-    return { ok: false, error: 'Email/NIM/NIP dan kata sandi wajib diisi.' }
+    return { ok: false, error: 'Email, NIM, atau NIP dan kata sandi wajib diisi.' }
   }
 
   const { data, error } = await supabase
@@ -208,7 +208,7 @@ export async function completeUserProfile(params: {
   const phone = params.phone.trim()
 
   if (!fullName || !identifier || !department || !phone) {
-    return { ok: false, error: 'Semua kolom profil (Nama, NIM/NIP, Jurusan/Unit, No. HP) wajib diisi.' }
+    return { ok: false, error: 'Semua kolom profil wajib diisi lengkap.' }
   }
 
   const { data, error } = await supabase
@@ -226,7 +226,7 @@ export async function completeUserProfile(params: {
 
   if (error || !data) {
     if (error?.code === '23505') {
-      return { ok: false, error: 'NIM/NIP tersebut sudah digunakan oleh akun lain.' }
+      return { ok: false, error: 'NIM atau NIP tersebut sudah digunakan oleh akun lain.' }
     }
     return { ok: false, error: error?.message ?? 'Gagal menyimpan profil.' }
   }
@@ -405,7 +405,7 @@ export async function createReservation(params: {
     }
   }
   if (params.court.status !== 'active') {
-    return { ok: false, error: 'Lapangan Serbaguna sedang tidak aktif / pemeliharaan.' }
+    return { ok: false, error: 'Lapangan Serbaguna sedang dalam pemeliharaan atau tidak aktif.' }
   }
 
   const seq = String(Math.floor(100 + Math.random() * 899))
@@ -430,7 +430,7 @@ export async function createReservation(params: {
       return {
         ok: false,
         error:
-          'Slot Lapangan Serbaguna pada jam ini baru saja dipesan orang lain (Anti Double-Booking).',
+          'Slot Lapangan Serbaguna pada jam ini baru saja dipesan pengguna lain.',
       }
     }
     return { ok: false, error: error?.message ?? 'Gagal membuat reservasi.' }

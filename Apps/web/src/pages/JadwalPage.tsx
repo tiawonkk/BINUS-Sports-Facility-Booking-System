@@ -58,7 +58,7 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({
               {court.name}
             </h1>
             <p className="mt-1 text-xs text-white/75">
-              Jam operasional <span className="font-mono-code font-bold text-white">06:00–19:00 WIB</span> (13 slot per hari). Satu reservasi mengunci seluruh
+              Jam operasional <span className="font-mono-code font-bold text-white">06:00–19:00 WIB</span> dengan 13 slot per hari. Satu reservasi mengunci seluruh
               ruang lapangan pada jam tersebut.
             </p>
           </div>
@@ -103,7 +103,7 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({
             <span className="h-2.5 w-2.5 rounded-sm bg-[#0E74D8]" /> Tiket Saya
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#111318]" /> Terisi / Berlangsung
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#111318]" /> Terisi atau Berlangsung
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm bg-[#DC2626]" /> Maintenance
@@ -160,7 +160,7 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({
                       {slot.state === 'my_booking'
                         ? 'Reservasi Anda'
                         : slot.state === 'checked_in'
-                          ? 'Sedang Bermain (Verified QR)'
+                          ? 'Sedang Bermain · Terverifikasi'
                           : `Dipesan · ${slot.booking.user_name}`}
                     </span>
                   </div>
@@ -172,7 +172,7 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({
                   <span className="text-xs text-[#94A3B8]">Waktu telah berlalu</span>
                 ) : (
                   <span className="text-xs font-semibold text-[#15803D]">
-                    Kosong · Tersedia untuk Basket / Futsal / Voli / Bulu Tangkis
+                    Kosong · Tersedia untuk Basket, Futsal, Voli, atau Bulu Tangkis
                   </span>
                 )}
               </div>

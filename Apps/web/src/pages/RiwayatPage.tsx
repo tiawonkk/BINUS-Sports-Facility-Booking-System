@@ -64,7 +64,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
             onClick={() => onNavigate('auth')}
             className="mt-6 rounded-md bg-[#0E74D8] px-6 py-2.5 text-xs font-extrabold text-white"
           >
-            Masuk / Daftar Sekarang
+            Masuk atau Daftar Sekarang
           </button>
         </div>
       </div>
@@ -86,7 +86,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
     setNotifStatus(perm)
     if (perm === 'granted' && nextUpcoming) {
       new Notification('Pengingat Check-In GOR BINUS @Malang', {
-        body: `Tiket ${nextUpcoming.booking.booking_code} (${formatSlotRange(nextUpcoming.booking.slot_hour)} WIB). Harap tiba 15 menit sebelum mulai (${nextUpcoming.info.checkInDeadline}).`,
+        body: `Tiket ${nextUpcoming.booking.booking_code} pukul ${formatSlotRange(nextUpcoming.booking.slot_hour)} WIB. Harap tiba 15 menit sebelum mulai pada ${nextUpcoming.info.checkInDeadline}.`,
       })
     }
   }
@@ -118,9 +118,9 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
       case 'active':
         return 'Menunggu Check-In'
       case 'checked_in':
-        return 'Sedang Bermain (Verified)'
+        return 'Sedang Bermain'
       case 'completed':
-        return 'Selesai (Billing Selesai)'
+        return 'Selesai'
       case 'cancelled':
         return 'Dibatalkan'
       default:
@@ -181,14 +181,14 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
             <div>
               <h2 className="text-sm font-extrabold">
                 {nextUpcoming.info.isCheckInWindow
-                  ? 'Waktunya Check-In Sekarang! (≤ 15 Menit Sebelum Mulai)'
+                  ? 'Waktunya Check-In Sekarang'
                   : 'Pengingat Check-In 15 Menit Sebelum Mulai'}
               </h2>
               <p className="mt-1 text-xs">
                 Tiket <strong className="font-mono-code">{nextUpcoming.booking.booking_code}</strong>{' '}
-                ({getSportModeMeta(nextUpcoming.booking.sport_mode).label} ·{' '}
+                · {getSportModeMeta(nextUpcoming.booking.sport_mode).label} ·{' '}
                 {nextUpcoming.booking.booking_date} pukul{' '}
-                {formatSlotRange(nextUpcoming.booking.slot_hour)} WIB). Harap scan QR ke Petugas
+                {formatSlotRange(nextUpcoming.booking.slot_hour)} WIB. Harap scan QR ke Petugas
                 Lapangan GOR maksimal pukul{' '}
                 <strong className="font-mono-code">{nextUpcoming.info.checkInDeadline}</strong>.
               </p>
@@ -325,7 +325,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
                       </div>
                       <p className="mt-1 max-w-md text-xs text-[#5B6475]">
                         Tunjukkan QR Code ini kepada <strong>Petugas Lapangan GOR</strong> minimal{' '}
-                        <strong>15 menit sebelum mulai ({reminder.checkInDeadline})</strong>. Setelah
+                        <strong>15 menit sebelum mulai pada {reminder.checkInDeadline}</strong>. Setelah
                         terverifikasi, jam billing sesi Anda akan dimulai dan diselesaikan oleh
                         petugas di lokasi.
                       </p>

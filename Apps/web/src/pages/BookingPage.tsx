@@ -92,7 +92,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
               onClick={() => onNavigate('auth')}
               className="rounded-md bg-[#0E74D8] px-6 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#0B5FB5]"
             >
-              Masuk / Daftar Sekarang
+              Masuk atau Daftar Sekarang
             </button>
             <button
               type="button"
@@ -147,7 +147,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
           </h1>
           <p className="mx-auto mt-2 max-w-md text-sm text-[#5B6475]">
             Akun <strong>{currentUser.email}</strong> sudah aktif, namun Anda perlu melengkapi Nama
-            Lengkap, NIM/NIP, Jurusan/Unit, dan No. HP agar Petugas GOR bisa memverifikasi QR Anda.
+            Lengkap, NIM atau NIP, Jurusan atau Unit, dan No. HP agar Petugas GOR bisa memverifikasi QR Anda.
           </p>
           <button
             type="button"
@@ -193,7 +193,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
           Booking {court.name}
         </h1>
         <p className="mt-1 text-xs text-[#64748B]">
-          Pemesan: <strong>{currentUser.full_name}</strong> ({currentUser.identifier}) ·{' '}
+          Pemesan: <strong>{currentUser.full_name}</strong> · {currentUser.identifier} ·{' '}
           {currentUser.department}
         </p>
       </div>
@@ -204,10 +204,10 @@ export const BookingPage: React.FC<BookingPageProps> = ({
           {/* Step 1: Pilih Mode Olahraga (untuk 1 Lapangan Serbaguna) */}
           <div className="rounded-lg border border-[#E2E8F0] bg-white p-5">
             <h2 className="text-sm font-extrabold text-[#111318]">
-              1. Pilih Mode Olahraga (Lapangan Serbaguna)
+              1. Pilih Mode Olahraga
             </h2>
             <p className="mt-0.5 text-xs text-[#64748B]">
-              Petugas GOR akan menyiapkan perlengkapan (ring/gawang/net) sesuai mode pilihan Anda.
+              Petugas GOR akan menyiapkan perlengkapan ring, gawang, atau net sesuai mode pilihan Anda.
             </p>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {SPORT_MODES.map((m) => {
@@ -244,7 +244,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-extrabold text-[#111318]">
-                  2. Pilih Tanggal &amp; Slot Jam (06:00–19:00 WIB)
+                  2. Pilih Tanggal dan Slot Jam 06:00–19:00 WIB
                 </h2>
                 <p className="mt-0.5 text-xs text-[#64748B]">
                   Slot yang sudah terisi oleh cabang lain otomatis terkunci.
@@ -428,7 +428,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
                 </div>
                 {selectedHour !== null && (
                   <div className="flex justify-between">
-                    <span className="text-[#64748B]">Batas Check-In (15 mnt)</span>
+                    <span className="text-[#64748B]">Batas Check-In 15 Menit</span>
                     <span className="font-mono-code font-bold text-[#0E74D8]">
                       {formatCheckInTime(selectedHour)}
                     </span>

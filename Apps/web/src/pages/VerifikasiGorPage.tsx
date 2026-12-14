@@ -134,7 +134,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
         }, 500)
       } else {
         setCameraError(
-          'Kamera aktif, namun browser ini tidak mendukung BarcodeDetector otomatis. Ketik kode QR (BNS-...) secara manual di samping.',
+          'Kamera aktif, namun browser ini tidak mendukung deteksi QR otomatis. Ketik kode QR secara manual di samping.',
         )
       }
     } catch {
@@ -154,8 +154,9 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
             Halaman Khusus Petugas Lapangan GOR
           </h1>
           <p className="mx-auto mt-2 max-w-md text-sm text-[#5B6475]">
-            Halaman verifikasi &amp; scan QR ini hanya dapat diakses oleh akun{' '}
-            <strong>User Lapangan GOR</strong> (<code className="font-mono-code">petugas.gor@binus.ac.id</code>).
+            Halaman verifikasi dan scan QR ini hanya dapat diakses oleh akun{' '}
+            <strong>User Lapangan GOR</strong> dengan email{' '}
+            <code className="font-mono-code">petugas.gor@binus.ac.id</code>.
           </p>
           <button
             type="button"
@@ -200,7 +201,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
       setErrorMsg(res.error)
       return
     }
-    setSuccessMsg(`Billing sesi ${foundBooking.booking_code} telah diselesaikan (Status: Completed).`)
+    setSuccessMsg(`Billing sesi ${foundBooking.booking_code} telah diselesaikan.`)
     await onRefreshData()
     await performLookup(foundBooking.booking_code)
   }
@@ -226,7 +227,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
             Scan QR &amp; Verifikasi Kehadiran
           </h1>
           <p className="mt-1 text-xs text-[#64748B]">
-            Petugas Aktif: <strong>{currentUser.full_name}</strong> ({currentUser.identifier})
+            Petugas Aktif: <strong>{currentUser.full_name}</strong> · {currentUser.identifier}
           </p>
         </div>
 
@@ -310,7 +311,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
                 type="text"
                 value={codeInput}
                 onChange={(e) => setCodeInput(e.target.value)}
-                placeholder="Ketik / paste kode booking (mis: BNS-20261214-123)"
+                placeholder="Ketik atau tempel kode booking, misalnya BNS-20261214-123"
                 className="font-mono-code flex-1 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-xs font-bold text-[#111318] uppercase focus:border-[#0E74D8] focus:bg-white focus:outline-none"
               />
               <button
@@ -341,7 +342,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
           {/* Today's Real-Time Verification Queue */}
           <div className="rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-sm">
             <h2 className="text-sm font-extrabold text-[#111318]">
-              Antrean Reservasi Hari Ini ({todayISO})
+              Antrean Reservasi Hari Ini · {todayISO}
             </h2>
             {todayQueue.length === 0 ? (
               <p className="mt-4 rounded-md border border-dashed border-[#CBD5E1] py-8 text-center text-xs text-[#64748B]">
@@ -366,7 +367,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
                         {bk.booking_code} · {formatSlotRange(bk.slot_hour)} WIB
                       </div>
                       <div className="text-[11px] text-[#5B6475]">
-                        {bk.user_name} ({bk.user_identifier}) ·{' '}
+                        {bk.user_name} · {bk.user_identifier} ·{' '}
                         {getSportModeMeta(bk.sport_mode).label}
                       </div>
                     </div>
@@ -436,13 +437,13 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
                     <span className="font-bold text-[#111318]">{foundBooking.user_name}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#64748B]">NIM / NIP</span>
+                    <span className="text-[#64748B]">NIM atau NIP</span>
                     <span className="font-mono-code font-bold text-[#111318]">
                       {foundBooking.user_identifier}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#64748B]">Jurusan / Unit</span>
+                    <span className="text-[#64748B]">Jurusan atau Unit</span>
                     <span className="font-semibold text-[#111318]">
                       {foundBooking.user_department ?? '-'}
                     </span>
@@ -476,7 +477,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
                       onClick={handleCheckIn}
                       className="flex-1 rounded-md bg-[#0E74D8] py-3 text-xs font-extrabold text-white transition hover:bg-[#0B5FB5] disabled:opacity-50"
                     >
-                      1. Verifikasi QR &amp; Check-In (Mulai Sesi)
+                      Verifikasi QR dan Check-In
                     </button>
                     <button
                       type="button"
@@ -484,7 +485,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
                       onClick={handleCompleteBilling}
                       className="flex-1 rounded-md bg-[#146C3B] py-3 text-xs font-extrabold text-white transition hover:bg-[#15803D] disabled:opacity-50"
                     >
-                      Verifikasi &amp; Langsung Selesai Billing
+                      Verifikasi dan Selesai Billing
                     </button>
                   </div>
                 )}
@@ -504,7 +505,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
                       onClick={handleCompleteBilling}
                       className="w-full rounded-md bg-[#146C3B] py-3 text-xs font-extrabold text-white transition hover:bg-[#15803D] disabled:opacity-50"
                     >
-                      Selesaikan Jam Billing (Tandai Completed)
+                      Selesaikan Jam Billing
                     </button>
                   </div>
                 )}
@@ -513,7 +514,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
                   <div className="flex items-center gap-2 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] p-3.5 text-xs font-bold text-[#14532D]">
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     <span>
-                      Terverifikasi &amp; Jam Billing Sudah Selesai (Completed).
+                      Terverifikasi dan Jam Billing Sudah Selesai.
                     </span>
                   </div>
                 )}

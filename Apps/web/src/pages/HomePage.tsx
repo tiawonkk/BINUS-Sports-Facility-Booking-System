@@ -258,7 +258,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => onNavigate(currentUser ? 'booking' : 'auth')}
               className="inline-flex items-center gap-2 rounded-md bg-[#111318] px-6 py-3 text-xs font-extrabold text-[#D4FF3F] shadow-md transition hover:bg-[#0B5FB5] hover:text-white"
             >
-              <span>{currentUser ? 'Mulai Booking Sekarang' : 'Masuk / Daftar untuk Booking'}</span>
+              <span>{currentUser ? 'Mulai Booking Sekarang' : 'Masuk atau Daftar untuk Booking'}</span>
               <ArrowRight className="h-4 w-4" />
             </button>
             <button
@@ -485,7 +485,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                             : 'bg-[#EAF7EF] text-[#146C3B]'
                         }`}
                       >
-                        {bookedCount > 0 ? `${bookedCount}/13` : 'Kosong'}
+                        {bookedCount > 0 ? `${bookedCount} terisi` : 'Kosong'}
                       </span>
                     )}
                   </button>
@@ -518,14 +518,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {[
                   {
                     step: '01',
-                    title: 'Daftar / Masuk & Lengkapi Profil',
-                    desc: 'Buat akun User Book, lalu isi Nama Lengkap, NIM/NIP, Jurusan/Unit, dan No. HP sebelum memesan.',
+                    title: 'Daftar atau Masuk dan Lengkapi Profil',
+                    desc: 'Buat akun User Book, lalu isi Nama Lengkap, NIM atau NIP, Jurusan atau Unit, dan No. HP sebelum memesan.',
                     icon: <UserPlus className="h-4 w-4 text-[#0E74D8]" />,
                   },
                   {
                     step: '02',
-                    title: 'Pilih Tanggal, Mode & Jam (1 Slot = 1 Jam)',
-                    desc: 'Pilih mode Basket, Futsal, Voli, atau Bulu Tangkis pada Lapangan Serbaguna (06:00–19:00 WIB).',
+                    title: 'Pilih Tanggal, Mode, dan Jam Main',
+                    desc: 'Pilih mode Basket, Futsal, Voli, atau Bulu Tangkis pada Lapangan Serbaguna pukul 06:00–19:00 WIB dengan durasi 1 jam per slot.',
                     icon: <Clock className="h-4 w-4 text-[#0E74D8]" />,
                   },
                   {
@@ -567,7 +567,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => onNavigate(currentUser ? 'booking' : 'auth')}
               className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-[#111318] py-3 text-xs font-extrabold text-[#D4FF3F] transition hover:bg-[#0E74D8] hover:text-white"
             >
-              <span>{currentUser ? 'Lanjut ke Halaman Booking' : 'Daftar / Masuk Sekarang'}</span>
+              <span>{currentUser ? 'Lanjut ke Halaman Booking' : 'Daftar atau Masuk Sekarang'}</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
