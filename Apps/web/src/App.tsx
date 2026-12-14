@@ -1,269 +1,220 @@
 import { useCallback, useEffect, useState } from 'react'
-import { DEFAULT_FACILITIES, DEMO_USERS } from './data/media'
+import { DEFAULT_COURT } from './data/media'
 import type {
-  AudiencePulse,
   BookingRecord,
-  FacilityStatus,
+  MultipurposeCourt,
+  PageRoute,
   ScheduleOverride,
-  SportsFacility,
-  SportType,
+  SportMode,
   UserAccount,
 } from './types'
 import {
-  addScheduleOverride,
-  cancelBooking,
-  cheerPulse,
-  createBooking,
+  clearSessionUser,
   fetchAllData,
   formatDateISO,
-  postAudiencePulse,
-  updateFacilityStatus,
+  restoreSessionUser,
 } from './lib/store'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
-import { SkyHero } from './components/SkyHero'
-import { PanoramicStage3D } from './components/PanoramicStage3D'
-import { InteractiveCourtTimeline } from './components/InteractiveCourtTimeline'
-import { FannedAudienceDeck } from './components/FannedAudienceDeck'
-import { AdminReportStudio } from './components/AdminReportStudio'
-import { AuthRoleModal, SupabaseSetupModal } from './components/Modals'
+import { Navbar } from './components/Navbar'
+import { HomePage } from './pages/HomePage'
+import { JadwalPage } from './pages/JadwalPage'
+import { BookingPage } from './pages/BookingPage'
+import { RiwayatPage } from './pages/RiwayatPage'
+import { VerifikasiGorPage } from './pages/VerifikasiGorPage'
+import { AuthProfilePage } from './pages/AuthProfilePage'
+
+const VALID_ROUTES: PageRoute[] = [
+  'home',
+  'jadwal',
+  'booking',
+  'riwayat',
+  'verifikasi',
+  'auth',
+  'profil',
+]
+
+function getRouteFromHash(): PageRoute {
+  const raw = window.location.hash.replace(/^#\/?/, '') as PageRoute
+  return VALID_ROUTES.includes(raw) ? raw : 'home'
+}
 
 export default function App() {
-  const [currentUser, setCurrentUser] = useState<UserAccount>(DEMO_USERS[0])
-  const [facilities, setFacilities] = useState<SportsFacility[]>(DEFAULT_FACILITIES)
+  const [currentPage, setCurrentPage] = useState<PageRoute>(() => getRouteFromHash())
+  const [currentUser, setCurrentUser] = useState<UserAccount | null>(null)
+  const [court, setCourt] = useState<MultipurposeCourt>(DEFAULT_COURT)
   const [bookings, setBookings] = useState<BookingRecord[]>([])
   const [overrides, setOverrides] = useState<ScheduleOverride[]>([])
-  const [pulses, setPulses] = useState<AudiencePulse[]>([])
-  const [dataSource, setDataSource] = useState<'supabase' | 'local'>('local')
+  const [supabaseConnected, setSupabaseConnected] = useState(false)
 
-  const [selectedFacilityId, setSelectedFacilityId] = useState<string>('gor-basketball')
+  // Shared selection state across Jadwal -> Booking navigation
   const [selectedDate, setSelectedDate] = useState<string>(() => formatDateISO())
-  const [authModalOpen, setAuthModalOpen] = useState(false)
-  const [dbModalOpen, setDbModalOpen] = useState(false)
+  const [selectedMode, setSelectedMode] = useState<SportMode>('basketball')
+  const [preselectedHour, setPreselectedHour] = useState<number | null>(null)
 
-  const syncData = useCallback(async () => {
-    const res = await fetchAllData()
-    setFacilities(res.facilities)
-    setBookings(res.bookings)
-    setOverrides(res.overrides)
-    setPulses(res.pulses)
-    setDataSource(res.source)
+  const navigate = useCallback((page: PageRoute) => {
+    setCurrentPage(page)
+    window.location.hash = page === 'home' ? '' : `#/${page}`
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
   useEffect(() => {
-    void syncData()
-  }, [syncData])
+    const onHashChange = () => setCurrentPage(getRouteFromHash())
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
 
-  // Live Supabase Realtime Subscription when configured
+  const refreshData = useCallback(async () => {
+    const res = await fetchAllData()
+    setCourt(res.court)
+    setBookings(res.bookings)
+    setOverrides(res.overrides)
+    setSupabaseConnected(res.connected)
+  }, [])
+
+  useEffect(() => {
+    void refreshData()
+    void restoreSessionUser().then((u) => setCurrentUser(u))
+  }, [refreshData])
+
+  // Real-time Supabase sync across all pages
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) return
     const channel = supabase
-      .channel('binus-gor-realtime')
+      .channel('binus-gor-v2-realtime')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'bookings' }, () => {
-        void syncData()
+        void refreshData()
       })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'sports_facilities' }, () => {
-        void syncData()
+        void refreshData()
       })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'schedule_overrides' }, () => {
-        void syncData()
-      })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'audience_pulses' }, () => {
-        void syncData()
+        void refreshData()
       })
       .subscribe()
 
     return () => {
       void supabase?.removeChannel(channel)
     }
-  }, [syncData])
+  }, [refreshData])
 
-  const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
-  const handleJumpToCourt = (facilityId: string) => {
-    setSelectedFacilityId(facilityId)
-    scrollToSection('booking-stage')
-  }
-
-  const handleBookSlot = async (params: {
-    facility: SportsFacility
-    dateISO: string
-    slotHour: number
-    sparringOpen: boolean
-    sparringNote: string
-  }) => {
-    const res = await createBooking({
-      user: currentUser,
-      facility: params.facility,
-      dateISO: params.dateISO,
-      slotHour: params.slotHour,
-      sparringOpen: params.sparringOpen,
-      sparringNote: params.sparringNote,
-      currentBookings: bookings,
-    })
-    if (res.ok) {
-      setBookings((prev) => [res.booking, ...prev])
-    }
-    return res
-  }
-
-  const handleCancelBooking = async (bookingId: string) => {
-    const res = await cancelBooking(bookingId)
-    if (res.ok) {
-      setBookings((prev) =>
-        prev.map((b) =>
-          b.id === bookingId
-            ? { ...b, status: 'cancelled', cancelled_at: new Date().toISOString() }
-            : b,
-        ),
-      )
-    }
-  }
-
-  const handleUpdateFacilityStatus = async (
-    facilityId: string,
-    status: FacilityStatus,
-    note?: string,
-  ) => {
-    const res = await updateFacilityStatus(facilityId, status, note)
-    if (res.ok) {
-      setFacilities((prev) =>
-        prev.map((f) =>
-          f.id === facilityId
-            ? { ...f, status, maintenance_note: status === 'maintenance' ? note ?? null : null }
-            : f,
-        ),
-      )
-    }
-  }
-
-  const handleAddMaintenanceOverride = async (params: {
-    facilityId: string
-    dateISO: string
-    slotHour: number | null
-    reason: string
-  }) => {
-    const res = await addScheduleOverride({
-      ...params,
-      adminId: currentUser.id,
-    })
-    if (res.ok) {
-      setOverrides((prev) => [res.override, ...prev])
-    }
-  }
-
-  const handlePostPulse = async (sportType: SportType, message: string) => {
-    const res = await postAudiencePulse({ user: currentUser, sportType, message })
-    if (res.ok) {
-      setPulses((prev) => [res.pulse, ...prev])
-    }
-  }
-
-  const handleCheerPulse = async (pulseId: string, currentCheers: number) => {
-    setPulses((prev) =>
-      prev.map((p) => (p.id === pulseId ? { ...p, cheers: p.cheers + 1 } : p)),
-    )
-    await cheerPulse(pulseId, currentCheers)
-  }
-
-  const handleSwitchRoleByIdentifier = (identifier: string) => {
-    const found = DEMO_USERS.find((u) => u.identifier === identifier)
-    if (found) setCurrentUser(found)
+  const handleLogout = () => {
+    clearSessionUser()
+    setCurrentUser(null)
+    navigate('home')
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#F6F8FB] text-[#111318]">
-      <main>
-        <SkyHero
-          currentUser={currentUser}
-          facilities={facilities}
-          bookings={bookings}
-          dataSource={dataSource}
-          onOpenAuth={() => setAuthModalOpen(true)}
-          onOpenDbModal={() => setDbModalOpen(true)}
-          onJumpToCourt={handleJumpToCourt}
-          onJumpToSection={scrollToSection}
-        />
+    <div className="flex min-h-screen flex-col bg-[#F6F8FB] text-[#111318]">
+      <Navbar
+        currentPage={currentPage}
+        onNavigate={navigate}
+        currentUser={currentUser}
+        bookings={bookings}
+        supabaseConnected={supabaseConnected}
+        onLogout={handleLogout}
+      />
 
-        <PanoramicStage3D
-          facilities={facilities}
-          onSelectFacility={handleJumpToCourt}
-        />
+      <main className="flex-1">
+        {currentPage === 'home' && (
+          <HomePage
+            court={court}
+            bookings={bookings}
+            currentUser={currentUser}
+            onNavigate={navigate}
+            onPickDateForSchedule={(iso) => {
+              setSelectedDate(iso)
+              navigate('jadwal')
+            }}
+            onPickModeForBooking={(mode) => {
+              setSelectedMode(mode)
+              navigate('booking')
+            }}
+          />
+        )}
 
-        <InteractiveCourtTimeline
-          facilities={facilities}
-          selectedFacilityId={selectedFacilityId}
-          onSelectFacility={setSelectedFacilityId}
-          selectedDate={selectedDate}
-          onSelectDate={setSelectedDate}
-          bookings={bookings}
-          overrides={overrides}
-          currentUser={currentUser}
-          onBookSlot={handleBookSlot}
-        />
+        {currentPage === 'jadwal' && (
+          <JadwalPage
+            court={court}
+            bookings={bookings}
+            overrides={overrides}
+            currentUser={currentUser}
+            selectedDate={selectedDate}
+            onSelectDate={setSelectedDate}
+            onPickSlotToBook={(iso, hour) => {
+              setSelectedDate(iso)
+              setPreselectedHour(hour)
+              navigate('booking')
+            }}
+          />
+        )}
 
-        <FannedAudienceDeck
-          facilities={facilities}
-          bookings={bookings}
-          pulses={pulses}
-          currentUser={currentUser}
-          onCancelBooking={handleCancelBooking}
-          onPostPulse={handlePostPulse}
-          onCheerPulse={handleCheerPulse}
-          onJumpToCourt={handleJumpToCourt}
-        />
+        {currentPage === 'booking' && (
+          <BookingPage
+            court={court}
+            bookings={bookings}
+            overrides={overrides}
+            currentUser={currentUser}
+            selectedDate={selectedDate}
+            onSelectDate={setSelectedDate}
+            selectedMode={selectedMode}
+            onSelectMode={setSelectedMode}
+            preselectedHour={preselectedHour}
+            onClearPreselectedHour={() => setPreselectedHour(null)}
+            onBookingCreated={(bk) => setBookings((prev) => [...prev, bk])}
+            onNavigate={navigate}
+          />
+        )}
 
-        <AdminReportStudio
-          currentUser={currentUser}
-          facilities={facilities}
-          bookings={bookings}
-          onUpdateFacilityStatus={handleUpdateFacilityStatus}
-          onAddMaintenanceOverride={handleAddMaintenanceOverride}
-          onSwitchRole={handleSwitchRoleByIdentifier}
-        />
+        {currentPage === 'riwayat' && (
+          <RiwayatPage
+            bookings={bookings}
+            currentUser={currentUser}
+            onBookingCancelled={(id) =>
+              setBookings((prev) =>
+                prev.map((b) => (b.id === id ? { ...b, status: 'cancelled' } : b)),
+              )
+            }
+            onNavigate={navigate}
+          />
+        )}
+
+        {currentPage === 'verifikasi' && (
+          <VerifikasiGorPage
+            court={court}
+            bookings={bookings}
+            currentUser={currentUser}
+            onRefreshData={refreshData}
+            onNavigate={navigate}
+          />
+        )}
+
+        {(currentPage === 'auth' || currentPage === 'profil') && (
+          <AuthProfilePage
+            mode={currentPage}
+            currentUser={currentUser}
+            onAuthenticated={(user, nextRoute) => {
+              setCurrentUser(user)
+              navigate(nextRoute)
+            }}
+            onNavigate={navigate}
+          />
+        )}
       </main>
 
-      {/* Clean Minimal Editorial Footer */}
-      <footer className="border-t border-[#E2E8F0] bg-white py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-[#64748B] sm:flex-row sm:px-8">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#111318] text-xs font-extrabold text-[#D4FF3F]">
-              B
-            </span>
-            <span className="font-bold text-[#111318]">
-              BINUS @Malang GOR · Sports Facility Booking System
-            </span>
+      <footer className="border-t border-[#E2E8F0] bg-white py-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-xs text-[#64748B] sm:flex-row sm:px-6">
+          <div className="font-bold text-[#111318]">
+            BINUS @Malang GOR · Sistem Reservasi Lapangan Serbaguna
           </div>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             <span>06:00–19:00 WIB</span>
             <span>·</span>
-            <span>Supabase Realtime Ready</span>
+            <span>Check-In QR 15 Menit Sebelum Mulai</span>
             <span>·</span>
-            <button
-              type="button"
-              onClick={() => setDbModalOpen(true)}
-              className="font-bold text-[#0E74D8] hover:underline"
-            >
-              Konfigurasi Supabase
-            </button>
+            <span>Supabase Realtime</span>
           </div>
         </div>
       </footer>
-
-      <AuthRoleModal
-        open={authModalOpen}
-        currentUser={currentUser}
-        onClose={() => setAuthModalOpen(false)}
-        onSelectUser={setCurrentUser}
-      />
-
-      <SupabaseSetupModal
-        open={dbModalOpen}
-        dataSource={dataSource}
-        onClose={() => setDbModalOpen(false)}
-      />
     </div>
   )
 }

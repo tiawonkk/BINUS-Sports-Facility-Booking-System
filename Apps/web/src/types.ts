@@ -1,7 +1,9 @@
-export type UserRole = 'student' | 'lecturer' | 'staff' | 'admin' | 'facility_manager'
-export type SportType = 'basketball' | 'futsal' | 'volleyball' | 'badminton'
+export type UserRole = 'booker' | 'gor_verifier'
+export type SportMode = 'basketball' | 'futsal' | 'volleyball' | 'badminton'
 export type FacilityStatus = 'active' | 'maintenance' | 'inactive'
-export type BookingStatus = 'active' | 'cancelled' | 'completed' | 'expired'
+export type BookingStatus = 'active' | 'checked_in' | 'completed' | 'cancelled' | 'expired'
+
+export type PageRoute = 'home' | 'jadwal' | 'booking' | 'riwayat' | 'verifikasi' | 'auth' | 'profil'
 
 export interface UserAccount {
   id: string
@@ -10,26 +12,31 @@ export interface UserAccount {
   full_name: string
   role: UserRole
   status: 'active' | 'inactive'
-  avatar_tint: string
-  department: string
+  department: string | null
+  phone: string | null
+  profile_completed: boolean
 }
 
-export interface SportsFacility {
-  id: string
+export interface MultipurposeCourt {
+  id: string // 'gor-serbaguna'
   name: string
-  short_name: string
-  sport_type: SportType
   location: string
   status: FacilityStatus
   maintenance_note?: string | null
   open_hour: number
   close_hour: number
-  surface: string
+}
+
+export interface SportModeMeta {
+  id: SportMode
+  label: string
+  shortLabel: string
+  equipment: string
   capacity: string
   tagline: string
-  accent_hex: string
-  hero_photo: string
-  gallery_photos: string[]
+  accentHex: string
+  photo: string
+  gallery: string[]
 }
 
 export interface BookingRecord {
@@ -38,14 +45,16 @@ export interface BookingRecord {
   user_id: string
   user_name: string
   user_identifier: string
-  user_role: UserRole
+  user_department: string | null
+  user_phone: string | null
   facility_id: string
+  sport_mode: SportMode
   booking_date: string // YYYY-MM-DD
   slot_hour: number // 6..18
   status: BookingStatus
-  sparring_open: boolean
-  sparring_note?: string | null
-  cheers_count: number
+  checked_in_at?: string | null
+  completed_at?: string | null
+  verified_by?: string | null
   created_at: string
   cancelled_at?: string | null
 }
@@ -54,23 +63,13 @@ export interface ScheduleOverride {
   id: string
   facility_id: string
   override_date: string
-  slot_hour: number | null // null = full day
+  slot_hour: number | null
   reason: string
   created_by: string
   created_at: string
 }
 
-export interface AudiencePulse {
-  id: string
-  author_name: string
-  author_role: UserRole
-  sport_type: SportType
-  message: string
-  cheers: number
-  created_at: string
-}
-
-export type SlotState = 'available' | 'booked' | 'my_booking' | 'maintenance' | 'past'
+export type SlotState = 'available' | 'booked' | 'my_booking' | 'checked_in' | 'maintenance' | 'past'
 
 export interface ComputedSlot {
   hour: number
@@ -78,24 +77,4 @@ export interface ComputedSlot {
   state: SlotState
   booking?: BookingRecord
   maintenanceReason?: string
-}
-
-export interface ReportSummary {
-  period: string
-  type: 'daily' | 'monthly'
-  totalBookings: number
-  activeBookings: number
-  cancelledBookings: number
-  utilizationPct: number
-  peakHourLabel: string
-  peakHourCount: number
-  byFacility: {
-    facility_id: string
-    name: string
-    sport_type: SportType
-    bookings: number
-    cancelled: number
-    utilizationPct: number
-  }[]
-  transactions: BookingRecord[]
 }

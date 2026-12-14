@@ -1,6 +1,6 @@
-import type { SportsFacility, UserAccount } from '../types'
+import type { MultipurposeCourt, SportMode, SportModeMeta } from '../types'
 
-// All 14 URLs verified HTTP 200 OK (image/jpeg) from Unsplash CDN
+// All 14 URLs verified HTTP 200 OK (image/jpeg)
 export const MEDIA = {
   skyClouds:
     'https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1920&q=85',
@@ -32,218 +32,130 @@ export const MEDIA = {
     'https://images.unsplash.com/photo-1613918431703-aa50889e3be9?auto=format&fit=crop&w=1400&q=85',
 } as const
 
-export interface CoverflowSlide {
+export const DEFAULT_COURT: MultipurposeCourt = {
+  id: 'gor-serbaguna',
+  name: 'Lapangan Serbaguna GOR BINUS @Malang',
+  location: 'Gedung Olahraga Serbaguna · Kampus BINUS @Malang',
+  status: 'active',
+  maintenance_note: null,
+  open_hour: 6,
+  close_hour: 19,
+}
+
+export const SPORT_MODES: SportModeMeta[] = [
+  {
+    id: 'basketball',
+    label: 'Mode Basket',
+    shortLabel: 'Basket',
+    equipment: 'Ring kaca tempered standar FIBA · Garis full court',
+    capacity: '10 Pemain (5v5)',
+    tagline: 'Setup lapangan penuh untuk scrimmage, latihan UKM, dan pertandingan persahabatan.',
+    accentHex: '#EA580C',
+    photo: MEDIA.basketball1,
+    gallery: [MEDIA.basketball1, MEDIA.basketball2, MEDIA.basketball3],
+  },
+  {
+    id: 'futsal',
+    label: 'Mode Futsal',
+    shortLabel: 'Futsal',
+    equipment: 'Gawang futsal standar · Permukaan indoor anti-slip',
+    capacity: '10 Pemain (5v5)',
+    tagline: 'Lantai serbaguna dengan traksi stabil dan pencahayaan merata bebas silau.',
+    accentHex: '#16A34A',
+    photo: MEDIA.futsal1,
+    gallery: [MEDIA.futsal1, MEDIA.futsal2, MEDIA.futsal3],
+  },
+  {
+    id: 'volleyball',
+    label: 'Mode Voli',
+    shortLabel: 'Voli',
+    equipment: 'Tiang & net tension adjustable · Plafon tinggi 12m',
+    capacity: '12 Pemain (6v6)',
+    tagline: 'Ruang vertikal lega untuk latihan serve, block, dan spike kompetitif.',
+    accentHex: '#0284C7',
+    photo: MEDIA.volleyball1,
+    gallery: [MEDIA.volleyball1, MEDIA.volleyball2, MEDIA.campusHuddle],
+  },
+  {
+    id: 'badminton',
+    label: 'Mode Bulu Tangkis',
+    shortLabel: 'Bulu Tangkis',
+    equipment: 'Net BWF-spec · Sirkulasi udara indoor terkendali',
+    capacity: '4 Pemain (Singles / Doubles)',
+    tagline: 'Tata ruang bebas hembusan angin langsung untuk akurasi shuttlecock optimal.',
+    accentHex: '#65A30D',
+    photo: MEDIA.badminton1,
+    gallery: [MEDIA.badminton1, MEDIA.badminton2, MEDIA.courtShoes],
+  },
+]
+
+export function getSportModeMeta(mode: SportMode): SportModeMeta {
+  return SPORT_MODES.find((m) => m.id === mode) ?? SPORT_MODES[0]
+}
+
+export interface GallerySlide {
   id: string
-  facilityId: string
+  mode: SportMode
   title: string
   subtitle: string
   tag: string
   photo: string
   accent: string
-  meta: string
 }
 
-export const COVERFLOW_SLIDES: CoverflowSlide[] = [
+export const ARENA_GALLERY_SLIDES: GallerySlide[] = [
   {
-    id: 'slide-basket-1',
-    facilityId: 'gor-basketball',
-    title: 'Lapangan Basket Utama',
-    subtitle: 'Hardwood maple-grade · Ring kaca tempered standar FIBA',
-    tag: 'ZONA A · BASKET',
+    id: 'g-1',
+    mode: 'basketball',
+    title: 'Setup Mode Basket 5v5',
+    subtitle: 'Ring kaca tempered dan garis resmi dalam 1 ruang serbaguna.',
+    tag: 'MODE 01 · BASKET',
     photo: MEDIA.basketball1,
-    accent: '#FF6B2B',
-    meta: '5v5 Full Court · 13 Slot/Hari',
+    accent: '#EA580C',
   },
   {
-    id: 'slide-futsal-1',
-    facilityId: 'gor-futsal',
-    title: 'Lapangan Futsal Indoor',
-    subtitle: 'Interlock vinyl anti-slip · Lampu LED 800 lux bebas silau',
-    tag: 'ZONA B · FUTSAL',
+    id: 'g-2',
+    mode: 'futsal',
+    title: 'Setup Mode Futsal Indoor',
+    subtitle: 'Gawang baja ringan dan garis lapangan futsal siap pakai.',
+    tag: 'MODE 02 · FUTSAL',
     photo: MEDIA.futsal1,
-    accent: '#22C55E',
-    meta: '5v5 Indoor · Gawang Standar',
+    accent: '#16A34A',
   },
   {
-    id: 'slide-volley-1',
-    facilityId: 'gor-volleyball',
-    title: 'Lapangan Voli Standar',
-    subtitle: 'Net tension pro · Ruang lompat vertikal tinggi 12m',
-    tag: 'ZONA C · VOLI',
+    id: 'g-3',
+    mode: 'volleyball',
+    title: 'Setup Mode Voli 6v6',
+    subtitle: 'Net tension presisi dengan tinggi plafon 12 meter.',
+    tag: 'MODE 03 · VOLI',
     photo: MEDIA.volleyball1,
-    accent: '#38BDF8',
-    meta: '6v6 Official · Net Adjustable',
+    accent: '#0284C7',
   },
   {
-    id: 'slide-badminton-1',
-    facilityId: 'gor-badminton',
-    title: 'Lapangan Bulu Tangkis',
-    subtitle: 'Karpet PVC BWF-spec · Sirkulasi udara bebas angin samping',
-    tag: 'ZONA D · BADMINTON',
+    id: 'g-4',
+    mode: 'badminton',
+    title: 'Setup Mode Bulu Tangkis',
+    subtitle: 'Pencahayaan anti-silau dan bebas angin samping.',
+    tag: 'MODE 04 · BADMINTON',
     photo: MEDIA.badminton1,
-    accent: '#D4FF3F',
-    meta: 'Singles / Doubles · 4 Line',
+    accent: '#84CC16',
   },
   {
-    id: 'slide-arena-action',
-    facilityId: 'gor-basketball',
-    title: 'Atmosfer Pertandingan Kampus',
-    subtitle: 'Sparring UKM, fun match lintas jurusan, dan turnamen BINUSIAN',
-    tag: 'KOMUNITAS · LIVE',
-    photo: MEDIA.basketball2,
-    accent: '#F59E0B',
-    meta: 'Gratis 100% Civitas BINUS',
+    id: 'g-5',
+    mode: 'basketball',
+    title: 'Fasilitas Pendukung GOR',
+    subtitle: 'Area pemanasan, papan skor, dan check-in QR petugas lapangan.',
+    tag: 'FASILITAS · GOR',
+    photo: MEDIA.arenaWide,
+    accent: '#0EA5E9',
   },
   {
-    id: 'slide-futsal-action',
-    facilityId: 'gor-futsal',
-    title: 'Sesi Sore & Golden Hour',
-    subtitle: 'Jam favorit 15:00–19:00 WIB dengan penguncian anti double-booking',
-    tag: 'PRIME TIME · WIB',
+    id: 'g-6',
+    mode: 'futsal',
+    title: 'Sesi Sore 15:00–19:00 WIB',
+    subtitle: 'Satu slot = satu lapangan penuh tanpa bentrok antar cabang.',
+    tag: 'ANTI DOUBLE-BOOKING',
     photo: MEDIA.futsal3,
     accent: '#10B981',
-    meta: '06:00 – 19:00 WIB Setiap Hari',
-  },
-  {
-    id: 'slide-huddle',
-    facilityId: 'gor-volleyball',
-    title: 'Cari Teman Sparring',
-    subtitle: 'Aktifkan mode Open Sparring saat booking agar audiens bisa bergabung',
-    tag: 'INTERAKTIF · SPARRING',
-    photo: MEDIA.campusHuddle,
-    accent: '#60A5FA',
-    meta: 'Realtime Court Pulse',
   },
 ]
-
-export const DEMO_USERS: UserAccount[] = [
-  {
-    id: '11111111-1111-4111-8111-111111111101',
-    identifier: '2702248190',
-    email: 'christian.immanuel@binus.ac.id',
-    full_name: 'Christian Immanuel',
-    role: 'student',
-    status: 'active',
-    avatar_tint: '#0EA5E9',
-    department: 'Computer Science · BINUS @Malang',
-  },
-  {
-    id: '11111111-1111-4111-8111-111111111102',
-    identifier: 'D5192',
-    email: 'hendra.wijaya@binus.ac.id',
-    full_name: 'Dr. Hendra Wijaya',
-    role: 'lecturer',
-    status: 'active',
-    avatar_tint: '#10B981',
-    department: 'Faculty Member · School of Computer Science',
-  },
-  {
-    id: '11111111-1111-4111-8111-111111111103',
-    identifier: 'S1048',
-    email: 'rina.kusuma@binus.ac.id',
-    full_name: 'Rina Kusuma',
-    role: 'staff',
-    status: 'active',
-    avatar_tint: '#F59E0B',
-    department: 'Student Affairs & Campus Operations',
-  },
-  {
-    id: '11111111-1111-4111-8111-111111111104',
-    identifier: 'ADM-01',
-    email: 'gor.admin@binus.ac.id',
-    full_name: 'Admin GOR BINUS',
-    role: 'admin',
-    status: 'active',
-    avatar_tint: '#EF4444',
-    department: 'Sports Facility Administrator',
-  },
-  {
-    id: '11111111-1111-4111-8111-111111111105',
-    identifier: 'MGR-01',
-    email: 'facility.mgr@binus.ac.id',
-    full_name: 'Facility Manager',
-    role: 'facility_manager',
-    status: 'active',
-    avatar_tint: '#6366F1',
-    department: 'Campus Infrastructure & Utilization',
-  },
-]
-
-export const DEFAULT_FACILITIES: SportsFacility[] = [
-  {
-    id: 'gor-basketball',
-    name: 'Lapangan Basket Utama',
-    short_name: 'Basket',
-    sport_type: 'basketball',
-    location: 'GOR Serbaguna BINUS @Malang · Zona A',
-    status: 'active',
-    maintenance_note: null,
-    open_hour: 6,
-    close_hour: 19,
-    surface: 'Hardwood Maple-Grade',
-    capacity: '10 Pemain (5v5)',
-    tagline: 'Ring kaca tempered, garis FIBA, pantulan presisi untuk scrimmage & UKM.',
-    accent_hex: '#FF6B2B',
-    hero_photo: MEDIA.basketball1,
-    gallery_photos: [MEDIA.basketball1, MEDIA.basketball2, MEDIA.basketball3, MEDIA.courtShoes],
-  },
-  {
-    id: 'gor-futsal',
-    name: 'Lapangan Futsal Indoor',
-    short_name: 'Futsal',
-    sport_type: 'futsal',
-    location: 'GOR Serbaguna BINUS @Malang · Zona B',
-    status: 'active',
-    maintenance_note: null,
-    open_hour: 6,
-    close_hour: 19,
-    surface: 'Interlock Vinyl Pro',
-    capacity: '10 Pemain (5v5)',
-    tagline: 'Lantai interlock empuk ramah lutut, gawang jaring baja, dan pencahayaan merata.',
-    accent_hex: '#16A34A',
-    hero_photo: MEDIA.futsal1,
-    gallery_photos: [MEDIA.futsal1, MEDIA.futsal2, MEDIA.futsal3, MEDIA.arenaWide],
-  },
-  {
-    id: 'gor-volleyball',
-    name: 'Lapangan Voli Standar',
-    short_name: 'Voli',
-    sport_type: 'volleyball',
-    location: 'GOR Serbaguna BINUS @Malang · Zona C',
-    status: 'active',
-    maintenance_note: null,
-    open_hour: 6,
-    close_hour: 19,
-    surface: 'Synthetic Shock-Absorb',
-    capacity: '12 Pemain (6v6)',
-    tagline: 'Plafon tinggi 12m bebas halangan untuk serve & spike kompetitif.',
-    accent_hex: '#0284C7',
-    hero_photo: MEDIA.volleyball1,
-    gallery_photos: [MEDIA.volleyball1, MEDIA.volleyball2, MEDIA.campusHuddle, MEDIA.arenaWide],
-  },
-  {
-    id: 'gor-badminton',
-    name: 'Lapangan Bulu Tangkis',
-    short_name: 'Bulu Tangkis',
-    sport_type: 'badminton',
-    location: 'GOR Serbaguna BINUS @Malang · Zona D',
-    status: 'active',
-    maintenance_note: null,
-    open_hour: 6,
-    close_hour: 19,
-    surface: 'PVC Cushion Mat (BWF Spec)',
-    capacity: '4 Pemain (2v2)',
-    tagline: 'Karpet grip maksimal dengan ventilasi terarah tanpa hembusan angin ke shuttlecock.',
-    accent_hex: '#65A30D',
-    hero_photo: MEDIA.badminton1,
-    gallery_photos: [MEDIA.badminton1, MEDIA.badminton2, MEDIA.courtShoes, MEDIA.arenaWide],
-  },
-]
-
-export const ROLE_LABELS: Record<string, string> = {
-  student: 'Mahasiswa',
-  lecturer: 'Dosen',
-  staff: 'Staf Kampus',
-  admin: 'Admin GOR',
-  facility_manager: 'Facility Manager',
-}
