@@ -1,0 +1,25 @@
+# Dependencies & Build Outputs
+node_modules/
+Apps/web/node_modules/
+Apps/web/dist/
+Apps/backend/target/
+Apps/mobile/build/
+Apps/mobile/.dart_tool/
+Apps/mobile/.flutter-plugins
+Apps/mobile/.flutter-plugins-dependencies
+
+# Environment & Secrets
+.env
+.env.local
+Apps/web/.env
+Apps/web/.env.local
+
+# Local SQLite runtime files
+*.db-shm
+*.db-wal
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+.idea/
+*.iml

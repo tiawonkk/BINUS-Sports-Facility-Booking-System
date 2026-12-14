@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BINUS @Malang GOR — Pure Glass + Sans &amp; Serif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --stage-bg: #EEF0F4;
+      --bg-app: #FFFFFF;
+      --glass-card: rgba(255, 255, 255, 0.76);
+      --glass-dock: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(226, 232, 240, 0.95);
+      --bg-subtle: #F1F5F9;
+
+      --ink: #111315;
+      --secondary: #475569;
+      --muted: #64748B;
+
+      --cta-bg: #111315;
+      --cta-fg: #FFFFFF;
+
+      --cobalt: #1D4ED8;
+      --cobalt-fill: #1D4ED8;
+      --cobalt-soft: rgba(239, 246, 255, 0.85);
+      --cobalt-border: #BFDBFE;
+
+      --emerald: #15803D;
+      --emerald-soft: rgba(236, 253, 245, 0.88);
+      --emerald-border: #BBF7D0;
+
+      --danger: #DC2626;
+      --danger-soft: rgba(254, 242, 242, 0.9);
+      --danger-border: #FECACA;
+
+      --orb-1: rgba(219, 234, 254, 0.65);
+      --orb-2: rgba(224, 231, 255, 0.50);
+      --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    body.dark-theme {
+      --stage-bg: #0E1014;
+      --bg-app: #17191E;
+      --glass-card: rgba(35, 39, 48, 0.74);
+      --glass-dock: rgba(34, 38, 47, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --bg-subtle: #2A2F3A;
+
+      --ink: #F8FAFC;
+      --secondary: #CBD5E1;
+      --muted: #94A3B8;
+
+      --cta-bg: #F8FAFC;
+      --cta-fg: #111315;
+
+      --cobalt: #60A5FA;
+      --cobalt-fill: #2563EB;
+      --cobalt-soft: rgba(30, 58, 138, 0.42);
+      --cobalt-border: rgba(59, 130, 246, 0.40);
+
+      --emerald: #4ADE80;
+      --emerald-soft: rgba(20, 83, 45, 0.50);
+      --emerald-border: rgba(34, 197, 94, 0.35);
+
+      --danger: #F87171;
+      --danger-soft: rgba(127, 29, 29, 0.42);
+      --danger-border: rgba(239, 68, 68, 0.35);
+
+      --orb-1: rgba(29, 78, 216, 0.25);
+      --orb-2: rgba(51, 65, 85, 0.32);
+      --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--stage-bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      transition: background 180ms ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--glass-dock);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .seg {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+    }
+    select.ctrl {
+      background: var(--glass-card);
+      color: var(--ink);
+      border: 1px solid var(--glass-border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stage { max-width: 1340px; margin: 0 auto; padding: 28px 20px 56px; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 390px));
+      gap: 28px;
+      justify-content: center;
+    }
+    .single-stage { display: flex; justify-content: center; }
+
+    .phone {
+      width: 390px;
+      height: 844px;
+      background: var(--bg-app);
+      border-radius: 42px;
+      border: 1.5px solid var(--glass-border);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .orb-1, .orb-2 {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      top: -70px;
+      right: -50px;
+      width: 300px;
+      height: 260px;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 72%);
+    }
+    .orb-2 {
+      top: 210px;
+      left: -90px;
+      width: 260px;
+      height: 250px;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 72%);
+    }
+
+    .statusbar {
+      position: relative;
+      z-index: 5;
+      padding: 12px 24px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .island { width: 96px; height: 24px; border-radius: 999px; background: #0D0F12; }
+    .scroll {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 24px 102px;
+    }
+    .scroll::-webkit-scrollbar { width: 3px; }
+    .scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 99px; }
+
+    .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .glass {
+      background: var(--glass-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--card-shadow);
+      border-radius: 22px;
+    }
+    .badge-avail {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .dock-wrap { position: absolute; left: 21px; right: 21px; bottom: 18px; z-index: 20; }
+    .dock {
+      height: 60px;
+      padding: 5px;
+      background: var(--glass-dock);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      gap: 4px;
+    }
+    .dock button {
+      flex: 1;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .dock button.active {
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      font-weight: 700;
+    }
+
+    @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.95; } }
+    .skel { background: var(--bg-subtle); border-radius: 10px; animation: pulse 1.4s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">G</div>
+        <div>
+          <div style="font-size:14px;font-weight:800;letter-spacing:-0.02em;">BINUS @Malang GOR</div>
+          <div style="font-size:11.5px;color:var(--muted);">Pure Glassmorphism / Sans &amp; Serif / Zero Dots</div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="seg">
+          <button id="th-light" class="active" type="button">Pure White (#FFFFFF)</button>
+          <button id="th-dark" type="button">Dark Gray (#17191E)</button>
+        </div>
+        <div class="seg">
+          <button id="m-single" class="active" type="button">Interactive</button>
+          <button id="m-all" type="button">Semua 7 Layar</button>
+        </div>
+        <select id="role-sel" class="ctrl">
+          <option value="student">Mahasiswa</option>
+          <option value="lecturer">Dosen</option>
+          <option value="admin">Admin GOR</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage" id="stage"></main>
+
+  <script>
+    const SLOTS = ['06:00','07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+    const SPORTS = ['Basket', 'Futsal', 'Voli', 'Bulu Tangkis'];
+
+    let st = {
+      dark: false,
+      mode: 'single',
+      role: 'student',
+      screen: 'home',
+      sport: 'Basket',
+      date: '14',
+      selectedSlot: '18:00',
+      maintenance: false,
+      reportPeriod: 'Harian',
+      booked: ['07:00', '08:00', '12:00', '16:00'],
+      bookings: [
+        { id: 'BNS-261214-019', sport: 'Mode Basket', date: '14 Des 2026', slot: '16:00–17:00', start: '16:00', status: 'Aktif' },
+        { id: 'BNS-261213-008', sport: 'Mode Futsal', date: '13 Des 2026', slot: '17:00–18:00', start: '17:00', status: 'Selesai' },
+        { id: 'BNS-261211-004', sport: 'Mode Voli', date: '11 Des 2026', slot: '09:00–10:00', start: '09:00', status: 'Dibatalkan' }
+      ],
+      filter: 'Aktif'
+    };
+
+    const nextH = (s) => String(parseInt(s.split(':')[0], 10) + 1).padStart(2, '0') + ':00';
+
+    function progressHTML(step, left, right) {
+      return `
+        <div style="margin-bottom:16px;">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px;">
+            ${[1,2,3].map(i => `<div style="height:4px;border-radius:99px;background:${i <= step ? 'var(--cobalt-fill)' : 'var(--bg-subtle)'};"></div>`).join('')}
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;">
+            <span style="font-weight:700;color:var(--ink);">${left}</span>
+            <span style="color:var(--secondary);">${right}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function screenLogin() {
+      return `
+        <div class="scroll" style="padding-top:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+            <span style="padding:5px 11px;border-radius:99px;background:var(--cobalt-soft);border:1px solid var(--cobalt-border);color:var(--cobalt);font-size:10px;font-weight:700;">BINUS @MALANG</span>
+            <span class="mono" style="font-size:11px;font-weight:600;color:var(--secondary);">06:00–19:00</span>
+          </div>
+          <h1 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.03em;line-height:1.14;">
+            Satu arena,<br/><span class="serif-accent" style="font-size:38px;color:var(--cobalt);">bebas bentrok</span>
+          </h1>
+          <p style="margin:12px 0 24px;font-size:13px;line-height:1.55;color:var(--secondary);">
+            Reservasi Lapangan Serbaguna kampus lebih cepat dengan akun resmi BINUS
+          </p>
+          <div class="glass" style="padding:18px;margin-bottom:20px;">
+            <label style="display:block;font-size:11.5px;font-weight:600;color:var(--secondary);margin-bottom:6px;">NIM / NIP / Email BINUS</label>
+            <input readonly value="${st.role === 'admin' ? 'ADM-01' : (st.role === 'lecturer' ? 'D5192' : '2702248190')}" class="mono"
+              style="width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--glass-border);background:var(--bg-subtle);font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:14px;"/>
+            <label style="display:block;font-size:11.5px;font-weight:600;color:var(--secondary);margin-bottom:6px;">Kata Sandi</label>
+            <input type="password" readonly value="binus2026"
+              style="width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--glass-border);background:var(--bg-subtle);font-size:14px;color:var(--ink);"/>
+          </div>
+          <div style="font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:8px;">Akses cepat akun demo</div>
+          <div style="display:flex;gap:8px;margin-bottom:36px;">
+            ${[['student','Mahasiswa'],['lecturer','Dosen'],['admin','Admin GOR']].map(([r,l]) => `
+              <button type="button" data-role="${r}" style="padding:7px 13px;border-radius:99px;border:1px solid ${st.role===r?'var(--cta-bg)':'var(--glass-border)'};background:${st.role===r?'var(--cta-bg)':'var(--glass-card)'};color:${st.role===r?'var(--cta-fg)':'var(--secondary)'};font-size:11px;font-weight:700;cursor:pointer;">${l}</button>
+            `).join('')}
+          </div>
+          <button type="button" data-go="${st.role === 'admin' ? 'admin' : 'home'}" class="btn-primary" style="border-radius:99px;padding:16px;">Masuk ke GOR  →</button>
+        </div>
+      `;
+    }
+
+    function screenHome() {
+      const futureAvail = SLOTS.filter(s => parseInt(s, 10) >= 10 && !st.booked.includes(s));
+      const availCount = st.maintenance ? 0 : futureAvail.length;
+      const pct = Math.round((availCount / 13) * 100);
+      const activeBooking = st.bookings.find(b => b.status === 'Aktif');
+
+      return `
+        <div class="scroll">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                <span style="padding:2px 9px;border-radius:99px;background:var(--cobalt-soft);border:1px solid var(--cobalt-border);color:var(--cobalt);font-size:10px;font-weight:700;">Mahasiswa</span>
+                <span class="mono" style="font-size:11px;color:var(--muted);">2702248190</span>
+              </div>
+              <div style="font-size:26px;font-weight:800;letter-spacing:-0.025em;">
+                Halo, <span class="serif-accent" style="font-size:30px;color:var(--cobalt);">Christian</span>
+              </div>
+            </div>
+            <button type="button" data-go="login" class="glass" style="width:40px;height:40px;border-radius:99px;font-weight:800;font-size:12.5px;color:var(--ink);cursor:pointer;">CI</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px;">
+            ${[['Sen','14'],['Sel','15'],['Rab','16'],['Kam','17'],['Jum','18'],['Sab','19']].map(([d,n]) => `
+              <button type="button" data-date="${n}" class="${st.date===n?'':'glass'}" style="padding:8px 0;border-radius:16px;border:1px solid ${st.date===n?'var(--cta-bg)':'var(--glass-border)'};background:${st.date===n?'var(--cta-bg)':'var(--glass-card)'};color:${st.date===n?'var(--cta-fg)':'var(--ink)'};cursor:pointer;">
+                <div style="font-size:10px;font-weight:600;color:var(--muted);">${d}</div>
+                <div class="mono" style="font-size:14.5px;font-weight:700;margin-top:2px;">${n}</div>
+              </button>
+            `).join('')}
+          </div>
+
+          <div style="display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;">
+            ${SPORTS.map(sp => `
+              <button type="button" data-sport="${sp}" style="flex:0 0 auto;padding:7px 14px;border-radius:99px;border:1px solid ${st.sport===sp?'var(--cobalt-fill)':'var(--glass-border)'};background:${st.sport===sp?'var(--cobalt-fill)':'var(--glass-card)'};color:${st.sport===sp?'#FFF':'var(--secondary)'};font-size:11.5px;font-weight:700;cursor:pointer;">${sp}</button>
+            `).join('')}
+          </div>
+
+          <!-- Frosted Glass Hero Card (Zero top stripe, Sans + Serif title) -->
+          <div class="glass" style="padding:18px 20px 20px;margin-bottom:18px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <span style="padding:4px 10px;border-radius:99px;background:var(--cobalt-soft);border:1px solid var(--cobalt-border);color:var(--cobalt);font-size:10.5px;font-weight:700;">Mode ${st.sport}</span>
+              <span class="mono" style="font-size:11px;font-weight:600;color:var(--muted);">06:00–19:00</span>
+            </div>
+            <div style="font-size:22px;font-weight:800;letter-spacing:-0.02em;">
+              Lapangan <span class="serif-accent" style="font-size:26px;">Serbaguna</span>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:6px;margin:8px 0 12px;">
+              <span class="mono" style="font-size:28px;font-weight:800;">${availCount}</span>
+              <span style="font-size:13px;color:var(--secondary);font-weight:500;">slot tersedia hari ini</span>
+            </div>
+            <div style="height:6px;border-radius:99px;background:var(--bg-subtle);overflow:hidden;margin-bottom:16px;">
+              <div style="height:100%;width:${pct}%;background:var(--cobalt-fill);border-radius:99px;"></div>
+            </div>
+            <button type="button" data-go="schedule" class="btn-primary">Pilih Jam Bermain  →</button>
+          </div>
+
+          ${activeBooking ? `
+            <div style="font-size:12px;font-weight:700;color:var(--secondary);margin-bottom:8px;">Jadwal kamu hari ini</div>
+            <button type="button" data-go="receipt" class="glass" style="width:100%;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;margin-bottom:18px;color:var(--ink);">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="padding:2px 8px;border-radius:99px;background:var(--cobalt-soft);color:var(--cobalt);font-size:10px;font-weight:700;">${activeBooking.sport}</span>
+                  <span class="mono" style="font-size:12.5px;font-weight:700;">${activeBooking.slot} WIB</span>
+                </div>
+                <div style="display:flex;gap:12px;margin-top:6px;font-size:11.5px;color:var(--secondary);">
+                  <span>Lapangan Serbaguna</span>
+                  <span class="mono" style="color:var(--muted);">${activeBooking.id}</span>
+                </div>
+              </div>
+              <span style="width:34px;height:34px;border-radius:11px;background:var(--bg-subtle);display:grid;place-items:center;font-weight:700;">↗</span>
+            </button>
+          ` : ''}
+
+          <div style="font-size:12px;font-weight:700;color:var(--secondary);margin-bottom:8px;">Slot terdekat</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+            ${futureAvail.slice(0, 3).map(s => `
+              <button type="button" data-quick-slot="${s}" class="glass" style="padding:12px 8px;text-align:center;cursor:pointer;border-radius:18px;color:var(--ink);">
+                <div class="mono" style="font-size:11px;font-weight:700;margin-bottom:8px;">${s}–${nextH(s)}</div>
+                <span class="badge-avail">Tersedia</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function screenSchedule() {
+      const groups = [
+        ['Pagi', ['07:00','08:00','09:00','10:00']],
+        ['Siang', ['11:00','12:00','13:00','14:00']],
+        ['Sore', ['15:00','16:00','17:00','18:00']]
+      ];
+      return `
+        <div class="scroll" style="padding-bottom:170px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <button type="button" data-go="home" class="glass" style="width:36px;height:36px;border-radius:99px;font-weight:700;color:var(--ink);cursor:pointer;">←</button>
+            <span style="font-size:14.5px;font-weight:700;">Pilih Jam</span>
+            <span style="width:36px;"></span>
+          </div>
+          ${progressHTML(2, 'Langkah 2 dari 3', 'Pilih slot 1 jam')}
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div>
+              <div style="font-size:21px;font-weight:800;">Lapangan <span class="serif-accent" style="font-size:24px;">Serbaguna</span></div>
+              <div style="font-size:12px;color:var(--secondary);margin-top:2px;">Senin, ${st.date} Des 2026</div>
+            </div>
+            <span style="padding:4px 10px;border-radius:99px;background:var(--cobalt-soft);border:1px solid var(--cobalt-border);color:var(--cobalt);font-size:10.5px;font-weight:700;">Mode ${st.sport}</span>
+          </div>
+
+          ${groups.map(([lbl, list]) => `
+            <div style="margin-bottom:16px;">
+              <div style="font-size:12px;font-weight:700;color:var(--secondary);margin-bottom:8px;">${lbl}</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                ${list.map(s => {
+                  const hr = parseInt(s, 10);
+                  const isPast = hr < 9;
+                  const isNow = hr === 9;
+                  const isMine = st.bookings.some(b => b.status === 'Aktif' && b.start === s);
+                  const isBooked = st.booked.includes(s) && !isMine;
+                  const isSel = st.selectedSlot === s;
+
+                  if (isSel) {
+                    return `<button type="button" data-pick="${s}" style="padding:11px 10px;border-radius:13px;border:1px solid var(--cobalt-fill);background:var(--cobalt-fill);color:#FFF;display:flex;align-items:center;justify-content:space-between;cursor:pointer;">
+                      <span class="mono" style="font-size:10.5px;font-weight:700;">${s}–${nextH(s)}</span>
+                      <span style="font-size:10px;font-weight:700;">Dipilih ✓</span>
+                    </button>`;
+                  }
+                  if (isMine) {
+                    return `<button type="button" disabled style="padding:11px 10px;border-radius:13px;border:1px solid var(--cobalt-border);background:var(--cobalt-soft);color:var(--cobalt);display:flex;align-items:center;justify-content:space-between;">
+                      <span class="mono" style="font-size:10.5px;font-weight:700;">${s}–${nextH(s)}</span>
+                      <span style="font-size:10px;font-weight:700;">Jadwalmu</span>
+                    </button>`;
+                  }
+                  if (isPast || isNow || isBooked || st.maintenance) {
+                    const tag = st.maintenance ? 'Tutup' : (isNow ? 'Berlangsung' : (isPast ? 'Selesai' : 'Terisi'));
+                    return `<button type="button" disabled style="padding:11px 10px;border-radius:13px;border:0;background:var(--bg-subtle);color:var(--muted);display:flex;align-items:center;justify-content:space-between;">
+                      <span class="mono" style="font-size:10.5px;font-weight:600;">${s}–${nextH(s)}</span>
+                      <span style="font-size:9.5px;font-weight:600;">${tag}</span>
+                    </button>`;
+                  }
+                  return `<button type="button" data-pick="${s}" class="glass" style="padding:9px 10px;border-radius:13px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--ink);">
+                    <span class="mono" style="font-size:10.5px;font-weight:700;">${s}–${nextH(s)}</span>
+                    <span class="badge-avail">Tersedia</span>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        ${st.selectedSlot ? `
+          <div class="glass" style="position:absolute;left:20px;right:20px;bottom:88px;z-index:18;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;background:var(--glass-dock);">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--cobalt);">Mode ${st.sport}</div>
+              <div class="mono" style="font-size:13.5px;font-weight:700;margin-top:2px;">${st.selectedSlot}–${nextH(st.selectedSlot)} WIB</div>
+            </div>
+            <button type="button" data-book="1" class="btn-primary" style="width:auto;padding:12px 18px;">Pesan Slot →</button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function screenReceipt() {
+      const b = st.bookings[0];
+      return `
+        <div class="scroll">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <button type="button" data-go="bookings" class="glass" style="width:36px;height:36px;border-radius:99px;font-weight:700;color:var(--ink);cursor:pointer;">←</button>
+            <span style="font-size:14.5px;font-weight:700;">Tiket Reservasi</span>
+            <span style="width:36px;"></span>
+          </div>
+          ${progressHTML(3, 'Langkah 3 dari 3', 'Reservasi aktif')}
+          <div class="glass" style="overflow:hidden;border-radius:26px;margin-bottom:16px;">
+            <div style="background:#111315;color:#FFF;padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="mono" style="font-size:10px;font-weight:700;color:#94A3B8;">E-RECEIPT GOR</span>
+                <span style="padding:3px 10px;border-radius:99px;background:var(--cobalt-fill);font-size:10px;font-weight:700;">${b.status}</span>
+              </div>
+              <div style="font-size:22px;font-weight:800;margin-top:8px;">
+                Lapangan <span class="serif-accent" style="font-size:25px;color:#93C5FD;">Serbaguna</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;">
+                <span style="color:#CBD5E1;">${b.sport}</span>
+                <span class="mono" style="font-weight:700;">${b.slot} WIB</span>
+              </div>
+            </div>
+            <div style="padding:18px 20px;display:grid;gap:12px;font-size:12px;">
+              <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Kode Booking</span><span class="mono" style="font-weight:700;">${b.id}</span></div>
+              <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Tanggal</span><span style="font-weight:700;">${b.date}</span></div>
+              <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Pemesan</span><span style="font-weight:700;">Christian Immanuel</span></div>
+              <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">NIM</span><span class="mono" style="font-weight:600;color:var(--secondary);">2702248190</span></div>
+            </div>
+            <div style="border-top:1px solid var(--glass-border);padding:18px 20px;display:flex;align-items:center;gap:14px;">
+              <div style="width:72px;height:72px;border-radius:14px;background:#FFF;color:#111315;border:1px solid #E2E8F0;display:grid;place-items:center;font-weight:800;" class="mono">QR</div>
+              <div>
+                <div style="font-size:13px;font-weight:700;">Scan saat tiba di GOR</div>
+                <div style="font-size:11.5px;color:var(--secondary);margin-top:3px;line-height:1.45;">Pembatalan gratis sebelum jam bermain dimulai</div>
+              </div>
+            </div>
+          </div>
+          ${b.status === 'Aktif' ? `
+            <button type="button" data-cancel="${b.id}" style="width:100%;padding:14px;border-radius:16px;border:1px solid var(--danger-border);background:var(--danger-soft);color:var(--danger);font-family:var(--font-sans);font-size:13px;font-weight:700;cursor:pointer;">Batalkan Reservasi</button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function screenBookings() {
+      const list = st.bookings.filter(b => b.status === st.filter);
+      return `
+        <div class="scroll">
+          <div style="font-size:26px;font-weight:800;letter-spacing:-0.025em;margin:6px 0 14px;">
+            Riwayat <span class="serif-accent" style="font-size:30px;color:var(--cobalt);">Reservasi</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:16px;">
+            ${['Aktif','Selesai','Dibatalkan'].map(f => `
+              <button type="button" data-filter="${f}" style="padding:7px 14px;border-radius:99px;border:1px solid ${st.filter===f?'var(--cta-bg)':'var(--glass-border)'};background:${st.filter===f?'var(--cta-bg)':'var(--glass-card)'};color:${st.filter===f?'var(--cta-fg)':'var(--secondary)'};font-size:11.5px;font-weight:700;cursor:pointer;">${f}</button>
+            `).join('')}
+          </div>
+          <div style="display:grid;gap:12px;">
+            ${list.map(b => `
+              <div class="glass" style="padding:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div style="font-size:14px;font-weight:700;">Lapangan Serbaguna</div>
+                  <span style="padding:4px 10px;border-radius:99px;font-size:10px;font-weight:700;background:${b.status==='Aktif'?'var(--cobalt-soft)':(b.status==='Dibatalkan'?'var(--danger-soft)':'var(--bg-subtle)')};color:${b.status==='Aktif'?'var(--cobalt)':(b.status==='Dibatalkan'?'var(--danger)':'var(--secondary)')};">${b.status}</span>
+                </div>
+                <div style="font-size:11.5px;font-weight:600;color:var(--cobalt);margin-top:3px;">${b.sport}</div>
+                <div style="display:flex;justify-content:space-between;margin-top:8px;" class="mono">
+                  <span style="font-size:11.5px;color:var(--secondary);">${b.date}  ${b.slot}</span>
+                  <span style="font-size:10.5px;color:var(--muted);">${b.id}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function screenAdmin() {
+      const heights = [22, 34, 42, 30, 18, 26, 16, 28, 36, 46, 52, 48, 40];
+      const active =  [1,  1,  1,  1,  0,  1,  0,  1,  0,  1,  1,  1,  1];
+      return `
+        <div class="scroll">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <div>
+              <div class="mono" style="font-size:10.5px;font-weight:700;color:var(--cobalt);">ADMIN GOR</div>
+              <div style="font-size:25px;font-weight:800;letter-spacing:-0.025em;">
+                Okupansi <span class="serif-accent" style="font-size:29px;color:var(--cobalt);">Arena</span>
+              </div>
+            </div>
+            <div class="seg">
+              ${['Harian','Bulanan'].map(p => `<button type="button" data-period="${p}" class="${st.reportPeriod===p?'active':''}">${p}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="glass" style="padding:18px 20px;margin-bottom:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;font-weight:600;color:var(--secondary);">Okupansi ${st.reportPeriod}</span>
+              <span class="mono" style="padding:3px 10px;border-radius:99px;background:var(--cobalt-soft);border:1px solid var(--cobalt-border);color:var(--cobalt);font-size:10px;font-weight:700;">10 / 13 sesi</span>
+            </div>
+            <div class="mono" style="font-size:32px;font-weight:800;margin:4px 0 12px;">74%</div>
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;height:56px;gap:5px;">
+              ${heights.map((h, i) => `<div style="flex:1;height:${h}px;border-radius:4px;background:${active[i]?'var(--cobalt-fill)':'var(--bg-subtle)'};"></div>`).join('')}
+            </div>
+            <div class="mono" style="display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);margin-top:8px;">
+              <span>06:00</span><span>12:00</span><span>19:00</span>
+            </div>
+          </div>
+
+          <div style="font-size:12px;font-weight:700;color:var(--secondary);margin-bottom:8px;">Kontrol Operasional</div>
+          <div class="glass" style="padding:16px 18px;margin-bottom:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--glass-border);">
+              <span style="font-size:14px;font-weight:700;">Lapangan Serbaguna</span>
+              <span style="padding:3px 10px;border-radius:99px;font-size:10px;font-weight:700;background:${st.maintenance?'var(--danger-soft)':'var(--cobalt-soft)'};color:${st.maintenance?'var(--danger)':'var(--cobalt)'};">${st.maintenance ? 'Maintenance' : 'Aktif'}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;">
+              <div>
+                <div style="font-size:13px;font-weight:700;">Mode Maintenance</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">Kunci sementara seluruh slot baru</div>
+              </div>
+              <button type="button" data-toggle-maint="1" aria-pressed="${st.maintenance}"
+                style="width:48px;height:28px;border-radius:99px;border:1px solid var(--glass-border);background:${st.maintenance?'var(--cobalt-fill)':'var(--bg-subtle)'};position:relative;cursor:pointer;">
+                <span style="position:absolute;top:2px;left:${st.maintenance?'22px':'2px'};width:22px;height:22px;border-radius:99px;background:#FFF;transition:left 150ms ease;"></span>
+              </button>
+            </div>
+          </div>
+
+          <div style="font-size:12px;font-weight:700;color:var(--secondary);margin-bottom:8px;">Distribusi Cabang Olahraga</div>
+          <div class="glass" style="padding:16px 18px;display:grid;gap:14px;">
+            ${[['Basket',42,'var(--cobalt-fill)'],['Futsal',34,'var(--ink)'],['Voli & Bulu Tangkis',24,'#94A3B8']].map(([n,p,c]) => `
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:6px;">
+                  <span>${n}</span><span class="mono" style="font-weight:700;">${p}%</span>
+                </div>
+                <div style="height:7px;border-radius:99px;background:var(--bg-subtle);overflow:hidden;">
+                  <div style="height:100%;width:${p}%;background:${c};border-radius:99px;"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function screenLoading() {
+      return `
+        <div class="scroll">
+          <div style="background:rgba(17,19,21,0.9);backdrop-filter:blur(18px);color:#FFF;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <span style="width:9px;height:9px;border-radius:99px;background:#3B82F6;"></span>
+            <div>
+              <div style="font-size:12.5px;font-weight:700;">Slot 18:00–19:00 terkunci</div>
+              <div style="font-size:10.5px;color:#94A3B8;">Jadwal lapangan diperbarui real-time</div>
+            </div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px;">Memuat ketersediaan</div>
+          <div class="glass" style="padding:20px;margin-bottom:18px;">
+            <div class="skel" style="width:96px;height:22px;border-radius:99px;margin-bottom:14px;"></div>
+            <div class="skel" style="width:210px;height:24px;margin-bottom:12px;"></div>
+            <div class="skel" style="width:140px;height:18px;margin-bottom:16px;"></div>
+            <div class="skel" style="width:100%;height:42px;border-radius:12px;"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="skel" style="height:42px;"></div><div class="skel" style="height:42px;"></div>
+            <div class="skel" style="height:42px;"></div><div class="skel" style="height:42px;"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function dockHTML(scr) {
+      if (scr === 'login') return '';
+      const isAdmin = st.role === 'admin' || scr === 'admin';
+      const tabs = [
+        ['home', 'Beranda'],
+        ['schedule', 'Jadwal'],
+        ['bookings', 'Riwayat'],
+        isAdmin ? ['admin', 'Kelola'] : ['receipt', 'Tiket']
+      ];
+      return `
+        <div class="dock-wrap">
+          <nav class="dock">
+            ${tabs.map(([id, lbl]) => `<button type="button" data-go="${id}" class="${scr===id?'active':''}">${lbl}</button>`).join('')}
+          </nav>
+        </div>
+      `;
+    }
+
+    function phoneHTML(scr) {
+      const map = { login: screenLogin, home: screenHome, schedule: screenSchedule, receipt: screenReceipt, bookings: screenBookings, admin: screenAdmin, loading: screenLoading };
+      return `
+        <div class="phone">
+          <div class="orb-1"></div><div class="orb-2"></div>
+          <div class="statusbar"><span>09:41</span><div class="island"></div><span>5G 94%</span></div>
+          ${map[scr]()}
+          ${dockHTML(scr)}
+        </div>
+      `;
+    }
+
+    function render() {
+      document.body.classList.toggle('dark-theme', st.dark);
+      document.getElementById('th-light').classList.toggle('active', !st.dark);
+      document.getElementById('th-dark').classList.toggle('active', st.dark);
+      document.getElementById('m-single').classList.toggle('active', st.mode === 'single');
+      document.getElementById('m-all').classList.toggle('active', st.mode === 'all');
+
+      const stage = document.getElementById('stage');
+      if (st.mode === 'all') {
+        stage.innerHTML = `<div class="gallery">${['login','home','schedule','receipt','bookings','admin','loading'].map(phoneHTML).join('')}</div>`;
+      } else {
+        stage.innerHTML = `<div class="single-stage">${phoneHTML(st.screen)}</div>`;
+      }
+
+      stage.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { st.screen = b.dataset.go; render(); });
+      stage.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { st.role = b.dataset.role; document.getElementById('role-sel').value = st.role; render(); });
+      stage.querySelectorAll('[data-sport]').forEach(b => b.onclick = () => { st.sport = b.dataset.sport; render(); });
+      stage.querySelectorAll('[data-date]').forEach(b => b.onclick = () => { st.date = b.dataset.date; render(); });
+      stage.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { st.selectedSlot = b.dataset.pick; render(); });
+      stage.querySelectorAll('[data-quick-slot]').forEach(b => b.onclick = () => { st.selectedSlot = b.dataset.quickSlot; st.screen = 'schedule'; render(); });
+      stage.querySelectorAll('[data-book]').forEach(b => b.onclick = () => {
+        if (!st.selectedSlot) return;
+        st.booked.push(st.selectedSlot);
+        st.bookings.unshift({ id: 'BNS-261214-' + Math.floor(100 + Math.random()*899), sport: 'Mode ' + st.sport, date: st.date + ' Des 2026', slot: st.selectedSlot + '–' + nextH(st.selectedSlot), start: st.selectedSlot, status: 'Aktif' });
+        st.selectedSlot = null;
+        st.screen = 'receipt';
+        render();
+      });
+      stage.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => {
+        const item = st.bookings.find(x => x.id === b.dataset.cancel);
+        if (item) { item.status = 'Dibatalkan'; st.booked = st.booked.filter(s => s !== item.start); }
+        render();
+      });
+      stage.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { st.filter = b.dataset.filter; render(); });
+      stage.querySelectorAll('[data-period]').forEach(b => b.onclick = () => { st.reportPeriod = b.dataset.period; render(); });
+      stage.querySelectorAll('[data-toggle-maint]').forEach(b => b.onclick = () => { st.maintenance = !st.maintenance; render(); });
+    }
+
+    document.getElementById('th-light').onclick = () => { st.dark = false; render(); };
+    document.getElementById('th-dark').onclick = () => { st.dark = true; render(); };
+    document.getElementById('m-single').onclick = () => { st.mode = 'single'; render(); };
+    document.getElementById('m-all').onclick = () => { st.mode = 'all'; render(); };
+    document.getElementById('role-sel').onchange = (e) => { st.role = e.target.value; st.screen = st.role === 'admin' ? 'admin' : 'home'; render(); };
+    render();
+  </script>
+</body>
+</html>
