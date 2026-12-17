@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @layer base {
   :root {
@@ -8,12 +8,12 @@
     /* Pure White + Joyful Pastel Campus Palette */
     --bg-canvas: #FFFFFF;
     --bg-surface: #FFFFFF;
-    --border-hairline: #ECEEF2;
-    --ink-primary: #1F2937;
-    --ink-secondary: #64748B;
+    --border-hairline: #E7E5E4;
+    --ink-primary: #292524;
+    --ink-secondary: #78716C;
 
-    --pastel-sky-bg: #E0F2FE;
-    --pastel-sky-fg: #0284C7;
+    --pastel-sky-bg: #FFEDD5;
+    --pastel-sky-fg: #F97316;
     --pastel-mint-bg: #DCFCE7;
     --pastel-mint-fg: #15803D;
     --pastel-peach-bg: #FFEDD5;
@@ -43,7 +43,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #38BDF8;
+    outline: 2px solid #FB923C;
     outline-offset: 2px;
   }
 }

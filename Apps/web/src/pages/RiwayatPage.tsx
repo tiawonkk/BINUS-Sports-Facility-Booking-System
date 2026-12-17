@@ -48,14 +48,14 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
   if (!currentUser) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-        <div className="rounded-lg border border-[#ECEEF2] bg-white p-8 text-center shadow-sm">
+        <div className="rounded-lg border border-[#E7E5E4] bg-white p-8 text-center shadow-sm">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-[#EFF6FF] text-[#0055A5]">
             <Lock className="h-5 w-5" />
           </div>
           <h1 className="mt-4 text-2xl font-extrabold text-[#0F172A]">
             Masuk untuk Melihat Riwayat &amp; QR Tiket
           </h1>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[#64748B]">
+          <p className="mx-auto mt-2 max-w-md text-sm text-[#78716C]">
             Riwayat pemesanan, QR Check-In, dan pengingat 15 menit sebelum mulai hanya tampil untuk
             akun yang sudah login.
           </p>
@@ -101,7 +101,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
   const statusBadge = (status: BookingRecord['status']) => {
     switch (status) {
       case 'active':
-        return 'bg-[#EFF6FF] text-[#0B4F96]'
+        return 'bg-[#EFF6FF] text-[#9A3412]'
       case 'checked_in':
         return 'bg-[#FEF3C7] text-[#B45309]'
       case 'completed':
@@ -109,7 +109,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
       case 'cancelled':
         return 'bg-[#FEF2F2] text-[#B91C1C]'
       default:
-        return 'bg-[#F8FAFC] text-[#64748B]'
+        return 'bg-[#FAFAF9] text-[#78716C]'
     }
   }
 
@@ -130,7 +130,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#ECEEF2] pb-5 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#E7E5E4] pb-5 sm:flex-row sm:items-end">
         <div>
           <span className="font-mono-code inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0055A5] uppercase">
             <ClipboardList className="h-3.5 w-3.5" />
@@ -150,7 +150,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
               className={`rounded-md px-3 py-1.5 text-xs font-bold transition ${
                 filter === tab
                   ? 'bg-[#0F172A] text-white'
-                  : 'border border-[#ECEEF2] bg-white text-[#475569] hover:border-[#0F172A]'
+                  : 'border border-[#E7E5E4] bg-white text-[#57534E] hover:border-[#0F172A]'
               }`}
             >
               {tab === 'all'
@@ -227,12 +227,12 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
       {/* Bookings List */}
       <div className="mt-6 space-y-3">
         {filtered.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#CBD5E1] bg-white px-6 py-12 text-center">
-            <ClipboardList className="mx-auto h-8 w-8 text-[#94A3B8]" />
+          <div className="rounded-lg border border-dashed border-[#D6D3D1] bg-white px-6 py-12 text-center">
+            <ClipboardList className="mx-auto h-8 w-8 text-[#A8A29E]" />
             <h3 className="mt-3 text-sm font-extrabold text-[#0F172A]">
               Belum ada data reservasi
             </h3>
-            <p className="mt-1 text-xs text-[#64748B]">
+            <p className="mt-1 text-xs text-[#78716C]">
               Anda belum memiliki reservasi pada filter ini. Mulai pesan Lapangan Serbaguna sekarang.
             </p>
             <button
@@ -253,7 +253,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
             return (
               <div
                 key={bk.id}
-                className="overflow-hidden rounded-lg border border-[#ECEEF2] bg-white shadow-sm"
+                className="overflow-hidden rounded-lg border border-[#E7E5E4] bg-white shadow-sm"
               >
                 <div className="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center">
                   <div className="flex items-center gap-4">
@@ -276,7 +276,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
                       <h3 className="mt-1 text-sm font-extrabold text-[#0F172A]">
                         Lapangan Serbaguna · {modeMeta.label}
                       </h3>
-                      <div className="font-mono-code mt-0.5 flex flex-wrap items-center gap-3 text-xs text-[#64748B]">
+                      <div className="font-mono-code mt-0.5 flex flex-wrap items-center gap-3 text-xs text-[#78716C]">
                         <span className="inline-flex items-center gap-1">
                           <Calendar className="h-3 w-3" /> {bk.booking_date}
                         </span>
@@ -315,15 +315,15 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
 
                 {/* Expandable Real QR Pass */}
                 {isExpanded && (
-                  <div className="flex flex-col items-center gap-5 border-t border-[#ECEEF2] bg-[#FAFBFD] p-5 sm:flex-row">
-                    <div className="rounded-md border border-[#ECEEF2] bg-white p-3">
+                  <div className="flex flex-col items-center gap-5 border-t border-[#E7E5E4] bg-[#FAFBFD] p-5 sm:flex-row">
+                    <div className="rounded-md border border-[#E7E5E4] bg-white p-3">
                       <QRCodeSVG value={bk.booking_code} size={136} level="M" />
                     </div>
                     <div className="text-center sm:text-left">
                       <div className="font-mono-code text-sm font-extrabold text-[#0F172A]">
                         {bk.booking_code}
                       </div>
-                      <p className="mt-1 max-w-md text-xs text-[#64748B]">
+                      <p className="mt-1 max-w-md text-xs text-[#78716C]">
                         Tunjukkan QR Code ini kepada <strong>Petugas Lapangan GOR</strong> minimal{' '}
                         <strong>15 menit sebelum mulai pada {reminder.checkInDeadline}</strong>. Setelah
                         terverifikasi, jam billing sesi Anda akan dimulai dan diselesaikan oleh

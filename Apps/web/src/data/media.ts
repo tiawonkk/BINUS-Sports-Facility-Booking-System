@@ -1,4 +1,4 @@
-import type { MultipurposeCourt, SportMode, SportModeMeta } from '../types'
+﻿import type { MultipurposeCourt, SportMode, SportModeMeta } from '../types'
 
 // All 14 URLs verified HTTP 200 OK (image/jpeg)
 export const MEDIA = {
@@ -72,7 +72,7 @@ export const SPORT_MODES: SportModeMeta[] = [
     equipment: 'Tiang & net tension adjustable · Plafon tinggi 12m',
     capacity: '12 Pemain · 6v6',
     tagline: 'Ruang vertikal lega untuk latihan serve, block, dan spike kompetitif.',
-    accentHex: '#0284C7',
+    accentHex: '#F97316',
     photo: MEDIA.volleyball1,
     gallery: [MEDIA.volleyball1, MEDIA.volleyball2, MEDIA.campusHuddle],
   },
@@ -129,7 +129,7 @@ export const ARENA_GALLERY_SLIDES: GallerySlide[] = [
     subtitle: 'Net tension presisi dengan tinggi plafon 12 meter.',
     tag: 'MODE 03 · VOLI',
     photo: MEDIA.volleyball1,
-    accent: '#0284C7',
+    accent: '#F97316',
   },
   {
     id: 'g-4',
@@ -147,7 +147,7 @@ export const ARENA_GALLERY_SLIDES: GallerySlide[] = [
     subtitle: 'Area pemanasan, papan skor, dan check-in QR petugas lapangan.',
     tag: 'FASILITAS · GOR',
     photo: MEDIA.arenaWide,
-    accent: '#0EA5E9',
+    accent: '#F59E0B',
   },
   {
     id: 'g-6',
