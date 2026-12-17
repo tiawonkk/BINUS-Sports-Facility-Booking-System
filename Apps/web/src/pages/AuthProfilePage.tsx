@@ -1,17 +1,8 @@
-﻿import React, { useState } from 'react'
-import {
-  AlertCircle,
-  CheckCircle2,
-  KeyRound,
-  Loader2,
-  QrCode,
-  ShieldCheck,
-  UserCheck,
-  UserPlus,
-} from 'lucide-react'
+import React, { useState } from 'react'
+import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react'
 import type { PageRoute, UserAccount } from '../types'
 import { completeUserProfile, loginUser, signUpUser } from '../lib/store'
-import { MEDIA } from '../data/media'
+import { CourtMark } from '../components/Logo'
 
 interface AuthProfilePageProps {
   mode: 'auth' | 'profil'
@@ -94,131 +85,132 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
       setError(res.error)
       return
     }
-    setSuccessMsg('Profil berhasil disimpan! Anda sekarang dapat memesan Lapangan Serbaguna.')
+    setSuccessMsg('Profil tersimpan. Sekarang kamu bisa memesan lapangan.')
     onAuthenticated(res.user, 'booking')
   }
 
-  // Profile Completion / Account Page
+  const errorBox = error && (
+    <div className="notice bg-bad-soft text-bad" role="alert">
+      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
+      <span>{error}</span>
+    </div>
+  )
+
+  // Profile completion and account page
   if (mode === 'profil' && currentUser) {
+    const isVerifier = currentUser.role === 'gor_verifier'
     return (
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        <div className="rounded-lg border border-[#E7E5E4] bg-white p-6 shadow-sm sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7E5E4] pb-5">
+      <div className="wrap pt-10 pb-28 md:pt-14 md:pb-20">
+        <div className="mx-auto max-w-[720px]">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <span className="font-mono-code inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0055A5] uppercase">
-                <UserCheck className="h-3.5 w-3.5" />
-                {currentUser.profile_completed ? 'Profil Civitas Terverifikasi' : 'Langkah Wajib Sebelum Booking'}
-              </span>
-              <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A]">
-                {currentUser.profile_completed ? 'Profil Akun Anda' : 'Lengkapi Profil Terlebih Dahulu'}
+              <h1 className="text-[36px] leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-[44px]">
+                {currentUser.profile_completed ? 'Profil' : 'Lengkapi profilmu'}
               </h1>
-              <p className="mt-1 text-xs text-[#78716C]">
-                Akun: <span className="font-mono-code text-[#0F172A]">{currentUser.email}</span> · Peran:{' '}
-                <strong>{currentUser.role === 'gor_verifier' ? 'Petugas Lapangan GOR' : 'User Book'}</strong>
+              <p className="mt-2 text-[16px] text-ink-2">
+                <span className="mono text-[14px]">{currentUser.email}</span> ·{' '}
+                {isVerifier ? 'Petugas GOR' : 'Pemesan'}
               </p>
             </div>
             <span
-              className={`rounded-md px-3 py-1 text-xs font-bold ${
-                currentUser.profile_completed
-                  ? 'bg-[#EAF7EF] text-[#146C3B]'
-                  : 'bg-[#FEF3C7] text-[#B45309]'
+              className={`chip ${
+                currentUser.profile_completed ? 'bg-ok-soft text-ok' : 'bg-accent-soft text-accent-ink'
               }`}
             >
-              {currentUser.profile_completed ? 'Profil Lengkap ✓' : 'Belum Lengkap'}
+              {currentUser.profile_completed ? 'Lengkap' : 'Belum lengkap'}
             </span>
           </div>
 
           {!currentUser.profile_completed && (
-            <div className="mt-5 flex items-start gap-2.5 rounded-md border border-[#FDE68A] bg-[#FFFBEB] p-3.5 text-xs text-[#92400E]">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>
-                Data profil meliputi Nama Lengkap, NIM atau NIP, Jurusan atau Unit, dan No. HP
-                digunakan oleh Petugas Lapangan GOR saat verifikasi QR Check-In di lokasi.
-              </span>
-            </div>
+            <p className="mt-6 text-[15px] leading-relaxed text-ink-2">
+              Petugas GOR mencocokkan nama, NIM atau NIP, jurusan, dan nomor HP ini dengan QR tiketmu
+              saat check-in.
+            </p>
           )}
 
-          <form onSubmit={handleCompleteProfile} className="mt-6 space-y-4">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <form onSubmit={handleCompleteProfile} className="card mt-8 space-y-5 p-6 sm:p-8">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-bold text-[#334155]">Nama Lengkap</label>
+                <label htmlFor="pf-name" className="field-label">
+                  Nama lengkap
+                </label>
                 <input
+                  id="pf-name"
                   type="text"
                   required
+                  autoComplete="name"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Nama sesuai kartu BINUSIAN"
-                  className="mt-1.5 w-full rounded-md border border-[#D6D3D1] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0055A5] focus:bg-white focus:outline-none"
+                  placeholder="Sesuai kartu BINUSIAN"
+                  className="field"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#334155]">NIM atau NIP</label>
+                <label htmlFor="pf-id" className="field-label">
+                  NIM atau NIP
+                </label>
                 <input
+                  id="pf-id"
                   type="text"
                   required
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder="Contoh: 2702248190 atau D5192"
-                  className="font-mono-code mt-1.5 w-full rounded-md border border-[#D6D3D1] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0055A5] focus:bg-white focus:outline-none"
+                  placeholder="2702248190"
+                  className="field mono"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#334155]">Jurusan atau Unit Kerja</label>
+                <label htmlFor="pf-dept" className="field-label">
+                  Jurusan atau unit kerja
+                </label>
                 <input
+                  id="pf-dept"
                   type="text"
                   required
                   value={department}
                   onChange={(e) => setDepartment(e.target.value)}
-                  placeholder="Contoh: Computer Science · BINUS @Malang"
-                  className="mt-1.5 w-full rounded-md border border-[#D6D3D1] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0055A5] focus:bg-white focus:outline-none"
+                  placeholder="Computer Science"
+                  className="field"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#334155]">No. HP atau WhatsApp</label>
+                <label htmlFor="pf-phone" className="field-label">
+                  Nomor HP atau WhatsApp
+                </label>
                 <input
+                  id="pf-phone"
                   type="tel"
                   required
+                  autoComplete="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Contoh: 081234567890"
-                  className="font-mono-code mt-1.5 w-full rounded-md border border-[#D6D3D1] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0055A5] focus:bg-white focus:outline-none"
+                  placeholder="08xx xxxx xxxx"
+                  className="field mono"
                 />
               </div>
             </div>
 
-            {error && (
-              <div className="flex items-center gap-2 rounded-md border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-semibold text-[#B91C1C]">
-                <AlertCircle className="h-4 w-4 shrink-0" />
-                <span>{error}</span>
-              </div>
-            )}
+            {errorBox}
 
             {successMsg && (
-              <div className="flex items-center gap-2 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-3.5 py-2.5 text-xs font-semibold text-[#15803D]">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <div className="notice bg-ok-soft text-ok" role="status">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
                 <span>{successMsg}</span>
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <button
-                type="submit"
-                disabled={loading}
-                className="inline-flex items-center gap-2 rounded-md bg-[#0055A5] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#004488] transition hover:bg-[#0055A5] hover:text-white disabled:opacity-50"
-              >
-                {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span>Simpan Profil &amp; Lanjut Booking</span>
+            <div className="flex flex-wrap items-center gap-3 border-t border-line pt-5">
+              <button type="submit" disabled={loading} className="btn btn-primary">
+                {loading && <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />}
+                Simpan profil
               </button>
-
               {currentUser.profile_completed && (
                 <button
                   type="button"
-                  onClick={() =>
-                    onNavigate(currentUser.role === 'gor_verifier' ? 'verifikasi' : 'booking')
-                  }
-                  className="rounded-md border border-[#D6D3D1] px-4 py-2.5 text-xs font-bold text-[#334155] hover:border-[#0F172A]"
+                  onClick={() => onNavigate(isVerifier ? 'verifikasi' : 'booking')}
+                  className="btn btn-secondary"
                 >
-                  Kembali ke {currentUser.role === 'gor_verifier' ? 'Verifikasi GOR' : 'Booking'}
+                  {isVerifier ? 'Kembali ke verifikasi' : 'Kembali ke pemesanan'}
                 </button>
               )}
             </div>
@@ -228,186 +220,133 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
     )
   }
 
-  // Auth Page (Login / Sign Up)
+  const demoAccounts = [
+    {
+      title: 'Pemesan',
+      note: 'Memesan lapangan',
+      email: 'mahasiswa@binus.ac.id',
+      password: 'binus2026',
+    },
+    {
+      title: 'Petugas GOR',
+      note: 'Memindai dan memverifikasi QR',
+      email: 'petugas.gor@binus.ac.id',
+      password: 'gorbinus2026',
+    },
+  ]
+
+  // Sign in and sign up
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <div className="grid grid-cols-1 overflow-hidden rounded-lg border border-[#E7E5E4] bg-white shadow-sm lg:grid-cols-12">
-        {/* Left Photographic Panel */}
-        <div className="relative hidden flex-col justify-between bg-[#0F172A] p-8 text-white lg:col-span-5 lg:flex">
-          <img
-            src={MEDIA.arenaWide}
-            alt="GOR BINUS @Malang"
-            className="absolute inset-0 h-full w-full object-cover opacity-35"
-          />
-          <div className="relative z-10">
-            <span className="font-mono-code inline-block rounded bg-[#0055A5] px-2.5 py-1 text-[10px] font-bold text-white uppercase">
-              2 Jenis Akses Sistem
-            </span>
-            <h2 className="mt-4 text-2xl leading-tight font-extrabold">
-              Reservasi &amp; Verifikasi Lapangan Serbaguna
-            </h2>
-            <p className="mt-2 text-xs leading-relaxed text-white/75">
-              Daftar atau masuk sebagai User untuk memesan jadwal lapangan, atau masuk sebagai Admin
-              GOR untuk memverifikasi kehadiran &amp; scan QR peserta.
-            </p>
-          </div>
-
-          <div className="relative z-10 space-y-2.5 border-t border-white/15 pt-5 text-xs">
-            <div className="rounded-md border border-white/15 bg-white/10 p-3 backdrop-blur-sm">
-              <div className="flex items-center gap-1.5 font-bold text-[#FB923C]">
-                <UserCheck className="h-3.5 w-3.5" />
-                <span>Akun User · Pemesanan Lapangan</span>
-              </div>
-              <p className="font-mono-code mt-1 text-[11px] text-white/85">
-                Email: mahasiswa@binus.ac.id
-              </p>
-              <p className="font-mono-code text-[11px] text-white/85">Sandi: binus2026</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthTab('login')
-                  setEmailInput('mahasiswa@binus.ac.id')
-                  setPasswordInput('binus2026')
-                }}
-                className="mt-2 rounded bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-white/25"
-              >
-                Isi Otomatis Akun User
-              </button>
-            </div>
-
-            <div className="rounded-md border border-white/15 bg-white/10 p-3 backdrop-blur-sm">
-              <div className="flex items-center gap-1.5 font-bold text-[#93C5FD]">
-                <QrCode className="h-3.5 w-3.5" />
-                <span>Akun Admin Petugas GOR · Scan QR</span>
-              </div>
-              <p className="font-mono-code mt-1 text-[11px] text-white/85">
-                Email: petugas.gor@binus.ac.id
-              </p>
-              <p className="font-mono-code text-[11px] text-white/85">Sandi: gorbinus2026</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthTab('login')
-                  setEmailInput('petugas.gor@binus.ac.id')
-                  setPasswordInput('gorbinus2026')
-                }}
-                className="mt-2 rounded bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-white/25"
-              >
-                Isi Otomatis Akun Admin GOR
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Form Panel */}
-        <div className="p-6 sm:p-8 lg:col-span-7">
-          <div className="flex items-center gap-2 border-b border-[#E7E5E4] pb-4">
+    <div className="wrap pt-10 pb-28 md:pt-14 md:pb-20">
+      <div className="mx-auto grid max-w-[1000px] grid-cols-1 overflow-hidden rounded-[28px] border border-line bg-surface lg:grid-cols-12">
+        <div className="p-6 sm:p-10 lg:col-span-7">
+          <div className="segmented" aria-label="Pilih masuk atau daftar">
             <button
               type="button"
+              aria-pressed={authTab === 'login'}
               onClick={() => {
                 setAuthTab('login')
                 setError(null)
               }}
-              className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-extrabold transition ${
-                authTab === 'login'
-                  ? 'bg-[#0F172A] text-white'
-                  : 'bg-[#FAFAF9] text-[#57534E] hover:text-[#0F172A]'
-              }`}
             >
-              <KeyRound className="h-3.5 w-3.5" />
-              <span>Login</span>
+              Masuk
             </button>
             <button
               type="button"
+              aria-pressed={authTab === 'signup'}
               onClick={() => {
                 setAuthTab('signup')
                 setError(null)
               }}
-              className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-extrabold transition ${
-                authTab === 'signup'
-                  ? 'bg-[#0F172A] text-white'
-                  : 'bg-[#FAFAF9] text-[#57534E] hover:text-[#0F172A]'
-              }`}
             >
-              <UserPlus className="h-3.5 w-3.5" />
-              <span>Sign Up Akun Baru</span>
+              Daftar
             </button>
           </div>
 
-          <div className="mt-5">
-            <h1 className="text-xl font-extrabold text-[#0F172A]">
-              {authTab === 'login'
-                ? 'Masuk ke Akun BINUS GOR'
-                : 'Daftar Akun User Book Baru'}
-            </h1>
-            <p className="mt-1 text-xs text-[#78716C]">
-              {authTab === 'login'
-                ? 'Masuk dengan Email, NIM, atau NIP Anda sebagai User atau Petugas GOR.'
-                : 'Buat akun baru, lalu lengkapi profil Anda agar bisa langsung memesan Lapangan Serbaguna.'}
-            </p>
-          </div>
+          <h1 className="mt-8 text-[32px] leading-tight font-semibold tracking-[-0.02em] text-ink">
+            {authTab === 'login' ? 'Masuk ke akunmu' : 'Buat akun baru'}
+          </h1>
+          <p className="mt-2 text-[16px] text-ink-2">
+            {authTab === 'login'
+              ? 'Pakai email, NIM, atau NIP.'
+              : 'Setelah daftar, lengkapi profil lalu kamu bisa langsung memesan.'}
+          </p>
 
-          <form
-            onSubmit={authTab === 'login' ? handleLogin : handleSignUp}
-            className="mt-6 space-y-4"
-          >
+          <form onSubmit={authTab === 'login' ? handleLogin : handleSignUp} className="mt-8 space-y-5">
             <div>
-              <label className="block text-xs font-bold text-[#334155]">
-                {authTab === 'login' ? 'Email, NIM, atau NIP' : 'Email Aktif'}
+              <label htmlFor="au-id" className="field-label">
+                {authTab === 'login' ? 'Email, NIM, atau NIP' : 'Email'}
               </label>
               <input
+                id="au-id"
                 type={authTab === 'signup' ? 'email' : 'text'}
                 required
+                autoComplete={authTab === 'signup' ? 'email' : 'username'}
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
-                placeholder={
-                  authTab === 'login'
-                    ? 'nama@binus.ac.id atau petugas.gor@binus.ac.id'
-                    : 'nama@binus.ac.id'
-                }
-                className="mt-1.5 w-full rounded-md border border-[#D6D3D1] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0055A5] focus:bg-white focus:outline-none"
+                placeholder="nama@binus.ac.id"
+                className="field"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#334155]">Kata Sandi</label>
+              <label htmlFor="au-pw" className="field-label">
+                Kata sandi
+              </label>
               <input
+                id="au-pw"
                 type="password"
                 required
                 minLength={6}
+                autoComplete={authTab === 'signup' ? 'new-password' : 'current-password'}
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
                 placeholder="Minimal 6 karakter"
-                className="mt-1.5 w-full rounded-md border border-[#D6D3D1] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0055A5] focus:bg-white focus:outline-none"
+                className="field"
               />
             </div>
 
-            {error && (
-              <div className="flex items-center gap-2 rounded-md border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-semibold text-[#B91C1C]">
-                <AlertCircle className="h-4 w-4 shrink-0" />
-                <span>{error}</span>
-              </div>
-            )}
+            {errorBox}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-[#0055A5] py-3 text-xs font-extrabold text-white transition hover:bg-[#004488] disabled:opacity-50"
-            >
-              {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-              <span>
-                {authTab === 'login' ? 'Masuk Sekarang' : 'Daftar & Lanjut Lengkapi Profil →'}
-              </span>
+            <button type="submit" disabled={loading} className="btn btn-primary w-full">
+              {loading && <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />}
+              {authTab === 'login' ? 'Masuk' : 'Daftar'}
             </button>
           </form>
+        </div>
 
-          <div className="mt-6 flex items-start gap-2 rounded-md border border-[#E7E5E4] bg-[#FAFBFD] p-3 text-[11px] text-[#57534E]">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0055A5]" />
-            <span>
-              Seluruh reservasi &amp; status kehadiran tersinkronisasi secara real-time dengan
-              proteksi anti double-booking.
-            </span>
+        <div className="flex flex-col justify-between gap-8 bg-ink p-6 text-white sm:p-10 lg:col-span-5">
+          <div>
+            <CourtMark variant="inverted" className="h-11 w-11" />
+            <h2 className="mt-6 text-[22px] font-semibold tracking-[-0.01em]">Akun demo</h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/70">
+              Dua peran untuk mencoba alurnya: pemesan dan petugas GOR.
+            </p>
           </div>
+
+          <ul className="divide-y divide-white/10 border-y border-white/10">
+            {demoAccounts.map((acc) => (
+              <li key={acc.email} className="flex items-center justify-between gap-4 py-4">
+                <div className="min-w-0">
+                  <div className="text-[16px] font-medium">{acc.title}</div>
+                  <div className="text-sm text-white/60">{acc.note}</div>
+                  <div className="mono mt-1 truncate text-[13px] text-white/80">{acc.email}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthTab('login')
+                    setError(null)
+                    setEmailInput(acc.email)
+                    setPasswordInput(acc.password)
+                  }}
+                  className="btn btn-sm shrink-0 border border-white/25 text-white hover:border-white/60"
+                >
+                  Pakai akun ini
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>

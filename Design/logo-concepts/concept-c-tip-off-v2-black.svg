@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">BeeSports @Malang — Concept C: Tip-Off Varsity</title>
+  <defs>
+    <mask id="ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="82" fill="white"/>
+      <path d="M74.7 161.2 A195.2 195.2 0 0 1 244.6 92.6 M98.8 30.7 A195.2 195.2 0 0 1 167.4 200.6 M238.7 127.1 A54.1 54.1 0 0 1 201.1 34.1" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M48.3 66 L148.3 66 L166.8 86 L161.1 118 L137.6 138 L161.4 162 L153.9 204 L125.7 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="miter" stroke-miterlimit="3"/>
+    </mask>
+  </defs>
+  <g id="symbol">
+    <circle cx="152" cy="108" r="82" fill="#111111" mask="url(#ball-mask)"/>
+    <path d="M48.3 66 L148.3 66 L166.8 86 L161.1 118 L137.6 138 L161.4 162 L153.9 204 L125.7 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z M93.3 94 L123.3 94 L131.6 104 L129.1 118 L117.4 128 L87.4 128 Z M82.4 156 L118.4 156 L128.3 168 L125.1 186 L111 198 L75 198 Z" fill="#111111" fill-rule="evenodd"/>
+  </g>
+</svg>

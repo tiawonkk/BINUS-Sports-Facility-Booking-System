@@ -33,10 +33,7 @@ export interface SportModeMeta {
   shortLabel: string
   equipment: string
   capacity: string
-  tagline: string
-  accentHex: string
   photo: string
-  gallery: string[]
 }
 
 export interface BookingRecord {

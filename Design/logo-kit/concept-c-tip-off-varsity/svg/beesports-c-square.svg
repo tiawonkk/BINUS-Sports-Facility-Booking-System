@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">BeeSports @Malang — Tip-Off Varsity (square avatar)</title>
+  <defs>
+    <mask id="ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="82" fill="white"/>
+      <path d="M70.7 156.8 A195.2 195.2 0 0 1 246.8 106.3 M138.7 16.5 A195.2 195.2 0 0 1 189.2 192.7 M246.4 127.4 A47.6 47.6 0 0 1 221.8 41.5" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="miter" stroke-miterlimit="3"/>
+    </mask>
+  </defs>
+  <g transform="translate(0.7 -2) scale(1.0035)">
+  <g id="symbol">
+    <circle cx="152" cy="108" r="82" fill="#E8590C" mask="url(#ball-mask)"/>
+    <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z M93.3 94 L121.3 94 L131.3 104 L128.9 118 L118.9 128 L87.4 128 Z M82.4 156 L116.4 156 L128.4 168 L125.2 186 L113.2 198 L75 198 Z" fill="#12302A" fill-rule="evenodd"/>
+  </g>
+  </g>
+</svg>

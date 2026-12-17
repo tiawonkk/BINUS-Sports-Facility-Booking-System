@@ -1,0 +1,91 @@
+{
+  "brand": "BeeSports @Malang",
+  "tagline": "BINUS @Malang Multipurpose Sports Facility Reservation Platform",
+  "brief": "Create a signature athletic brand mark for BeeSports @Malang combining the letter B overlapping a basketball. Built natively for the live website's Court Green (#12302A), Basketball Orange (#E8590C), and Warm Ground (#F4F4F1) design system, scaling cleanly from 16px browser favicons and 32px navbar marks to mobile app icons, jerseys, and GOR signage.",
+  "adjectives": [
+    "Signature",
+    "Athletic",
+    "Crisp",
+    "Modern",
+    "Campus-Proud"
+  ],
+  "mockups": [
+    "website",
+    "app-icon",
+    "favicon-tab",
+    "tshirt",
+    "signage",
+    "badge"
+  ],
+  "nav": [
+    "Beranda",
+    "Jadwal",
+    "Riwayat",
+    "Pesan"
+  ],
+  "brand_color": "#E8590C",
+  "tile_color": "#12302A",
+  "greyscale": false,
+  "final": false,
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Court Crest",
+      "symbol": "concept-a-court-crest/svg/beesports-a-symbol-color.svg",
+      "symbol_on_tile": "concept-a-court-crest/svg/beesports-a-symbol-dark.svg",
+      "symbol_on_dark": "concept-a-court-crest/svg/beesports-a-symbol-dark.svg",
+      "lockup": "concept-a-court-crest/svg/beesports-a-horizontal-color.svg",
+      "lockup_on_tile": "concept-a-court-crest/svg/beesports-a-horizontal-dark.svg",
+      "lockup_on_dark": "concept-a-court-crest/svg/beesports-a-horizontal-dark.svg",
+      "stacked": "concept-a-court-crest/svg/beesports-a-stacked-color.svg",
+      "stacked_on_tile": "concept-a-court-crest/svg/beesports-a-stacked-dark.svg",
+      "stacked_on_dark": "concept-a-court-crest/svg/beesports-a-stacked-dark.svg",
+      "avatar": "concept-a-court-crest/svg/beesports-a-symbol-small.svg",
+      "idea": "An architectural 45\u00b0-chamfered B overlaps a tilted basketball, with the equatorial seam flowing straight out of the waist.",
+      "rationale": [
+        "Harmonizes directly with the website's Outfit typography and calm modern-athletic precision.",
+        "Widest open D-counters deliver the crispest readability at 16px favicon and 32px navbar sizes.",
+        "Equally authoritative on QR E-Receipts, campus GOR wall signage, and varsity apparel."
+      ]
+    },
+    {
+      "name": "Signature Sweep",
+      "symbol": "concept-b-signature-sweep/svg/beesports-b-symbol-color.svg",
+      "symbol_on_tile": "concept-b-signature-sweep/svg/beesports-b-symbol-dark.svg",
+      "symbol_on_dark": "concept-b-signature-sweep/svg/beesports-b-symbol-dark.svg",
+      "lockup": "concept-b-signature-sweep/svg/beesports-b-horizontal-color.svg",
+      "lockup_on_tile": "concept-b-signature-sweep/svg/beesports-b-horizontal-dark.svg",
+      "lockup_on_dark": "concept-b-signature-sweep/svg/beesports-b-horizontal-dark.svg",
+      "stacked": "concept-b-signature-sweep/svg/beesports-b-stacked-color.svg",
+      "stacked_on_tile": "concept-b-signature-sweep/svg/beesports-b-stacked-dark.svg",
+      "stacked_on_dark": "concept-b-signature-sweep/svg/beesports-b-stacked-dark.svg",
+      "avatar": "concept-b-signature-sweep/svg/beesports-b-symbol-small.svg",
+      "idea": "A kinetic hand-signed calligraphic B with a tapered signature swoosh slashes boldly across the basketball.",
+      "rationale": [
+        "Literally embodies an athlete's personal signature mark with signature sportswear energy.",
+        "Dynamic 14\u00b0 calligraphic slant brings youthful student energy to campus merch and social media.",
+        "Includes a thickened small-size favicon cut so the underline tail remains sturdy at 16px\u201324px."
+      ]
+    },
+    {
+      "name": "Tip-Off Varsity",
+      "symbol": "concept-c-tip-off-varsity/svg/beesports-c-symbol-color.svg",
+      "symbol_on_tile": "concept-c-tip-off-varsity/svg/beesports-c-symbol-dark.svg",
+      "symbol_on_dark": "concept-c-tip-off-varsity/svg/beesports-c-symbol-dark.svg",
+      "lockup": "concept-c-tip-off-varsity/svg/beesports-c-horizontal-color.svg",
+      "lockup_on_tile": "concept-c-tip-off-varsity/svg/beesports-c-horizontal-dark.svg",
+      "lockup_on_dark": "concept-c-tip-off-varsity/svg/beesports-c-horizontal-dark.svg",
+      "stacked": "concept-c-tip-off-varsity/svg/beesports-c-stacked-color.svg",
+      "stacked_on_tile": "concept-c-tip-off-varsity/svg/beesports-c-stacked-dark.svg",
+      "stacked_on_dark": "concept-c-tip-off-varsity/svg/beesports-c-stacked-dark.svg",
+      "avatar": "concept-c-tip-off-varsity/svg/beesports-c-symbol-small.svg",
+      "idea": "A forward-slanted 10\u00b0 championship varsity B with slab spurs overlaps the basketball through a sharp mitered knockout.",
+      "rationale": [
+        "Delivers maximum pro-league and university athletics championship punch.",
+        "Exact post-shear 45\u00b0 athletic chamfers echo varsity jersey typography and court paint lines.",
+        "High-density silhouette performs effortlessly on embroidery, stickers, and mobile app badges."
+      ]
+    }
+  ],
+  "recommendation": "All three full kits are production-ready. Use Concept A (Court Crest) for the closest native harmony with the current BeeSports @Malang website UI, Concept B (Signature Sweep) for a standout athlete-signature lifestyle identity, or Concept C (Tip-Off Varsity) for bold collegiate sports-league energy."
+}
