@@ -1,13 +1,15 @@
 ﻿import React, { useMemo } from 'react'
-import { ArrowRight, CalendarDays, Clock, Wrench } from 'lucide-react'
+import { Wrench } from 'lucide-react'
 import { getSportModeMeta } from '../data/media'
 import type {
   BookingRecord,
+  ComputedSlot,
   MultipurposeCourt,
   ScheduleOverride,
   UserAccount,
 } from '../types'
 import { computeCourtSlots, formatDateISO } from '../lib/store'
+import { Count } from '../components/Count'
 
 interface JadwalPageProps {
   court: MultipurposeCourt
@@ -20,6 +22,24 @@ interface JadwalPageProps {
 }
 
 const DAY_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']
+
+function describeSlot(slot: ComputedSlot): { text: string; tone: string } {
+  const mode = slot.booking ? getSportModeMeta(slot.booking.sport_mode).label : ''
+  switch (slot.state) {
+    case 'available':
+      return { text: 'Kosong, bisa untuk semua mode', tone: 'text-ok' }
+    case 'my_booking':
+      return { text: `${mode} · pesananmu`, tone: 'text-accent-ink' }
+    case 'checked_in':
+      return { text: `${mode} · sedang dipakai`, tone: 'text-ink-2' }
+    case 'booked':
+      return { text: `${mode} · dipesan ${slot.booking?.user_name ?? ''}`.trim(), tone: 'text-ink-2' }
+    case 'maintenance':
+      return { text: `Perawatan · ${slot.maintenanceReason ?? ''}`, tone: 'text-bad' }
+    default:
+      return { text: 'Sudah lewat', tone: 'text-ink-3' }
+  }
+}
 
 export const JadwalPage: React.FC<JadwalPageProps> = ({
   court,
@@ -39,7 +59,7 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({
         const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i)
         return {
           iso: formatDateISO(d),
-          dayName: i === 0 ? 'Hari ini' : DAY_SHORT[d.getDay()],
+          dayName: i === 0 ? 'Hari ini' : i === 1 ? 'Besok' : DAY_SHORT[d.getDay()],
           dayNum: d.getDate(),
         }
       }),
@@ -58,80 +78,66 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({
 
   const groups = useMemo(
     () => [
-      { title: 'Sesi Pagi', range: '06:00–11:00 WIB', items: slots.filter((s) => s.hour < 11) },
-      {
-        title: 'Sesi Siang',
-        range: '11:00–15:00 WIB',
-        items: slots.filter((s) => s.hour >= 11 && s.hour < 15),
-      },
-      { title: 'Sesi Sore', range: '15:00–19:00 WIB', items: slots.filter((s) => s.hour >= 15) },
+      { title: 'Pagi', range: '06:00–11:00', items: slots.filter((s) => s.hour < 11) },
+      { title: 'Siang', range: '11:00–15:00', items: slots.filter((s) => s.hour >= 11 && s.hour < 15) },
+      { title: 'Sore', range: '15:00–19:00', items: slots.filter((s) => s.hour >= 15) },
     ],
     [slots],
   )
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      {/* Editorial Top Header */}
-      <div className="flex flex-col justify-between gap-6 border-b border-[#E7E5E4] pb-7 sm:flex-row sm:items-end">
+    <div className="wrap pt-10 pb-20 md:pt-14">
+      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div>
-          <div className="font-mono-code text-[11px] font-semibold text-[#F97316] uppercase">
-            Jadwal Real-Time · 1 Lapangan Serbaguna
-          </div>
-          <h1 className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-[#292524]">
-            {court.name}
+          <h1 className="text-[36px] leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-[44px]">
+            Jadwal lapangan
           </h1>
-          <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-[#78716C]">
-            Operasional <span className="font-mono-code font-semibold text-[#292524]">06:00–19:00 WIB</span>.
-            Satu reservasi otomatis mengunci seluruh ruang lapangan pada jam tersebut.
+          <p className="mt-2 max-w-[640px] text-[17px] leading-relaxed text-ink-2">
+            Buka <span className="mono text-[15px] text-ink">06:00–19:00</span> WIB. Satu pesanan
+            memakai seluruh lapangan selama 1 jam.
           </p>
         </div>
 
-        <div className="flex items-center gap-6">
+        <dl className="flex gap-8">
           <div>
-            <div className="font-mono-code text-[10px] font-medium text-[#78716C] uppercase">
-              Kosong
-            </div>
-            <div className="font-mono-code text-2xl font-bold text-[#15803D]">{availableCount}</div>
+            <dt className="text-sm text-ink-3">Kosong</dt>
+            <dd className="mono text-[32px] leading-none text-ok"><Count value={availableCount} /></dd>
           </div>
-          <div className="h-8 w-px bg-[#E7E5E4]" />
           <div>
-            <div className="font-mono-code text-[10px] font-medium text-[#78716C] uppercase">
-              Terisi
-            </div>
-            <div className="font-mono-code text-2xl font-bold text-[#292524]">{occupiedCount}</div>
+            <dt className="text-sm text-ink-3">Terisi</dt>
+            <dd className="mono text-[32px] leading-none text-ink"><Count value={occupiedCount} /></dd>
           </div>
-        </div>
+        </dl>
       </div>
 
-      {/* 7-Day Strip + Native Date Picker */}
-      <div className="mt-6 flex flex-col justify-between gap-4 rounded-xl border border-[#E7E5E4] bg-white p-4 lg:flex-row lg:items-center">
-        <div className="no-scrollbar flex gap-1.5 overflow-x-auto">
+      <div className="mt-8 flex flex-col justify-between gap-4 border-y border-line py-4 lg:flex-row lg:items-center">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto">
           {quickDays.map((d) => {
             const active = d.iso === selectedDate
             return (
               <button
                 key={d.iso}
                 type="button"
+                aria-pressed={active}
                 onClick={() => onSelectDate(d.iso)}
-                className={`flex min-w-[66px] flex-col items-center rounded-lg border px-3 py-2 transition duration-150 active:scale-[0.98] ${
+                className={`flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium transition-[background-color,color,border-color] duration-150 ${
                   active
-                    ? 'border-[#F97316] bg-[#F97316] text-white'
-                    : 'border-[#E7E5E4] bg-[#FFFFFF] text-[#292524] hover:border-[#292524]'
+                    ? 'bg-ink text-white'
+                    : 'border border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink'
                 }`}
               >
-                <span className={`text-[10px] font-medium ${active ? 'text-white/85' : 'text-[#78716C]'}`}>
-                  {d.dayName}
+                <span>{d.dayName}</span>
+                <span className={`mono text-[13px] ${active ? 'text-white/70' : 'text-ink-3'}`}>
+                  {d.dayNum}
                 </span>
-                <span className="font-mono-code mt-0.5 text-sm font-bold">{d.dayNum}</span>
               </button>
             )
           })}
         </div>
 
-        <div className="flex items-center gap-2.5 border-t border-[#E7E5E4] pt-3 lg:border-t-0 lg:pt-0">
-          <CalendarDays className="h-4 w-4 text-[#78716C]" />
-          <label htmlFor="jadwal-date" className="text-xs font-semibold text-[#78716C]">
-            Tanggal lain:
+        <div className="flex items-center gap-3">
+          <label htmlFor="jadwal-date" className="text-sm text-ink-3">
+            Tanggal lain
           </label>
           <input
             id="jadwal-date"
@@ -139,109 +145,64 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({
             min={todayISO}
             value={selectedDate}
             onChange={(e) => onSelectDate(e.target.value)}
-            className="font-mono-code h-9 rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#292524]"
+            className="field mono h-10 w-auto text-sm"
           />
         </div>
       </div>
 
       {court.status !== 'active' && (
-        <div className="mt-4 flex items-center gap-2.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs font-medium text-[#991B1B]">
-          <Wrench className="h-4 w-4 shrink-0" />
+        <div className="notice mt-6 bg-bad-soft text-bad">
+          <Wrench className="mt-0.5 h-[18px] w-[18px] shrink-0" strokeWidth={1.5} />
           <span>
-            Lapangan Serbaguna sedang dalam status <strong>{court.status}</strong>:{' '}
-            {court.maintenance_note || 'Pemeliharaan rutin GOR.'}
+            Lapangan sedang dalam perawatan. {court.maintenance_note || 'Perawatan rutin GOR'}
           </span>
         </div>
       )}
 
-      {/* Grouped Swiss Timetable */}
-      <div className="mt-8 space-y-8">
+      <div className="mt-10 space-y-10">
         {groups.map((group) => (
-          <div key={group.title}>
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-xs font-bold tracking-wider text-[#292524] uppercase">
+          <section key={group.title} aria-labelledby={`sesi-${group.title}`}>
+            <div className="mb-3 flex items-baseline justify-between">
+              <h2 id={`sesi-${group.title}`} className="text-[20px] font-medium text-ink">
                 {group.title}
               </h2>
-              <span className="font-mono-code text-[11px] text-[#78716C]">{group.range}</span>
+              <span className="mono text-[13px] text-ink-3">{group.range} WIB</span>
             </div>
 
-            <div className="divide-y divide-[#E7E5E4] overflow-hidden rounded-xl border border-[#E7E5E4] bg-white">
+            <ul className="card divide-y divide-line overflow-hidden">
               {group.items.map((slot) => {
-                const modeMeta = slot.booking ? getSportModeMeta(slot.booking.sport_mode) : null
                 const isAvailable = slot.state === 'available'
-
+                const { text, tone } = describeSlot(slot)
                 return (
-                  <div
+                  <li
                     key={slot.hour}
-                    className={`flex flex-col justify-between gap-3 px-4 py-3.5 transition duration-150 sm:flex-row sm:items-center ${
-                      slot.state === 'my_booking'
-                        ? 'bg-[#FFEDD5]/60'
-                        : isAvailable
-                          ? 'bg-white hover:bg-[#FFFFFF]'
-                          : 'bg-[#FFFFFF]/60'
+                    className={`flex flex-col justify-between gap-3 px-5 py-4 sm:flex-row sm:items-center ${
+                      slot.state === 'my_booking' ? 'bg-accent-soft/50' : ''
                     }`}
                   >
-                    <div className="flex flex-wrap items-center gap-4">
-                      <div className="font-mono-code flex w-36 items-center gap-2 text-sm font-bold text-[#292524]">
-                        <Clock className="h-3.5 w-3.5 text-[#78716C]" />
-                        <span>{slot.label}</span>
-                      </div>
-
-                      {slot.booking && modeMeta ? (
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-md bg-[#292524] px-2 py-0.5 text-[11px] font-semibold text-white">
-                            {modeMeta.shortLabel}
-                          </span>
-                          <span className="text-xs font-medium text-[#78716C]">
-                            {slot.state === 'my_booking'
-                              ? 'Reservasi Anda'
-                              : slot.state === 'checked_in'
-                                ? 'Sedang Bermain · Terverifikasi'
-                                : `Dipesan · ${slot.booking.user_name}`}
-                          </span>
-                        </div>
-                      ) : slot.state === 'maintenance' ? (
-                        <span className="text-xs font-medium text-[#B91C1C]">
-                          Maintenance · {slot.maintenanceReason}
-                        </span>
-                      ) : slot.state === 'past' ? (
-                        <span className="text-xs text-[#78716C]">Waktu sudah lewat</span>
-                      ) : (
-                        <span className="text-xs font-medium text-[#15803D]">
-                          Tersedia untuk semua mode olahraga
-                        </span>
-                      )}
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+                      <span
+                        className={`mono w-32 text-[15px] ${slot.state === 'past' ? 'text-ink-3' : 'text-ink'}`}
+                      >
+                        {slot.label}
+                      </span>
+                      <span className={`text-[15px] ${tone}`}>{text}</span>
                     </div>
 
-                    <div className="w-full sm:w-auto">
-                      {isAvailable ? (
-                        <button
-                          type="button"
-                          onClick={() => onPickSlotToBook(selectedDate, slot.hour)}
-                          className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-[#F97316] px-4 text-xs font-semibold text-white transition duration-150 hover:bg-[#C2410C] active:scale-[0.98] sm:h-10 sm:w-auto"
-                        >
-                          <span>Pilih Jam Ini</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </button>
-                      ) : (
-                        <span className="font-mono-code inline-flex h-8 items-center rounded-md border border-[#E7E5E4] bg-white px-2.5 text-[10px] font-semibold text-[#78716C] uppercase">
-                          {slot.state === 'my_booking'
-                            ? 'Tiket Saya'
-                            : slot.state === 'checked_in'
-                              ? 'Sedang Main'
-                              : slot.state === 'booked'
-                                ? 'Terisi'
-                                : slot.state === 'maintenance'
-                                  ? 'Terkunci'
-                                  : 'Lewat'}
-                        </span>
-                      )}
-                    </div>
-                  </div>
+                    {isAvailable && (
+                      <button
+                        type="button"
+                        onClick={() => onPickSlotToBook(selectedDate, slot.hour)}
+                        className="btn btn-secondary btn-sm w-full sm:w-auto"
+                      >
+                        Pesan jam ini
+                      </button>
+                    )}
+                  </li>
                 )
               })}
-            </div>
-          </div>
+            </ul>
+          </section>
         ))}
       </div>
     </div>

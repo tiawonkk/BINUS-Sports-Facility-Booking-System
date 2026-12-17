@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">BeeSports @Malang — Concept B: Signature Sweep</title>
+  <defs>
+    <mask id="ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="140" cy="118" r="82" fill="white"/>
+      <path d="M66.6 176.5 A195.2 195.2 0 0 1 231.3 96.2 M81.5 44.6 A195.2 195.2 0 0 1 161.8 209.3 M227.8 131 A54.1 54.1 0 0 1 183.8 40.8" fill="none" stroke="black" stroke-width="10" stroke-linecap="round"/>
+      <path d="M44 68 C68 48 102 38 136 40 C168 42 186 58 182 84 C179 102 166 114 148 120 C176 126 192 146 186 174 C179 204 146 218 96 218 C64 218 42 218 28 214 C24 212 24 206 28 202 C44 156 56 112 66 72 C58 75 50 78 44 76 C40 74 40 70 44 68 Z M32 232 C86 216 156 204 228 196 C233 196 234 200 229 202 C164 214 98 228 40 242 C30 244 26 234 32 232 Z" fill="black" stroke="black" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g id="symbol">
+    <circle cx="140" cy="118" r="82" fill="#E8590C" mask="url(#ball-mask)"/>
+    <path d="M44 68 C68 48 102 38 136 40 C168 42 186 58 182 84 C179 102 166 114 148 120 C176 126 192 146 186 174 C179 204 146 218 96 218 C64 218 42 218 28 214 C24 212 24 206 28 202 C44 156 56 112 66 72 C58 75 50 78 44 76 C40 74 40 70 44 68 Z M94 66 C118 64 142 68 144 86 C146 102 126 112 96 112 C88 112 84 112 82 112 C86 96 90 80 94 66 Z M76 138 C108 136 146 140 148 164 C150 186 124 194 84 194 C74 194 68 194 62 194 C67 174 72 156 76 138 Z" fill="#12302A" fill-rule="evenodd"/>
+    <path d="M32 232 C86 216 156 204 228 196 C233 196 234 200 229 202 C164 214 98 228 40 242 C30 244 26 234 32 232 Z" fill="#12302A"/>
+  </g>
+</svg>

@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1020" viewBox="0 0 1600 1020"><rect width="1600" height="1020" fill="#F4F4F1"/><text x="56" y="66" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="34" font-weight="700" fill="#12302A">BeeSports @Malang — Brand Color &amp; Website Context</text><text x="56" y="100" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="18" fill="#5F6E68">Exact website tokens: Court Green #12302A · Basketball Orange #E8590C · Warm Ground #F4F4F1</text><rect x="1234" y="44" width="24" height="24" rx="6" fill="#12302A" stroke="#12302A" stroke-opacity="0.18"/><text x="1266" y="55" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" font-weight="600" fill="#12302A">#12302A</text><text x="1266" y="68" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="11" fill="#5F6E68">Ink</text><rect x="1342" y="44" width="24" height="24" rx="6" fill="#E8590C" stroke="#12302A" stroke-opacity="0.18"/><text x="1374" y="55" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" font-weight="600" fill="#12302A">#E8590C</text><text x="1374" y="68" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="11" fill="#5F6E68">Accent</text><rect x="1450" y="44" width="24" height="24" rx="6" fill="#F4F4F1" stroke="#12302A" stroke-opacity="0.18"/><text x="1482" y="55" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" font-weight="600" fill="#12302A">#F4F4F1</text><text x="1482" y="68" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="11" fill="#5F6E68">Ground</text><rect x="56" y="136" width="477.333" height="828" rx="22" fill="#FFFFFF" stroke="#12302A" stroke-width="2.2"/><rect x="84" y="160" width="421.333" height="288" rx="14" fill="#FFFFFF" stroke="#ECECE6" stroke-width="1"/><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="176.667" y="186" width="236" height="236" preserveAspectRatio="xMidYMid meet">
+  <title id="hero0-title">BeeSports @Malang — Concept A: Court Crest</title>
+  <defs>
+    <mask id="hero0-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M70.2 160.1 A199.9 199.9 0 0 1 248.8 102.1 M115.9 21 A199.9 199.9 0 0 1 173.9 199.6 M244.5 129.4 A52.1 52.1 0 0 1 214.2 36.3" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g id="hero0-symbol">
+    <circle cx="152" cy="108" r="84" fill="#E8590C" mask="url(#hero0-ball-mask)"/>
+    <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z M58 96 H92 A18 18 0 0 1 92 132 H58 Z M58 158 H99 A21 21 0 0 1 99 200 H58 Z" fill="#12302A" fill-rule="evenodd"/>
+  </g>
+</svg>
+<rect x="84" y="468" width="421.333" height="68" rx="14" fill="#F4F4F1" stroke="#E0E0D9" stroke-width="1"/><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="102" y="483" width="38" height="38" preserveAspectRatio="xMidYMid meet">
+  <title id="nav0-title">BeeSports @Malang — Concept A: Court Crest</title>
+  <defs>
+    <mask id="nav0-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M70.2 160.1 A199.9 199.9 0 0 1 248.8 102.1 M115.9 21 A199.9 199.9 0 0 1 173.9 199.6 M244.5 129.4 A52.1 52.1 0 0 1 214.2 36.3" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g id="nav0-symbol">
+    <circle cx="152" cy="108" r="84" fill="#E8590C" mask="url(#nav0-ball-mask)"/>
+    <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z M58 96 H92 A18 18 0 0 1 92 132 H58 Z M58 158 H99 A21 21 0 0 1 99 200 H58 Z" fill="#12302A" fill-rule="evenodd"/>
+  </g>
+</svg>
+<text x="152" y="509" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="20" font-weight="600" fill="#12302A" letter-spacing="-0.2">BeeSports <tspan font-weight="400" fill="#5F6E68">@Malang</tspan></text><text x="489.333" y="507" font-family="'JetBrains Mono','Consolas',monospace" font-size="10" fill="#5F6E68" text-anchor="end">NAVBAR</text><rect x="84" y="556" width="96" height="96" rx="24" fill="#12302A"/><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="97" y="569" width="70" height="70" preserveAspectRatio="xMidYMid meet">
+  <title id="tile0-title">BeeSports @Malang — Concept A: Court Crest</title>
+  <defs>
+    <mask id="tile0-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M70.2 160.1 A199.9 199.9 0 0 1 248.8 102.1 M115.9 21 A199.9 199.9 0 0 1 173.9 199.6 M244.5 129.4 A52.1 52.1 0 0 1 214.2 36.3" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g id="tile0-symbol">
+    <circle cx="152" cy="108" r="84" fill="#E8590C" mask="url(#tile0-ball-mask)"/>
+    <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z M58 96 H92 A18 18 0 0 1 92 132 H58 Z M58 158 H99 A21 21 0 0 1 99 200 H58 Z" fill="#F4F4F1" fill-rule="evenodd"/>
+  </g>
+</svg>
+<text x="132" y="672" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" fill="#5F6E68" text-anchor="middle">APP ICON / FAVICON</text><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="216" y="578" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="sz0_64-title">BeeSports @Malang — Concept A: Court Crest</title>
+  <defs>
+    <mask id="sz0_64-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M70.2 160.1 A199.9 199.9 0 0 1 248.8 102.1 M115.9 21 A199.9 199.9 0 0 1 173.9 199.6 M244.5 129.4 A52.1 52.1 0 0 1 214.2 36.3" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g id="sz0_64-symbol">
+    <circle cx="152" cy="108" r="84" fill="#E8590C" mask="url(#sz0_64-ball-mask)"/>
+    <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z M58 96 H92 A18 18 0 0 1 92 132 H58 Z M58 158 H99 A21 21 0 0 1 99 200 H58 Z" fill="#12302A" fill-rule="evenodd"/>
+  </g>
+</svg>
+<text x="248" y="672" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" fill="#5F6E68" text-anchor="middle">64px</text><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="304" y="610" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="sz0_32-title">BeeSports @Malang — Concept A: Court Crest</title>
+  <defs>
+    <mask id="sz0_32-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M70.2 160.1 A199.9 199.9 0 0 1 248.8 102.1 M115.9 21 A199.9 199.9 0 0 1 173.9 199.6 M244.5 129.4 A52.1 52.1 0 0 1 214.2 36.3" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g id="sz0_32-symbol">
+    <circle cx="152" cy="108" r="84" fill="#E8590C" mask="url(#sz0_32-ball-mask)"/>
+    <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z M58 96 H92 A18 18 0 0 1 92 132 H58 Z M58 158 H99 A21 21 0 0 1 99 200 H58 Z" fill="#12302A" fill-rule="evenodd"/>
+  </g>
+</svg>
+<text x="320" y="672" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" fill="#5F6E68" text-anchor="middle">32px</text><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="360" y="626" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="sz0_16-title">BeeSports @Malang — Concept A: Court Crest</title>
+  <defs>
+    <mask id="sz0_16-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M70.2 160.1 A199.9 199.9 0 0 1 248.8 102.1 M115.9 21 A199.9 199.9 0 0 1 173.9 199.6 M244.5 129.4 A52.1 52.1 0 0 1 214.2 36.3" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g id="sz0_16-symbol">
+    <circle cx="152" cy="108" r="84" fill="#E8590C" mask="url(#sz0_16-ball-mask)"/>
+    <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z M58 96 H92 A18 18 0 0 1 92 132 H58 Z M58 158 H99 A21 21 0 0 1 99 200 H58 Z" fill="#12302A" fill-rule="evenodd"/>
+  </g>
+</svg>
+<text x="368" y="672" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" fill="#5F6E68" text-anchor="middle">16px</text><text x="84" y="716" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="26" font-weight="700" fill="#12302A">A · Court Crest</text><rect x="84" y="730" width="421.333" height="28" rx="8" fill="#12302A"/><text x="96" y="749" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" font-weight="600" fill="#FFFFFF" letter-spacing="0.8">RECOMMENDED · ARCHITECTURAL MONOGRAM</text><text x="84" y="786" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="16" fill="#44574F">Custom 45° chamfered B overlaps a tilted</text><text x="84" y="810" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="16" fill="#44574F">basketball; equatorial seam flows directly</text><text x="84" y="834" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="16" fill="#44574F">from the waist.</text><rect x="561.333" y="136" width="477.333" height="828" rx="22" fill="#FFFFFF" stroke="#DCDCD5" stroke-width="1.2"/><rect x="589.333" y="160" width="421.333" height="288" rx="14" fill="#FFFFFF" stroke="#ECECE6" stroke-width="1"/><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="682" y="186" width="236" height="236" preserveAspectRatio="xMidYMid meet">
+  <title id="hero1-title">BeeSports @Malang — Concept B: Signature Sweep</title>
+  <defs>
+    <mask id="hero1-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M71.5 161.3 A199.9 199.9 0 0 1 247.9 97.1 M111.3 22.9 A199.9 199.9 0 0 1 175.5 199.3 M245.1 126.2 A52.1 52.1 0 0 1 211.7 34.2" fill="none" stroke="black" stroke-width="10" stroke-linecap="round"/>
+      <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M26 226 C76 210 144 198 218 190 C226 189 229 193 221 196 C154 208 90 222 36 236 C26 238 20 228 26 226 Z" fill="black" stroke="black" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g id="hero1-symbol">
+    <circle cx="152" cy="108" r="84" fill="#E8590C" mask="url(#hero1-ball-mask)"/>
+    <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M84 78 C106 76 128 80 130 96 C132 110 114 118 88 118 C80 118 76 118 74 118 C78 104 81 90 84 78 Z M68 142 C98 140 132 144 134 166 C136 186 112 194 76 194 C67 194 61 194 56 194 C60 176 64 158 68 142 Z" fill="#12302A" fill-rule="evenodd"/>
+    <path d="M26 226 C76 210 144 198 218 190 C226 189 229 193 221 196 C154 208 90 222 36 236 C26 238 20 228 26 226 Z" fill="#12302A"/>
+  </g>
+</svg>
+<rect x="589.333" y="468" width="421.333" height="68" rx="14" fill="#F4F4F1" stroke="#E0E0D9" stroke-width="1"/><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="607.333" y="483" width="38" height="38" preserveAspectRatio="xMidYMid meet">
+  <title id="nav1-title">BeeSports @Malang — Concept B: Signature Sweep</title>
+  <defs>
+    <mask id="nav1-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M71.5 161.3 A199.9 199.9 0 0 1 247.9 97.1 M111.3 22.9 A199.9 199.9 0 0 1 175.5 199.3 M245.1 126.2 A52.1 52.1 0 0 1 211.7 34.2" fill="none" stroke="black" stroke-width="10" stroke-linecap="round"/>
+      <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M26 226 C76 210 144 198 218 190 C226 189 229 193 221 196 C154 208 90 222 36 236 C26 238 20 228 26 226 Z" fill="black" stroke="black" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g id="nav1-symbol">
+    <circle cx="152" cy="108" r="84" fill="#E8590C" mask="url(#nav1-ball-mask)"/>
+    <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M84 78 C106 76 128 80 130 96 C132 110 114 118 88 118 C80 118 76 118 74 118 C78 104 81 90 84 78 Z M68 142 C98 140 132 144 134 166 C136 186 112 194 76 194 C67 194 61 194 56 194 C60 176 64 158 68 142 Z" fill="#12302A" fill-rule="evenodd"/>
+    <path d="M26 226 C76 210 144 198 218 190 C226 189 229 193 221 196 C154 208 90 222 36 236 C26 238 20 228 26 226 Z" fill="#12302A"/>
+  </g>
+</svg>
+<text x="657.333" y="509" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="20" font-weight="600" fill="#12302A" letter-spacing="-0.2">BeeSports <tspan font-weight="400" fill="#5F6E68">@Malang</tspan></text><text x="994.667" y="507" font-family="'JetBrains Mono','Consolas',monospace" font-size="10" fill="#5F6E68" text-anchor="end">NAVBAR</text><rect x="589.333" y="556" width="96" height="96" rx="24" fill="#12302A"/><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="602.333" y="569" width="70" height="70" preserveAspectRatio="xMidYMid meet">
+  <title id="tile1-title">BeeSports @Malang — Concept B: Signature Sweep</title>
+  <defs>
+    <mask id="tile1-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M71.5 161.3 A199.9 199.9 0 0 1 247.9 97.1 M111.3 22.9 A199.9 199.9 0 0 1 175.5 199.3 M245.1 126.2 A52.1 52.1 0 0 1 211.7 34.2" fill="none" stroke="black" stroke-width="10" stroke-linecap="round"/>
+      <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M26 226 C76 210 144 198 218 190 C226 189 229 193 221 196 C154 208 90 222 36 236 C26 238 20 228 26 226 Z" fill="black" stroke="black" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g id="tile1-symbol">
+    <circle cx="152" cy="108" r="84" fill="#E8590C" mask="url(#tile1-ball-mask)"/>
+    <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M84 78 C106 76 128 80 130 96 C132 110 114 118 88 118 C80 118 76 118 74 118 C78 104 81 90 84 78 Z M68 142 C98 140 132 144 134 166 C136 186 112 194 76 194 C67 194 61 194 56 194 C60 176 64 158 68 142 Z" fill="#F4F4F1" fill-rule="evenodd"/>
+    <path d="M26 226 C76 210 144 198 218 190 C226 189 229 193 221 196 C154 208 90 222 36 236 C26 238 20 228 26 226 Z" fill="#F4F4F1"/>
+  </g>
+</svg>
+<text x="637.333" y="672" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" fill="#5F6E68" text-anchor="middle">APP ICON / FAVICON</text><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="721.333" y="578" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="sz1_64-title">BeeSports @Malang — Concept B: Signature Sweep</title>
+  <defs>
+    <mask id="sz1_64-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M71.5 161.3 A199.9 199.9 0 0 1 247.9 97.1 M111.3 22.9 A199.9 199.9 0 0 1 175.5 199.3 M245.1 126.2 A52.1 52.1 0 0 1 211.7 34.2" fill="none" stroke="black" stroke-width="10" stroke-linecap="round"/>
+      <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M26 226 C76 210 144 198 218 190 C226 189 229 193 221 196 C154 208 90 222 36 236 C26 238 20 228 26 226 Z" fill="black" stroke="black" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g id="sz1_64-symbol">
+    <circle cx="152" cy="108" r="84" fill="#E8590C" mask="url(#sz1_64-ball-mask)"/>
+    <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M84 78 C106 76 128 80 130 96 C132 110 114 118 88 118 C80 118 76 118 74 118 C78 104 81 90 84 78 Z M68 142 C98 140 132 144 134 166 C136 186 112 194 76 194 C67 194 61 194 56 194 C60 176 64 158 68 142 Z" fill="#12302A" fill-rule="evenodd"/>
+    <path d="M26 226 C76 210 144 198 218 190 C226 189 229 193 221 196 C154 208 90 222 36 236 C26 238 20 228 26 226 Z" fill="#12302A"/>
+  </g>
+</svg>
+<text x="753.333" y="672" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" fill="#5F6E68" text-anchor="middle">64px</text><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="809.333" y="610" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="sz1_32-title">BeeSports @Malang — Concept B: Signature Sweep</title>
+  <defs>
+    <mask id="sz1_32-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M71.5 161.3 A199.9 199.9 0 0 1 247.9 97.1 M111.3 22.9 A199.9 199.9 0 0 1 175.5 199.3 M245.1 126.2 A52.1 52.1 0 0 1 211.7 34.2" fill="none" stroke="black" stroke-width="10" stroke-linecap="round"/>
+      <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M26 226 C76 210 144 198 218 190 C226 189 229 193 221 196 C154 208 90 222 36 236 C26 238 20 228 26 226 Z" fill="black" stroke="black" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g id="sz1_32-symbol">
+    <circle cx="152" cy="108" r="84" fill="#E8590C" mask="url(#sz1_32-ball-mask)"/>
+    <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M84 78 C106 76 128 80 130 96 C132 110 114 118 88 118 C80 118 76 118 74 118 C78 104 81 90 84 78 Z M68 142 C98 140 132 144 134 166 C136 186 112 194 76 194 C67 194 61 194 56 194 C60 176 64 158 68 142 Z" fill="#12302A" fill-rule="evenodd"/>
+    <path d="M26 226 C76 210 144 198 218 190 C226 189 229 193 221 196 C154 208 90 222 36 236 C26 238 20 228 26 226 Z" fill="#12302A"/>
+  </g>
+</svg>
+<text x="825.333" y="672" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" fill="#5F6E68" text-anchor="middle">32px</text><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="865.333" y="626" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="sz1_16-title">BeeSports @Malang — Concept B: Signature Sweep</title>
+  <defs>
+    <mask id="sz1_16-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M71.5 161.3 A199.9 199.9 0 0 1 247.9 97.1 M111.3 22.9 A199.9 199.9 0 0 1 175.5 199.3 M245.1 126.2 A52.1 52.1 0 0 1 211.7 34.2" fill="none" stroke="black" stroke-width="10" stroke-linecap="round"/>
+      <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M26 226 C76 210 144 198 218 190 C226 189 229 193 221 196 C154 208 90 222 36 236 C26 238 20 228 26 226 Z" fill="black" stroke="black" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g id="sz1_16-symbol">
+    <circle cx="152" cy="108" r="84" fill="#E8590C" mask="url(#sz1_16-ball-mask)"/>
+    <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M84 78 C106 76 128 80 130 96 C132 110 114 118 88 118 C80 118 76 118 74 118 C78 104 81 90 84 78 Z M68 142 C98 140 132 144 134 166 C136 186 112 194 76 194 C67 194 61 194 56 194 C60 176 64 158 68 142 Z" fill="#12302A" fill-rule="evenodd"/>
+    <path d="M26 226 C76 210 144 198 218 190 C226 189 229 193 221 196 C154 208 90 222 36 236 C26 238 20 228 26 226 Z" fill="#12302A"/>
+  </g>
+</svg>
+<text x="873.333" y="672" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" fill="#5F6E68" text-anchor="middle">16px</text><text x="589.333" y="716" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="26" font-weight="700" fill="#12302A">B · Signature Sweep</text><rect x="589.333" y="730" width="421.333" height="28" rx="8" fill="#F4F4F1"/><text x="601.333" y="749" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" font-weight="600" fill="#44574F" letter-spacing="0.8">CALLIGRAPHIC SIGNATURE MARK</text><text x="589.333" y="786" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="16" fill="#44574F">Expressive hand-signed calligraphic B with a</text><text x="589.333" y="810" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="16" fill="#44574F">sweeping underline swoosh slashing across</text><text x="589.333" y="834" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="16" fill="#44574F">the basketball.</text><rect x="1066.67" y="136" width="477.333" height="828" rx="22" fill="#FFFFFF" stroke="#DCDCD5" stroke-width="1.2"/><rect x="1094.67" y="160" width="421.333" height="288" rx="14" fill="#FFFFFF" stroke="#ECECE6" stroke-width="1"/><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1187.33" y="186" width="236" height="236" preserveAspectRatio="xMidYMid meet">
+  <title id="hero2-title">BeeSports @Malang — Concept C: Tip-Off Varsity</title>
+  <defs>
+    <mask id="hero2-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="82" fill="white"/>
+      <path d="M70.7 156.8 A195.2 195.2 0 0 1 246.8 106.3 M138.7 16.5 A195.2 195.2 0 0 1 189.2 192.7 M246.4 127.4 A47.6 47.6 0 0 1 221.8 41.5" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="miter" stroke-miterlimit="3"/>
+    </mask>
+  </defs>
+  <g id="hero2-symbol">
+    <circle cx="152" cy="108" r="82" fill="#E8590C" mask="url(#hero2-ball-mask)"/>
+    <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z M93.3 94 L121.3 94 L131.3 104 L128.9 118 L118.9 128 L87.4 128 Z M82.4 156 L116.4 156 L128.4 168 L125.2 186 L113.2 198 L75 198 Z" fill="#12302A" fill-rule="evenodd"/>
+  </g>
+</svg>
+<rect x="1094.67" y="468" width="421.333" height="68" rx="14" fill="#F4F4F1" stroke="#E0E0D9" stroke-width="1"/><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1112.67" y="483" width="38" height="38" preserveAspectRatio="xMidYMid meet">
+  <title id="nav2-title">BeeSports @Malang — Concept C: Tip-Off Varsity</title>
+  <defs>
+    <mask id="nav2-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="82" fill="white"/>
+      <path d="M70.7 156.8 A195.2 195.2 0 0 1 246.8 106.3 M138.7 16.5 A195.2 195.2 0 0 1 189.2 192.7 M246.4 127.4 A47.6 47.6 0 0 1 221.8 41.5" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="miter" stroke-miterlimit="3"/>
+    </mask>
+  </defs>
+  <g id="nav2-symbol">
+    <circle cx="152" cy="108" r="82" fill="#E8590C" mask="url(#nav2-ball-mask)"/>
+    <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z M93.3 94 L121.3 94 L131.3 104 L128.9 118 L118.9 128 L87.4 128 Z M82.4 156 L116.4 156 L128.4 168 L125.2 186 L113.2 198 L75 198 Z" fill="#12302A" fill-rule="evenodd"/>
+  </g>
+</svg>
+<text x="1162.67" y="509" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="20" font-weight="600" fill="#12302A" letter-spacing="-0.2">BeeSports <tspan font-weight="400" fill="#5F6E68">@Malang</tspan></text><text x="1500" y="507" font-family="'JetBrains Mono','Consolas',monospace" font-size="10" fill="#5F6E68" text-anchor="end">NAVBAR</text><rect x="1094.67" y="556" width="96" height="96" rx="24" fill="#12302A"/><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1107.67" y="569" width="70" height="70" preserveAspectRatio="xMidYMid meet">
+  <title id="tile2-title">BeeSports @Malang — Concept C: Tip-Off Varsity</title>
+  <defs>
+    <mask id="tile2-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="82" fill="white"/>
+      <path d="M70.7 156.8 A195.2 195.2 0 0 1 246.8 106.3 M138.7 16.5 A195.2 195.2 0 0 1 189.2 192.7 M246.4 127.4 A47.6 47.6 0 0 1 221.8 41.5" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="miter" stroke-miterlimit="3"/>
+    </mask>
+  </defs>
+  <g id="tile2-symbol">
+    <circle cx="152" cy="108" r="82" fill="#E8590C" mask="url(#tile2-ball-mask)"/>
+    <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z M93.3 94 L121.3 94 L131.3 104 L128.9 118 L118.9 128 L87.4 128 Z M82.4 156 L116.4 156 L128.4 168 L125.2 186 L113.2 198 L75 198 Z" fill="#F4F4F1" fill-rule="evenodd"/>
+  </g>
+</svg>
+<text x="1142.67" y="672" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" fill="#5F6E68" text-anchor="middle">APP ICON / FAVICON</text><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1226.67" y="578" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="sz2_64-title">BeeSports @Malang — Concept C: Tip-Off Varsity</title>
+  <defs>
+    <mask id="sz2_64-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="82" fill="white"/>
+      <path d="M70.7 156.8 A195.2 195.2 0 0 1 246.8 106.3 M138.7 16.5 A195.2 195.2 0 0 1 189.2 192.7 M246.4 127.4 A47.6 47.6 0 0 1 221.8 41.5" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="miter" stroke-miterlimit="3"/>
+    </mask>
+  </defs>
+  <g id="sz2_64-symbol">
+    <circle cx="152" cy="108" r="82" fill="#E8590C" mask="url(#sz2_64-ball-mask)"/>
+    <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z M93.3 94 L121.3 94 L131.3 104 L128.9 118 L118.9 128 L87.4 128 Z M82.4 156 L116.4 156 L128.4 168 L125.2 186 L113.2 198 L75 198 Z" fill="#12302A" fill-rule="evenodd"/>
+  </g>
+</svg>
+<text x="1258.67" y="672" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" fill="#5F6E68" text-anchor="middle">64px</text><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1314.67" y="610" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="sz2_32-title">BeeSports @Malang — Concept C: Tip-Off Varsity</title>
+  <defs>
+    <mask id="sz2_32-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="82" fill="white"/>
+      <path d="M70.7 156.8 A195.2 195.2 0 0 1 246.8 106.3 M138.7 16.5 A195.2 195.2 0 0 1 189.2 192.7 M246.4 127.4 A47.6 47.6 0 0 1 221.8 41.5" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="miter" stroke-miterlimit="3"/>
+    </mask>
+  </defs>
+  <g id="sz2_32-symbol">
+    <circle cx="152" cy="108" r="82" fill="#E8590C" mask="url(#sz2_32-ball-mask)"/>
+    <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z M93.3 94 L121.3 94 L131.3 104 L128.9 118 L118.9 128 L87.4 128 Z M82.4 156 L116.4 156 L128.4 168 L125.2 186 L113.2 198 L75 198 Z" fill="#12302A" fill-rule="evenodd"/>
+  </g>
+</svg>
+<text x="1330.67" y="672" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" fill="#5F6E68" text-anchor="middle">32px</text><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1370.67" y="626" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="sz2_16-title">BeeSports @Malang — Concept C: Tip-Off Varsity</title>
+  <defs>
+    <mask id="sz2_16-ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="82" fill="white"/>
+      <path d="M70.7 156.8 A195.2 195.2 0 0 1 246.8 106.3 M138.7 16.5 A195.2 195.2 0 0 1 189.2 192.7 M246.4 127.4 A47.6 47.6 0 0 1 221.8 41.5" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="miter" stroke-miterlimit="3"/>
+    </mask>
+  </defs>
+  <g id="sz2_16-symbol">
+    <circle cx="152" cy="108" r="82" fill="#E8590C" mask="url(#sz2_16-ball-mask)"/>
+    <path d="M48.3 66 L146.3 66 L166.3 86 L160.6 118 L140.6 138 L164.6 162 L157.2 204 L133.2 228 L19.7 228 L24.3 202 L38.3 202 L57.7 92 L43.7 92 Z M93.3 94 L121.3 94 L131.3 104 L128.9 118 L118.9 128 L87.4 128 Z M82.4 156 L116.4 156 L128.4 168 L125.2 186 L113.2 198 L75 198 Z" fill="#12302A" fill-rule="evenodd"/>
+  </g>
+</svg>
+<text x="1378.67" y="672" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" fill="#5F6E68" text-anchor="middle">16px</text><text x="1094.67" y="716" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="26" font-weight="700" fill="#12302A">C · Tip-Off Varsity</text><rect x="1094.67" y="730" width="421.333" height="28" rx="8" fill="#F4F4F1"/><text x="1106.67" y="749" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" font-weight="600" fill="#44574F" letter-spacing="0.8">CHAMPIONSHIP VARSITY EMBLEM</text><text x="1094.67" y="786" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="16" fill="#44574F">Forward-slanted 10° beveled varsity B with</text><text x="1094.67" y="810" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="16" fill="#44574F">spurs overlapping the ball via a sharp</text><text x="1094.67" y="834" font-family="'Outfit','Segoe UI',system-ui,-apple-system,sans-serif" font-size="16" fill="#44574F">mitered knockout.</text></svg>

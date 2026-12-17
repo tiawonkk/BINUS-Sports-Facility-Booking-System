@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">BeeSports @Malang — Signature Sweep (app icon)</title>
+  <defs>
+    <mask id="ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M71.5 161.3 A199.9 199.9 0 0 1 247.9 97.1 M111.3 22.9 A199.9 199.9 0 0 1 175.5 199.3 M245.1 126.2 A52.1 52.1 0 0 1 211.7 34.2" fill="none" stroke="black" stroke-width="13" stroke-linecap="round"/>
+      <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M24 225 C76 208 144 196 220 188 C228 187 231 193 222 197 C154 211 90 225 36 239 C24 241 18 228 24 225 Z" fill="black" stroke="black" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="256" height="256" rx="58" fill="#12302A"/>
+  <g transform="translate(16.9 12.6) scale(0.8613)">
+  <g id="symbol">
+    <circle cx="152" cy="108" r="84" fill="#E8590C" mask="url(#ball-mask)"/>
+    <path d="M38 82 C62 62 94 54 126 56 C154 58 170 72 166 96 C163 112 150 122 134 128 C160 134 174 152 168 176 C161 202 132 214 86 214 C58 214 38 214 26 210 C22 208 22 203 26 199 C40 158 51 120 60 86 C52 89 44 91 38 89 C34 87 34 84 38 82 Z M84 78 C106 76 128 80 130 96 C132 110 114 118 88 118 C80 118 76 118 74 118 C78 104 81 90 84 78 Z M68 142 C98 140 132 144 134 166 C136 186 112 194 76 194 C67 194 61 194 56 194 C60 176 64 158 68 142 Z" fill="#F4F4F1" fill-rule="evenodd"/>
+    <path d="M24 225 C76 208 144 196 220 188 C228 187 231 193 222 197 C154 211 90 225 36 239 C24 241 18 228 24 225 Z" fill="#F4F4F1"/>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">BeeSports @Malang — Concept A: Court Crest</title>
+  <defs>
+    <mask id="ball-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <circle cx="152" cy="108" r="84" fill="white"/>
+      <path d="M74.8 165.3 A199.9 199.9 0 0 1 246.2 88.9 M94.7 30.8 A199.9 199.9 0 0 1 171.1 202.2 M241.4 124.5 A55.4 55.4 0 0 1 199.6 30.5" fill="none" stroke="black" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z" fill="black" stroke="black" stroke-width="19" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g id="symbol">
+    <circle cx="152" cy="108" r="84" fill="#111111" mask="url(#ball-mask)"/>
+    <path d="M22 88 L44 66 H104 A40 40 0 0 1 119.9 142.7 A44 44 0 0 1 112 230 H30 Q22 230 22 222 Z M58 96 H92 A18 18 0 0 1 92 132 H58 Z M58 158 H99 A21 21 0 0 1 99 200 H58 Z" fill="#111111" fill-rule="evenodd"/>
+  </g>
+</svg>

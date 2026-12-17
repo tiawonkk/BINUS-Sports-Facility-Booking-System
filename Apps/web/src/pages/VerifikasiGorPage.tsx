@@ -1,17 +1,14 @@
-﻿import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertCircle,
-  BarChart3,
   Camera,
   CameraOff,
   CheckCircle2,
   Clock,
   Download,
   Lock,
-  QrCode,
+  ScanLine,
   Search,
-  ShieldCheck,
-  Wrench,
 } from 'lucide-react'
 import { getSportModeMeta } from '../data/media'
 import type {
@@ -29,6 +26,7 @@ import {
   updateCourtStatus,
   verifyAndCheckInBooking,
 } from '../lib/store'
+import { Count } from '../components/Count'
 
 interface VerifikasiGorPageProps {
   court: MultipurposeCourt
@@ -91,7 +89,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `Laporan-GOR-BINUS-${todayISO}.csv`
+    a.download = `Laporan-BeeSports-${todayISO}.csv`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -129,7 +127,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
   const startCameraScanner = async () => {
     setCameraError(null)
     if (!navigator.mediaDevices?.getUserMedia) {
-      setCameraError('Browser tidak mendukung akses kamera. Gunakan kolom input kode di samping.')
+      setCameraError('Browser ini tidak bisa membuka kamera. Ketik kode booking di kolom bawah.')
       return
     }
     try {
@@ -165,41 +163,37 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
               await performLookup(detected)
             }
           } catch {
-            // Ignore frame decode errors
+            // A frame that fails to decode is expected while the camera moves; the next tick retries
           }
         }, 500)
       } else {
         setCameraError(
-          'Kamera aktif, namun browser ini tidak mendukung deteksi QR otomatis. Ketik kode QR secara manual di samping.',
+          'Kamera menyala, tapi browser ini tidak bisa membaca QR otomatis. Ketik kode booking di kolom bawah.',
         )
       }
     } catch {
-      setCameraError('Izin kamera ditolak atau kamera tidak tersedia. Gunakan input kode manual.')
+      setCameraError('Izin kamera ditolak atau kamera tidak tersedia. Ketik kode booking di kolom bawah.')
     }
   }
 
-  // Access Gate: ONLY User Lapangan GOR (`gor_verifier`)
+  // Only the GOR staff account (`gor_verifier`) may use this page
   if (!currentUser || currentUser.role !== 'gor_verifier') {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-        <div className="rounded-lg border border-[#E7E5E4] bg-white p-8 text-center shadow-sm">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-[#0055A5] text-white">
-            <Lock className="h-5 w-5" />
+      <div className="wrap py-16 md:py-24">
+        <div className="card mx-auto max-w-[560px] p-8 sm:p-10">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sunk text-ink">
+            <Lock className="h-5 w-5" strokeWidth={1.5} />
           </div>
-          <h1 className="mt-4 text-2xl font-extrabold text-[#0F172A]">
-            Halaman Khusus Petugas Lapangan GOR
+          <h1 className="mt-6 text-[28px] leading-tight font-semibold tracking-[-0.02em] text-ink">
+            Halaman ini khusus petugas GOR
           </h1>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[#78716C]">
-            Halaman verifikasi dan scan QR ini hanya dapat diakses oleh akun{' '}
-            <strong>User Lapangan GOR</strong> dengan email{' '}
-            <code className="font-mono-code">petugas.gor@binus.ac.id</code>.
+          <p className="mt-2 text-[16px] leading-relaxed text-ink-2">
+            Masuk dengan akun petugas{' '}
+            <span className="mono text-[14px] text-ink">petugas.gor@binus.ac.id</span> untuk memindai
+            dan memverifikasi QR.
           </p>
-          <button
-            type="button"
-            onClick={() => onNavigate('auth')}
-            className="mt-6 rounded-md bg-[#0055A5] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#004488] transition hover:bg-[#0055A5] hover:text-white"
-          >
-            Masuk sebagai Petugas Lapangan GOR →
+          <button type="button" onClick={() => onNavigate('auth')} className="btn btn-primary mt-8">
+            Masuk sebagai petugas
           </button>
         </div>
       </div>
@@ -219,7 +213,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
       setErrorMsg(res.error)
       return
     }
-    setSuccessMsg(`QR ${foundBooking.booking_code} terverifikasi! Peserta check-in & jam billing dimulai.`)
+    setSuccessMsg(`${foundBooking.booking_code} terverifikasi. Sesi dimulai.`)
     await onRefreshData()
     await performLookup(foundBooking.booking_code)
   }
@@ -237,7 +231,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
       setErrorMsg(res.error)
       return
     }
-    setSuccessMsg(`Billing sesi ${foundBooking.booking_code} telah diselesaikan.`)
+    setSuccessMsg(`Sesi ${foundBooking.booking_code} selesai.`)
     await onRefreshData()
     await performLookup(foundBooking.booking_code)
   }
@@ -245,370 +239,294 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
   const handleToggleCourtStatus = async (status: FacilityStatus) => {
     await updateCourtStatus(
       status,
-      status === 'maintenance' ? 'Pemeliharaan oleh Petugas Lapangan GOR' : undefined,
+      status === 'maintenance' ? 'Perawatan oleh petugas GOR' : undefined,
     )
     await onRefreshData()
   }
 
+  const statusChip = (status: BookingRecord['status']) => {
+    const map: Record<string, { label: string; tone: string }> = {
+      active: { label: 'Menunggu check-in', tone: 'bg-accent-soft text-accent-ink' },
+      checked_in: { label: 'Sedang main', tone: 'bg-ok-soft text-ok' },
+      completed: { label: 'Selesai', tone: 'bg-sunk text-ink-2' },
+      cancelled: { label: 'Dibatalkan', tone: 'bg-bad-soft text-bad' },
+    }
+    const s = map[status] ?? { label: status, tone: 'bg-sunk text-ink-2' }
+    return <span className={`chip ${s.tone}`}>{s.label}</span>
+  }
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      {/* Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#E7E5E4] pb-5 sm:flex-row sm:items-end">
+    <div className="wrap pt-10 pb-28 md:pt-14 md:pb-20">
+      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <span className="font-mono-code inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0055A5] uppercase">
-            <QrCode className="h-3.5 w-3.5" />
-            Portal Petugas Lapangan GOR · Verifikasi &amp; Billing
-          </span>
-          <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
-            Scan QR &amp; Verifikasi Kehadiran
+          <h1 className="text-[36px] leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-[44px]">
+            Verifikasi QR
           </h1>
-          <p className="mt-1 text-xs text-[#78716C]">
-            Petugas Aktif: <strong>{currentUser.full_name}</strong> · {currentUser.identifier}
+          <p className="mt-2 text-[16px] text-ink-2">
+            Bertugas: <span className="font-medium text-ink">{currentUser.full_name}</span> ·{' '}
+            <span className="mono text-[14px]">{currentUser.identifier}</span>
           </p>
         </div>
 
-        {/* Quick Court Operational Status Control */}
-        <div className="flex items-center gap-2 rounded-md border border-[#E7E5E4] bg-white px-3 py-2">
-          <Wrench className="h-3.5 w-3.5 text-[#78716C]" />
-          <span className="text-xs font-bold text-[#334155]">Status Lapangan:</span>
-          {(['active', 'maintenance'] as FacilityStatus[]).map((st) => (
-            <button
-              key={st}
-              type="button"
-              onClick={() => handleToggleCourtStatus(st)}
-              className={`rounded px-2.5 py-1 text-[11px] font-bold capitalize transition ${
-                court.status === st
-                  ? st === 'active'
-                    ? 'bg-[#146C3B] text-white'
-                    : 'bg-[#B91C1C] text-white'
-                  : 'bg-[#FAFAF9] text-[#57534E] hover:bg-[#E7E5E4]'
-              }`}
-            >
-              {st === 'active' ? 'Aktif' : 'Maintenance'}
-            </button>
-          ))}
+        <div className="flex items-center gap-3">
+          <span className="text-sm text-ink-3">Lapangan</span>
+          <div className="segmented" aria-label="Status lapangan">
+            {(['active', 'maintenance'] as FacilityStatus[]).map((st) => (
+              <button
+                key={st}
+                type="button"
+                aria-pressed={court.status === st}
+                onClick={() => handleToggleCourtStatus(st)}
+              >
+                {st === 'active' ? 'Buka' : 'Perawatan'}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Left 6 Cols: QR Camera Scanner + Manual Input */}
-        <div className="space-y-5 lg:col-span-6">
-          <div className="rounded-lg border border-[#E7E5E4] bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-extrabold text-[#0F172A]">
-                1. Scan QR Code Peserta atau Input Kode
+      <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="space-y-6 lg:col-span-6">
+          <section className="card p-5 sm:p-6" aria-labelledby="scan-title">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 id="scan-title" className="text-[18px] font-medium text-ink">
+                Pindai atau ketik kode
               </h2>
               <button
                 type="button"
                 onClick={cameraActive ? stopCamera : startCameraScanner}
-                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-bold transition ${
-                  cameraActive
-                    ? 'bg-[#B91C1C] text-white'
-                    : 'bg-[#0055A5] text-white hover:bg-[#0055A5] hover:text-white'
-                }`}
+                className={`btn btn-sm ${cameraActive ? 'btn-danger' : 'btn-secondary'}`}
               >
                 {cameraActive ? (
                   <>
-                    <CameraOff className="h-3.5 w-3.5" /> Matikan Kamera
+                    <CameraOff className="h-4 w-4" strokeWidth={1.5} /> Matikan kamera
                   </>
                 ) : (
                   <>
-                    <Camera className="h-3.5 w-3.5" /> Buka Scanner Kamera
+                    <Camera className="h-4 w-4" strokeWidth={1.5} /> Buka kamera
                   </>
                 )}
               </button>
             </div>
 
             {cameraActive && (
-              <div className="mt-4 overflow-hidden rounded-md border border-[#0F172A] bg-black">
-                <video
-                  ref={videoRef}
-                  playsInline
-                  muted
-                  className="h-56 w-full object-cover"
-                />
+              <div className="mt-5 overflow-hidden rounded-2xl bg-ink">
+                <video ref={videoRef} playsInline muted className="h-60 w-full object-cover" />
               </div>
             )}
 
-            {cameraError && (
-              <p className="mt-3 rounded-md bg-[#FFFBEB] p-2.5 text-xs text-[#92400E]">
-                {cameraError}
-              </p>
-            )}
+            {cameraError && <p className="notice mt-4 bg-warn-soft text-warn">{cameraError}</p>}
 
             <form
               onSubmit={(e) => {
                 e.preventDefault()
                 void performLookup(codeInput)
               }}
-              className="mt-4 flex gap-2"
+              className="mt-5 flex gap-2"
             >
+              <label htmlFor="vf-code" className="sr-only">
+                Kode booking
+              </label>
               <input
+                id="vf-code"
                 type="text"
                 value={codeInput}
                 onChange={(e) => setCodeInput(e.target.value)}
-                placeholder="Ketik atau tempel kode booking, misalnya BNS-20261214-123"
-                className="font-mono-code flex-1 rounded-md border border-[#D6D3D1] bg-[#FAFBFD] px-3.5 py-2.5 text-xs font-bold text-[#0F172A] uppercase focus:border-[#0055A5] focus:bg-white focus:outline-none"
+                placeholder="BNS-20261214-123"
+                className="field mono flex-1 uppercase"
               />
-              <button
-                type="submit"
-                disabled={lookupLoading}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#0055A5] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#004488] disabled:opacity-50"
-              >
-                <Search className="h-3.5 w-3.5" />
-                <span>{lookupLoading ? 'Mencari...' : 'Cek Kode'}</span>
+              <button type="submit" disabled={lookupLoading} className="btn btn-primary">
+                <Search className="h-4 w-4" strokeWidth={1.5} />
+                {lookupLoading ? 'Mencari' : 'Cek kode'}
               </button>
             </form>
 
             {errorMsg && (
-              <div className="mt-4 flex items-center gap-2 rounded-md border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs font-semibold text-[#B91C1C]">
-                <AlertCircle className="h-4 w-4 shrink-0" />
+              <div className="notice mt-4 bg-bad-soft text-bad" role="alert">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
                 <span>{errorMsg}</span>
               </div>
             )}
 
             {successMsg && (
-              <div className="mt-4 flex items-center gap-2 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] p-3 text-xs font-semibold text-[#15803D]">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <div className="notice mt-4 bg-ok-soft text-ok" role="status">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
                 <span>{successMsg}</span>
               </div>
             )}
-          </div>
+          </section>
 
-          {/* Today's Real-Time Verification Queue */}
-          <div className="rounded-lg border border-[#E7E5E4] bg-white p-5 shadow-sm">
-            <h2 className="text-sm font-extrabold text-[#0F172A]">
-              Antrean Reservasi Hari Ini · {todayISO}
-            </h2>
+          <section className="card p-5 sm:p-6" aria-labelledby="queue-title">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 id="queue-title" className="text-[18px] font-medium text-ink">
+                Antrean hari ini
+              </h2>
+              <span className="mono text-[13px] text-ink-3">{todayISO}</span>
+            </div>
             {todayQueue.length === 0 ? (
-              <p className="mt-4 rounded-md border border-dashed border-[#D6D3D1] py-8 text-center text-xs text-[#78716C]">
-                Belum ada reservasi terdaftar pada tanggal hari ini.
+              <p className="mt-4 rounded-xl bg-ground py-8 text-center text-[15px] text-ink-3">
+                Belum ada pesanan untuk hari ini
               </p>
             ) : (
-              <div className="mt-4 space-y-2">
+              <ul className="mt-4 divide-y divide-line border-y border-line">
                 {todayQueue.map((bk) => (
-                  <button
-                    key={bk.id}
-                    type="button"
-                    onClick={() => {
-                      setCodeInput(bk.booking_code)
-                      setFoundBooking(bk)
-                      setErrorMsg(null)
-                      setSuccessMsg(null)
-                    }}
-                    className="flex w-full items-center justify-between rounded-md border border-[#E7E5E4] bg-[#FAFBFD] px-3.5 py-2.5 text-left transition hover:border-[#0055A5]"
-                  >
-                    <div>
-                      <div className="font-mono-code text-xs font-extrabold text-[#0F172A]">
-                        {bk.booking_code} · {formatSlotRange(bk.slot_hour)} WIB
-                      </div>
-                      <div className="text-[11px] text-[#78716C]">
-                        {bk.user_name} · {bk.user_identifier} ·{' '}
-                        {getSportModeMeta(bk.sport_mode).label}
-                      </div>
-                    </div>
-                    <span
-                      className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase ${
-                        bk.status === 'completed'
-                          ? 'bg-[#EAF7EF] text-[#146C3B]'
-                          : bk.status === 'checked_in'
-                            ? 'bg-[#FEF3C7] text-[#B45309]'
-                            : 'bg-[#EFF6FF] text-[#9A3412]'
-                      }`}
+                  <li key={bk.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCodeInput(bk.booking_code)
+                        setFoundBooking(bk)
+                        setErrorMsg(null)
+                        setSuccessMsg(null)
+                      }}
+                      className="-mx-3 flex w-[calc(100%+24px)] items-center justify-between gap-3 rounded-xl px-3 py-3 text-left transition-[background-color] duration-150 hover:bg-ground"
                     >
-                      {bk.status}
-                    </span>
-                  </button>
+                      <div className="min-w-0">
+                        <div className="mono text-[14px] text-ink">
+                          {formatSlotRange(bk.slot_hour)} · {bk.booking_code}
+                        </div>
+                        <div className="truncate text-sm text-ink-3">
+                          {bk.user_name} · {getSportModeMeta(bk.sport_mode).label}
+                        </div>
+                      </div>
+                      {statusChip(bk.status)}
+                    </button>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
-          </div>
+          </section>
         </div>
 
-        {/* Right 6 Cols: Verification Result & Billing Completion Control */}
-        <div className="lg:col-span-6">
-          <div className="rounded-lg border border-[#E7E5E4] bg-white p-6 shadow-sm">
-            <h2 className="text-sm font-extrabold text-[#0F172A]">
-              2. Hasil Verifikasi &amp; Penyelesaian Billing Sesi
-            </h2>
+        <section className="card p-5 sm:p-6 lg:col-span-6" aria-labelledby="result-title">
+          <h2 id="result-title" className="text-[18px] font-medium text-ink">
+            Hasil verifikasi
+          </h2>
 
-            {!foundBooking ? (
-              <div className="mt-5 rounded-md border border-dashed border-[#D6D3D1] bg-[#FAFBFD] px-6 py-12 text-center">
-                <ShieldCheck className="mx-auto h-8 w-8 text-[#A8A29E]" />
-                <p className="mt-3 text-xs font-bold text-[#334155]">
-                  Belum ada tiket QR yang dipilih
-                </p>
-                <p className="mt-1 text-xs text-[#78716C]">
-                  Scan QR peserta, masukkan kode booking, atau klik salah satu antrean hari ini di
-                  sebelah kiri.
-                </p>
+          {!foundBooking ? (
+            <div className="mt-5 rounded-2xl bg-ground px-6 py-14 text-center">
+              <ScanLine className="mx-auto h-6 w-6 text-ink-3" strokeWidth={1.5} />
+              <p className="mt-4 text-[16px] font-medium text-ink">Belum ada tiket dipilih</p>
+              <p className="mt-1 text-[15px] text-ink-3">
+                Pindai QR, ketik kode booking, atau pilih dari antrean hari ini.
+              </p>
+            </div>
+          ) : (
+            <div className="mt-5 space-y-5">
+              <div className="flex items-center justify-between gap-3 rounded-2xl bg-ink px-5 py-4 text-white">
+                <div>
+                  <div className="text-sm text-white/60">Kode booking</div>
+                  <div className="mono text-[19px]">{foundBooking.booking_code}</div>
+                </div>
+                {statusChip(foundBooking.status)}
               </div>
-            ) : (
-              <div className="mt-5 space-y-4">
-                <div className="flex items-center justify-between rounded-md bg-[#0F172A] px-4 py-3.5 text-white">
-                  <div>
-                    <div className="text-[10px] text-white/60 uppercase">Kode Reservasi</div>
-                    <div className="font-mono-code text-lg font-extrabold text-[#93C5FD]">
-                      {foundBooking.booking_code}
-                    </div>
+
+              <dl className="divide-y divide-line border-y border-line text-[15px]">
+                {[
+                  ['Pemesan', foundBooking.user_name, false],
+                  ['NIM atau NIP', foundBooking.user_identifier, true],
+                  ['Jurusan atau unit', foundBooking.user_department ?? '-', false],
+                  ['Nomor HP', foundBooking.user_phone ?? '-', true],
+                  ['Mode', getSportModeMeta(foundBooking.sport_mode).label, false],
+                  [
+                    'Tanggal dan jam',
+                    `${foundBooking.booking_date} · ${formatSlotRange(foundBooking.slot_hour)} WIB`,
+                    true,
+                  ],
+                ].map(([label, value, mono]) => (
+                  <div key={label as string} className="flex justify-between gap-4 py-3">
+                    <dt className="text-ink-3">{label}</dt>
+                    <dd className={`text-right text-ink ${mono ? 'mono text-[14px]' : ''}`}>{value}</dd>
                   </div>
-                  <span
-                    className={`rounded px-2.5 py-1 text-xs font-extrabold uppercase ${
-                      foundBooking.status === 'completed'
-                        ? 'bg-[#14532D] text-[#86EFAC]'
-                        : foundBooking.status === 'checked_in'
-                          ? 'bg-[#92400E] text-[#FDE68A]'
-                          : foundBooking.status === 'cancelled'
-                            ? 'bg-[#7F1D1D] text-[#FCA5A5]'
-                            : 'bg-[#0055A5] text-white'
-                    }`}
+                ))}
+              </dl>
+
+              {foundBooking.status === 'active' && (
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <button
+                    type="button"
+                    disabled={actionLoading}
+                    onClick={handleCheckIn}
+                    className="btn btn-primary flex-1"
                   >
-                    {foundBooking.status}
-                  </span>
+                    Verifikasi dan mulai sesi
+                  </button>
+                  <button
+                    type="button"
+                    disabled={actionLoading}
+                    onClick={handleCompleteBilling}
+                    className="btn btn-secondary flex-1"
+                  >
+                    Verifikasi dan langsung selesai
+                  </button>
                 </div>
+              )}
 
-                <div className="space-y-2.5 rounded-md border border-[#E7E5E4] bg-[#FAFBFD] p-4 text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-[#78716C]">Pemesan</span>
-                    <span className="font-bold text-[#0F172A]">{foundBooking.user_name}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#78716C]">NIM atau NIP</span>
-                    <span className="font-mono-code font-bold text-[#0F172A]">
-                      {foundBooking.user_identifier}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#78716C]">Jurusan atau Unit</span>
-                    <span className="font-semibold text-[#0F172A]">
-                      {foundBooking.user_department ?? '-'}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#78716C]">No. HP</span>
-                    <span className="font-mono-code font-semibold text-[#0F172A]">
-                      {foundBooking.user_phone ?? '-'}
-                    </span>
-                  </div>
-                  <div className="flex justify-between border-t border-[#E7E5E4] pt-2.5">
-                    <span className="text-[#78716C]">Mode Lapangan Serbaguna</span>
-                    <span className="font-extrabold text-[#0055A5]">
-                      {getSportModeMeta(foundBooking.sport_mode).label}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#78716C]">Tanggal &amp; Jam</span>
-                    <span className="font-mono-code font-extrabold text-[#0F172A]">
-                      {foundBooking.booking_date} · {formatSlotRange(foundBooking.slot_hour)} WIB
-                    </span>
-                  </div>
+              {foundBooking.status === 'checked_in' && (
+                <div className="space-y-3">
+                  <p className="notice bg-ok-soft text-ok">
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
+                    <span>Sudah check-in dan sedang main. Tutup sesi setelah jam main selesai.</span>
+                  </p>
+                  <button
+                    type="button"
+                    disabled={actionLoading}
+                    onClick={handleCompleteBilling}
+                    className="btn btn-primary w-full"
+                  >
+                    Tutup sesi
+                  </button>
                 </div>
+              )}
 
-                {/* Operational Verification & Billing Completion Buttons */}
-                {foundBooking.status === 'active' && (
-                  <div className="flex flex-col gap-2.5 sm:flex-row">
-                    <button
-                      type="button"
-                      disabled={actionLoading}
-                      onClick={handleCheckIn}
-                      className="flex-1 rounded-md bg-[#0055A5] py-3 text-xs font-extrabold text-white transition hover:bg-[#004488] disabled:opacity-50"
-                    >
-                      Verifikasi QR dan Check-In
-                    </button>
-                    <button
-                      type="button"
-                      disabled={actionLoading}
-                      onClick={handleCompleteBilling}
-                      className="flex-1 rounded-md bg-[#146C3B] py-3 text-xs font-extrabold text-white transition hover:bg-[#15803D] disabled:opacity-50"
-                    >
-                      Verifikasi dan Selesai Billing
-                    </button>
-                  </div>
-                )}
+              {foundBooking.status === 'completed' && (
+                <p className="notice bg-sunk text-ink-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
+                  <span>Sudah terverifikasi dan sesi sudah ditutup.</span>
+                </p>
+              )}
 
-                {foundBooking.status === 'checked_in' && (
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2 rounded-md border border-[#FDE68A] bg-[#FFFBEB] p-3 text-xs font-semibold text-[#92400E]">
-                      <Clock className="h-4 w-4 shrink-0" />
-                      <span>
-                        Peserta sudah Check-In dan sedang bermain. Tekan tombol di bawah setelah jam
-                        billing selesai.
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={actionLoading}
-                      onClick={handleCompleteBilling}
-                      className="w-full rounded-md bg-[#146C3B] py-3 text-xs font-extrabold text-white transition hover:bg-[#15803D] disabled:opacity-50"
-                    >
-                      Selesaikan Jam Billing
-                    </button>
-                  </div>
-                )}
-
-                {foundBooking.status === 'completed' && (
-                  <div className="flex items-center gap-2 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] p-3.5 text-xs font-bold text-[#14532D]">
-                    <CheckCircle2 className="h-4 w-4 shrink-0" />
-                    <span>
-                      Terverifikasi dan Jam Billing Sudah Selesai.
-                    </span>
-                  </div>
-                )}
-
-                {foundBooking.status === 'cancelled' && (
-                  <div className="flex items-center gap-2 rounded-md border border-[#FECACA] bg-[#FEF2F2] p-3.5 text-xs font-bold text-[#991B1B]">
-                    <AlertCircle className="h-4 w-4 shrink-0" />
-                    <span>Reservasi ini sudah dibatalkan dan tidak berlaku untuk check-in.</span>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
+              {foundBooking.status === 'cancelled' && (
+                <p className="notice bg-bad-soft text-bad">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
+                  <span>Pesanan ini sudah dibatalkan dan tidak bisa dipakai check-in.</span>
+                </p>
+              )}
+            </div>
+          )}
+        </section>
       </div>
 
-      {/* Ringkasan Utilisasi & Export CSV (PRD US-06) */}
-      <div className="mt-8 rounded-lg border border-[#E7E5E4] bg-white p-5 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-6 sm:gap-10">
-            <div className="flex items-center gap-2 text-sm font-extrabold text-[#0F172A]">
-              <BarChart3 className="h-4 w-4 text-[#0055A5]" />
-              <span>Ringkasan Utilisasi GOR</span>
-            </div>
-            <div>
-              <div className="text-[10px] font-bold text-[#78716C] uppercase">Total Reservasi</div>
-              <div className="tabular-nums text-lg font-extrabold text-[#0F172A]">{stats.total}</div>
-            </div>
-            <div>
-              <div className="text-[10px] font-bold text-[#78716C] uppercase">Aktif</div>
-              <div className="tabular-nums text-lg font-extrabold text-[#0055A5]">{stats.active}</div>
-            </div>
-            <div>
-              <div className="text-[10px] font-bold text-[#78716C] uppercase">Selesai</div>
-              <div className="tabular-nums text-lg font-extrabold text-[#146C3B]">{stats.completed}</div>
-            </div>
-            <div>
-              <div className="text-[10px] font-bold text-[#78716C] uppercase">Batal</div>
-              <div className="tabular-nums text-lg font-extrabold text-[#B91C1C]">{stats.cancelled}</div>
-            </div>
-            <div>
-              <div className="text-[10px] font-bold text-[#78716C] uppercase">Utilisasi Hari Ini</div>
-              <div className="tabular-nums text-lg font-extrabold text-[#0F172A]">
-                {stats.todayUtilPct}%
-              </div>
-            </div>
+      <section className="card mt-6 p-5 sm:p-6" aria-labelledby="report-title">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-10">
+            <h2 id="report-title" className="text-[18px] font-medium text-ink">
+              Laporan pemakaian
+            </h2>
+            <dl className="grid grid-cols-3 gap-6 sm:flex sm:gap-10">
+              {[
+                ['Total', stats.total, 'text-ink', 0, ''],
+                ['Aktif', stats.active, 'text-ink', 0, ''],
+                ['Selesai', stats.completed, 'text-ink', 0, ''],
+                ['Batal', stats.cancelled, 'text-ink', 0, ''],
+                ['Terpakai hari ini', stats.todayUtilPct, 'text-accent-ink', 1, '%'],
+              ].map(([label, value, tone, decimals, suffix]) => (
+                <div key={label as string}>
+                  <dt className="text-sm text-ink-3">{label}</dt>
+                  <dd className={`mono text-[24px] leading-tight ${tone}`}>
+                    <Count value={value as number} decimals={decimals as number} suffix={suffix as string} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          <button
-            type="button"
-            onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#0055A5] px-4 py-2 text-xs font-bold text-white hover:bg-[#004488] transition hover:bg-[#0055A5] hover:text-white"
-          >
-            <Download className="h-3.5 w-3.5" />
-            <span>Export Laporan CSV</span>
+          <button type="button" onClick={handleExportCsv} className="btn btn-secondary self-start lg:self-auto">
+            <Download className="h-4 w-4" strokeWidth={1.5} />
+            Unduh CSV
           </button>
         </div>
-      </div>
+      </section>
     </div>
   )
 }

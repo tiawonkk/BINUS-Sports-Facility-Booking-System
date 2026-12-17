@@ -1,15 +1,10 @@
-﻿import React, { useEffect, useMemo, useState } from 'react'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  CalendarDays,
-  ChevronLeft,
-  ChevronRight,
-  MapPin,
-} from 'lucide-react'
-import { ARENA_GALLERY_SLIDES, getSportModeMeta, SPORT_MODES } from '../data/media'
+﻿import React, { useMemo, useRef, useState } from 'react'
+import { useGSAP } from '@gsap/react'
+import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react'
+import { MEDIA, getSportModeMeta, SPORT_MODES } from '../data/media'
 import type {
   BookingRecord,
+  ComputedSlot,
   MultipurposeCourt,
   PageRoute,
   ScheduleOverride,
@@ -17,6 +12,10 @@ import type {
   UserAccount,
 } from '../types'
 import { computeCourtSlots, formatDateISO, getMonthCalendarDays } from '../lib/store'
+import { gsap, motion, prefersReducedMotion, ScrollTrigger, scrollToTarget } from '../lib/motion'
+import { Count } from '../components/Count'
+import { TypingPill } from '../components/home/TypingPill'
+import { StepsChapters } from '../components/home/StepsChapters'
 
 interface HomePageProps {
   court: MultipurposeCourt
@@ -30,6 +29,19 @@ interface HomePageProps {
   onPickSlotToBook: (dateISO: string, hour: number, mode: SportMode) => void
   onPickModeForBooking: (mode: SportMode) => void
 }
+
+const STATEMENT =
+  'Satu lapangan serbaguna untuk basket, futsal, voli, dan bulu tangkis. Pilih jam kosong, simpan QR tiketnya, lalu tunjukkan ke petugas GOR 15 menit sebelum main.'
+
+const FACTS: [string, string][] = [
+  ['06:00–19:00', 'Jam buka setiap hari'],
+  ['Rp 0', 'Untuk mahasiswa, dosen, dan staf'],
+  ['1 jam', 'Satu pesanan, satu lapangan penuh'],
+  ['Ring FIBA', 'Kaca tempered, garis full court'],
+  ['12 m', 'Tinggi plafon untuk voli'],
+  ['Net BWF', 'Standar untuk bulu tangkis'],
+  ['15 menit', 'Check-in sebelum jam main'],
+]
 
 const DAY_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']
 const MONTH_NAMES = [
@@ -47,34 +59,22 @@ const MONTH_NAMES = [
   'Desember',
 ]
 
-const MODE_PASTEL: Record<
-  SportMode,
-  { bg: string; text: string; ring: string; tilt: string }
-> = {
-  basketball: {
-    bg: 'bg-[#FFEDD5]',
-    text: 'text-[#C2410C]',
-    ring: 'ring-[#FDBA74]',
-    tilt: 'sm:-rotate-3',
-  },
-  futsal: {
-    bg: 'bg-[#DCFCE7]',
-    text: 'text-[#15803D]',
-    ring: 'ring-[#86EFAC]',
-    tilt: 'sm:-rotate-1',
-  },
-  volleyball: {
-    bg: 'bg-[#FEF3C7]',
-    text: 'text-[#B45309]',
-    ring: 'ring-[#FCD34D]',
-    tilt: 'sm:rotate-1',
-  },
-  badminton: {
-    bg: 'bg-[#EDE9FE]',
-    text: 'text-[#6D28D9]',
-    ring: 'ring-[#C4B5FD]',
-    tilt: 'sm:rotate-3',
-  },
+
+function slotStatus(slot: ComputedSlot): string {
+  switch (slot.state) {
+    case 'available':
+      return 'Kosong'
+    case 'my_booking':
+      return 'Tiketmu'
+    case 'checked_in':
+      return 'Dipakai'
+    case 'maintenance':
+      return 'Perawatan'
+    case 'past':
+      return 'Lewat'
+    default:
+      return 'Terisi'
+  }
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
@@ -91,46 +91,48 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const today = useMemo(() => new Date(), [])
   const todayISO = formatDateISO(today)
+  const currentHour = today.getHours()
 
-  const upcomingDays = useMemo(() => {
-    return Array.from({ length: 7 }, (_, i) => {
-      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i)
-      return {
-        iso: formatDateISO(d),
-        dayName: i === 0 ? 'Hari ini' : DAY_SHORT[d.getDay()],
-        dayNum: d.getDate(),
-      }
-    })
-  }, [today])
+  const upcomingDays = useMemo(
+    () =>
+      Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i)
+        return {
+          iso: formatDateISO(d),
+          dayName: i === 0 ? 'Hari ini' : i === 1 ? 'Besok' : DAY_SHORT[d.getDay()],
+          dayNum: d.getDate(),
+        }
+      }),
+    [today],
+  )
 
-  const [quickDate, setQuickDate] = useState<string>(todayISO)
+  const [boardDate, setBoardDate] = useState<string>(todayISO)
   const [calYear, setCalYear] = useState(today.getFullYear())
   const [calMonth, setCalMonth] = useState(today.getMonth())
-  const [galleryIndex, setGalleryIndex] = useState(0)
-  const [galleryPaused, setGalleryPaused] = useState(false)
-  const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 })
 
-  useEffect(() => {
-    if (galleryPaused) return
-    const t = window.setInterval(() => {
-      setGalleryIndex((i) => (i + 1) % ARENA_GALLERY_SLIDES.length)
-    }, 3600)
-    return () => window.clearInterval(t)
-  }, [galleryPaused])
-
-  const quickSlots = useMemo(
-    () => computeCourtSlots(court, quickDate, bookings, overrides, currentUser?.id ?? null),
-    [court, quickDate, bookings, overrides, currentUser?.id],
+  const boardSlots = useMemo(
+    () => computeCourtSlots(court, boardDate, bookings, overrides, currentUser?.id ?? null),
+    [court, boardDate, bookings, overrides, currentUser?.id],
   )
+  const openCount = boardSlots.filter((s) => s.state === 'available').length
+  const totalCount = court.close_hour - court.open_hour
+  const activeMode = getSportModeMeta(selectedMode)
+  const boardDay = upcomingDays.find((d) => d.iso === boardDate)
+  const boardDayLabel =
+    boardDay?.dayName === 'Hari ini'
+      ? 'hari ini'
+      : boardDay?.dayName === 'Besok'
+        ? 'besok'
+        : `${boardDay?.dayName ?? ''} ${boardDay?.dayNum ?? ''}`.trim()
+  const showNowLegend =
+    boardDate === todayISO && currentHour >= court.open_hour && currentHour < court.close_hour
 
-  const openSlotsCount = quickSlots.filter((s) => s.state === 'available').length
-  const totalSlotsCount = court.close_hour - court.open_hour
-  const activeModeMeta = getSportModeMeta(selectedMode)
-
-  const calendarCells = useMemo(
-    () => getMonthCalendarDays(calYear, calMonth),
-    [calYear, calMonth],
-  )
+  // Drop trailing weeks that hold no day of this month
+  const calendarCells = useMemo(() => {
+    const cells = getMonthCalendarDays(calYear, calMonth)
+    while (cells.length > 28 && cells.slice(-7).every((c) => !c.inCurrentMonth)) cells.splice(-7)
+    return cells
+  }, [calYear, calMonth])
 
   const bookingsByDate = useMemo(() => {
     const map = new Map<string, number>()
@@ -142,358 +144,448 @@ export const HomePage: React.FC<HomePageProps> = ({
     return map
   }, [bookings])
 
-  const prevMonth = () => {
-    if (calMonth === 0) {
-      setCalMonth(11)
-      setCalYear((y) => y - 1)
-    } else {
-      setCalMonth((m) => m - 1)
-    }
+  const shiftMonth = (delta: number) => {
+    const d = new Date(calYear, calMonth + delta, 1)
+    setCalYear(d.getFullYear())
+    setCalMonth(d.getMonth())
   }
 
-  const nextMonth = () => {
-    if (calMonth === 11) {
-      setCalMonth(0)
-      setCalYear((y) => y + 1)
-    } else {
-      setCalMonth((m) => m + 1)
-    }
+  const goBook = () => onNavigate(currentUser ? 'booking' : 'auth')
+  const goBoard = () => {
+    const el = document.getElementById('papan-jadwal')
+    if (el) scrollToTarget(el, { offset: -88 })
   }
+
+  const page = useRef<HTMLDivElement>(null)
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return
+      const mm = gsap.matchMedia()
+
+      // Hero entrance: headline, copy, then the photo cards rise in
+      gsap.from('.hero-line', { autoAlpha: 0, y: motion.distance.lg, duration: motion.duration.slow, stagger: motion.stagger })
+      gsap.from('.hero-card', {
+        autoAlpha: 0,
+        y: motion.distance.xl,
+        duration: motion.duration.crawl,
+        stagger: motion.stagger,
+        delay: 0.15,
+      })
+      gsap.from('.hero-pill', { autoAlpha: 0, y: motion.distance.md, duration: motion.duration.slow, delay: 0.6 })
+
+      // Hero cards drift apart as the hero scrolls away
+      mm.add('(min-width: 640px)', () => {
+        const cards = gsap.utils.toArray<HTMLElement>('.hero-card-inner')
+        const drift = [
+          { x: -28, y: -40 },
+          { x: -8, y: -110 },
+          { x: 8, y: -80 },
+          { x: 28, y: -20 },
+        ]
+        cards.forEach((card, i) => {
+          gsap.to(card, {
+            x: drift[i].x,
+            y: drift[i].y,
+            ease: motion.ease.none,
+            scrollTrigger: { trigger: '.hero-cards', start: 'top 70%', end: 'bottom top', scrub: true },
+          })
+        })
+      })
+      // Phones: scrolling down slides the card row, and a swipe can take over at any point.
+      // Only the change in scroll progress is applied, so the slide continues from wherever the user left it
+      mm.add('(max-width: 639px)', () => {
+        const row = page.current?.querySelector<HTMLElement>('.hero-cards-row')
+        if (!row) return
+        let touching = false
+        let position = row.scrollLeft
+        const hold = () => (touching = true)
+        const release = () => (touching = false)
+        row.addEventListener('touchstart', hold, { passive: true })
+        row.addEventListener('touchend', release)
+        row.addEventListener('touchcancel', release)
+
+        let progress: number | null = null
+        const trigger = ScrollTrigger.create({
+          trigger: '.hero-cards',
+          // clamp: the cards are already on screen at load, so progress must start at 0 there
+          start: 'clamp(top 75%)',
+          end: 'bottom 15%',
+          // Layout changes shift progress without the user scrolling; that must not move the row
+          onRefresh: (self) => (progress = self.progress),
+          onUpdate: (self) => {
+            const delta = self.progress - (progress ?? self.progress)
+            progress = self.progress
+            if (touching) return
+            // The user swiped since the last update: carry on from their position
+            if (Math.abs(row.scrollLeft - position) > 2) position = row.scrollLeft
+            const max = row.scrollWidth - row.clientWidth
+            position = gsap.utils.clamp(0, max, position + delta * max)
+            row.scrollLeft = position
+          },
+        })
+        progress = trigger.progress
+
+        return () => {
+          row.removeEventListener('touchstart', hold)
+          row.removeEventListener('touchend', release)
+          row.removeEventListener('touchcancel', release)
+        }
+      })
+
+      // Statement darkens word by word
+      gsap.fromTo(
+        '.statement-word',
+        { opacity: 0.16 },
+        {
+          opacity: 1,
+          ease: motion.ease.none,
+          stagger: 0.1,
+          scrollTrigger: { trigger: '.statement', start: 'top 80%', end: 'bottom 45%', scrub: true },
+        },
+      )
+
+      // Fact strip slides on a loop; hovering pauses it
+      const strip = gsap.to('.fact-track', { xPercent: -50, ease: motion.ease.none, duration: 40, repeat: -1 })
+      const stripEl = document.querySelector('.fact-strip')
+      const pause = () => strip.pause()
+      const play = () => strip.play()
+      stripEl?.addEventListener('mouseenter', pause)
+      stripEl?.addEventListener('mouseleave', play)
+
+      // Court panel grows from an inset card to the full width
+      gsap.fromTo(
+        '.grow-panel',
+        { clipPath: 'inset(0% 6% 0% 6% round 32px)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 0px)',
+          ease: motion.ease.none,
+          scrollTrigger: { trigger: '.grow-panel', start: 'top 90%', end: 'top 20%', scrub: true },
+        },
+      )
+      gsap.from('.grow-panel-content', {
+        y: motion.distance.xl,
+        autoAlpha: 0,
+        duration: motion.duration.crawl,
+        scrollTrigger: { trigger: '.grow-panel', start: 'top 55%', once: true },
+      })
+
+      return () => {
+        stripEl?.removeEventListener('mouseenter', pause)
+        stripEl?.removeEventListener('mouseleave', play)
+      }
+    },
+    { scope: page },
+  )
 
   return (
-    <div className="w-full bg-white">
-      {/* ACT 1: Pure White Joyful Pastel Hero + Interactive Fanned Sports Photo Stage */}
-      <section
-        onMouseMove={(e) => {
-          const r = e.currentTarget.getBoundingClientRect()
-          setMouseTilt({
-            x: ((e.clientX - r.left) / r.width - 0.5) * 10,
-            y: ((e.clientY - r.top) / r.height - 0.5) * 8,
-          })
-        }}
-        onMouseLeave={() => setMouseTilt({ x: 0, y: 0 })}
-        className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-12 sm:pb-16"
-      >
-        {/* Top Copy + Action Row */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#FFEDD5] px-3.5 py-1.5 text-xs font-semibold text-[#C2410C]">
-              <MapPin className="h-3.5 w-3.5" />
-              <span>GOR BINUS @Malang · 06:00–19:00 WIB · Gratis Sivitas</span>
-            </div>
-
-            <h1 className="mt-4 text-3xl leading-[1.08] font-extrabold tracking-[-0.03em] text-[#292524] sm:text-5xl">
-              Main bareng di GOR tanpa rebutan jadwal.
-            </h1>
-
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#78716C] sm:text-[15px]">
-              Satu lapangan serbaguna untuk Basket, Futsal, Voli, dan Bulu Tangkis. Sentuh foto
-              olahraga di bawah untuk memilih mode, lalu langsung kunci jam kosongmu.
+    <div ref={page} className="w-full">
+      {/* Hero: what it is, where, the hard facts, then the four modes as photographs */}
+      <section className="wrap overflow-x-clip pt-10 pb-16 md:pt-14 md:pb-24">
+        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-10">
+          <h1 className="hero-line text-[40px] leading-[1.05] font-semibold tracking-[-0.025em] text-ink sm:text-[56px] lg:col-span-7 lg:text-[64px]">
+            Reservasi lapangan BeeSports tanpa rebutan jadwal
+          </h1>
+          <div className="hero-line lg:col-span-5 lg:pb-2">
+            <p className="max-w-[460px] text-[17px] leading-relaxed text-ink-2">
+              Satu lapangan serbaguna untuk basket, futsal, voli, dan bulu tangkis. Buka{' '}
+              <span className="mono text-[15px] text-ink">06:00–19:00</span> WIB, dipesan per jam,
+              gratis untuk mahasiswa, dosen, dan staf.
             </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => onNavigate(currentUser ? 'booking' : 'auth')}
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#F97316] px-5 text-xs font-semibold text-white transition duration-150 hover:bg-[#C2410C] active:scale-[0.98]"
-            >
-              <span>{currentUser ? 'Booking Sekarang' : 'Masuk untuk Booking'}</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('jadwal')}
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#FFF7ED] px-5 text-xs font-semibold text-[#C2410C] transition duration-150 hover:bg-[#FFEDD5] active:scale-[0.98]"
-            >
-              <CalendarDays className="h-4 w-4" />
-              <span>Jadwal Harian</span>
-            </button>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button type="button" onClick={goBook} className="btn btn-primary">
+                Pesan lapangan
+              </button>
+              <button type="button" onClick={() => onNavigate('jadwal')} className="btn btn-secondary">
+                Lihat jadwal
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Interactive Fanned Sports Photo Cards (Swipeable on Mobile, Gently Tilted Fan on Desktop) */}
-        <div className="stage-perspective no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pt-2 pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4">
-          {SPORT_MODES.map((m, idx) => {
+        <div className="hero-cards relative mt-10 lg:mt-12">
+        <div
+          role="radiogroup"
+          aria-label="Mode lapangan"
+          className="hero-cards-row no-scrollbar -mx-5 flex gap-4 overflow-x-auto overscroll-x-contain px-5 py-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:py-0 lg:grid-cols-4"
+        >
+          {SPORT_MODES.map((m) => {
             const active = m.id === selectedMode
-            const p = MODE_PASTEL[m.id]
             return (
               <button
                 key={m.id}
                 type="button"
-                onClick={() => onSelectMode(m.id)}
-                style={{
-                  transform: active
-                    ? `translate3d(${mouseTilt.x * 0.3}px, ${mouseTilt.y * 0.3 - 6}px, 0)`
-                    : `translate3d(${mouseTilt.x * (idx % 2 === 0 ? 0.15 : -0.15)}px, 0, 0)`,
+                role="radio"
+                aria-checked={active}
+                onClick={() => {
+                  onSelectMode(m.id)
+                  goBoard()
                 }}
-                className={`group relative w-[265px] shrink-0 snap-center overflow-hidden rounded-2xl bg-white p-2 text-left transition duration-300 sm:w-auto ${p.tilt} ${
-                  active
-                    ? `z-20 ring-2 ${p.ring} shadow-[0_18px_36px_-16px_rgba(15,23,42,0.18)] sm:rotate-0`
-                    : 'border border-[#E7E5E4] hover:z-10 hover:-translate-y-1 hover:shadow-[0_14px_28px_-14px_rgba(15,23,42,0.14)]'
-                }`}
+                className="hero-card group w-[68vw] shrink-0 text-left sm:w-auto"
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl">
+                <div className="hero-card-inner will-change-transform">
+                <div
+                  className={`overflow-hidden rounded-[24px] ring-offset-4 ring-offset-ground transition-[box-shadow] duration-150 ${
+                    active ? 'ring-2 ring-ink' : 'ring-0'
+                  }`}
+                >
                   <img
                     src={m.photo}
-                    alt={m.label}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    alt={`Bermain ${m.label.toLowerCase()} di lapangan indoor`}
+                    className="aspect-[4/5] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] lg:aspect-[3/4]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#292524]/75 via-transparent to-transparent" />
-
-                  {/* Pastel Mode Pill */}
-                  <span
-                    className={`absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-bold ${p.bg} ${p.text}`}
-                  >
-                    {m.shortLabel}
-                  </span>
-
-                  {active && (
-                    <span className="absolute top-3 right-3 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#292524]">
-                      Dipilih ✓
-                    </span>
-                  )}
-
-                  <div className="absolute inset-x-3.5 bottom-3.5 text-white">
-                    <div className="text-base font-extrabold tracking-tight">{m.label}</div>
-                    <div className="mt-0.5 text-[11px] text-white/90">{m.capacity}</div>
+                </div>
+                <div className="mt-3 flex items-start justify-between gap-3 px-1">
+                  <div>
+                    <div className="text-[18px] font-medium text-ink">{m.label}</div>
+                    <div className="mt-0.5 text-sm text-ink-3">{m.capacity}</div>
                   </div>
+                  <span
+                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color] duration-150 ${
+                      active ? 'border-ink bg-ink text-white' : 'border-line-strong text-transparent'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <Check className="h-3.5 w-3.5" strokeWidth={2} />
+                  </span>
+                </div>
                 </div>
               </button>
             )
           })}
         </div>
-
-        {/* Clean Airy Live Slot Ribbon (Zero Boxy Bento Grid) */}
-        <div className="mt-8 border-t border-[#E7E5E4] pt-7">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span
-                className={`rounded-full px-3 py-1 text-xs font-bold ${MODE_PASTEL[selectedMode].bg} ${MODE_PASTEL[selectedMode].text}`}
-              >
-                {activeModeMeta.label}
-              </span>
-              <span className="text-sm font-bold text-[#292524]">
-                {openSlotsCount} dari {totalSlotsCount} slot kosong
-              </span>
-              <span className="text-xs text-[#78716C]">· Klik jam hijau untuk langsung booking</span>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onPickDateForSchedule(quickDate)}
-              className="inline-flex items-center gap-1 self-start text-xs font-semibold text-[#F97316] hover:text-[#C2410C] sm:self-auto"
-            >
-              <span>Buka Jadwal Lengkap</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-
-          {/* 7-Day Pastel Date Strip */}
-          <div className="no-scrollbar mt-4 flex gap-2 overflow-x-auto pb-1">
-            {upcomingDays.map((d) => {
-              const selected = d.iso === quickDate
-              return (
-                <button
-                  key={d.iso}
-                  type="button"
-                  onClick={() => setQuickDate(d.iso)}
-                  className={`flex min-w-[74px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition duration-150 active:scale-[0.98] ${
-                    selected
-                      ? 'bg-[#F97316] text-white'
-                      : 'bg-[#FAFAF9] text-[#57534E] hover:bg-[#FFEDD5] hover:text-[#C2410C]'
-                  }`}
-                >
-                  <span>{d.dayName}</span>
-                  <span className="font-mono-code font-bold">{d.dayNum}</span>
-                </button>
-              )
-            })}
-          </div>
-
-          {/* Horizontal Playful Pastel Slot Pills */}
-          <div className="no-scrollbar mt-4 flex gap-2 overflow-x-auto pb-2">
-            {quickSlots.map((slot) => {
-              const available = slot.state === 'available'
-              return (
-                <button
-                  key={slot.hour}
-                  type="button"
-                  disabled={!available}
-                  onClick={() => onPickSlotToBook(quickDate, slot.hour, selectedMode)}
-                  className={`flex min-w-[112px] shrink-0 flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition duration-150 ${
-                    available
-                      ? 'bg-[#DCFCE7]/75 text-[#14532D] hover:bg-[#DCFCE7] active:scale-[0.98]'
-                      : slot.state === 'my_booking'
-                        ? 'cursor-not-allowed bg-[#FFEDD5] text-[#C2410C]'
-                        : 'cursor-not-allowed bg-[#FAFAF9] text-[#A8A29E]'
-                  }`}
-                >
-                  <span className="font-mono-code text-xs font-bold">
-                    {String(slot.hour).padStart(2, '0')}:00 WIB
-                  </span>
-                  <span className="mt-0.5 text-[10px] font-semibold">
-                    {available
-                      ? 'Tersedia →'
-                      : slot.state === 'my_booking'
-                        ? 'Tiketmu'
-                        : slot.state === 'maintenance'
-                          ? 'Maintenance'
-                          : slot.state === 'past'
-                            ? 'Lewat'
-                            : 'Terisi'}
-                  </span>
-                </button>
-              )
-            })}
+          <div className="hero-pill absolute inset-x-0 bottom-20 z-10 flex justify-center sm:bottom-24">
+            <TypingPill onActivate={goBoard} />
           </div>
         </div>
       </section>
 
-      {/* ACT 2: Interactive Auto-Sliding Arena Photo Filmstrip (Pure White Background) */}
-      <section className="border-t border-[#E7E5E4] bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="inline-block rounded-full bg-[#FFEDD5] px-3 py-1 text-[11px] font-bold text-[#C2410C]">
-                Galeri Fasilitas GOR
-              </span>
-              <h2 className="mt-2.5 text-2xl font-extrabold tracking-[-0.03em] text-[#292524] sm:text-3xl">
-                Lihat suasana lapangan sebelum main.
-              </h2>
-            </div>
+      {/* Statement read word by word, then the facts slide past */}
+      <section className="overflow-x-clip pb-16 md:pb-24">
+        <p className="statement wrap max-w-[1000px] text-center text-[28px] leading-[1.2] font-semibold tracking-[-0.02em] text-balance text-ink sm:text-[40px] lg:text-[48px]">
+          {STATEMENT.split(' ').map((w, i) => (
+            <span key={i} className="statement-word">
+              {w}{' '}
+            </span>
+          ))}
+        </p>
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  setGalleryIndex(
-                    (i) => (i - 1 + ARENA_GALLERY_SLIDES.length) % ARENA_GALLERY_SLIDES.length,
-                  )
-                }
-                aria-label="Foto sebelumnya"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FAFAF9] text-[#292524] transition hover:bg-[#FFEDD5] hover:text-[#C2410C] active:scale-[0.96]"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setGalleryIndex((i) => (i + 1) % ARENA_GALLERY_SLIDES.length)}
-                aria-label="Foto berikutnya"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FAFAF9] text-[#292524] transition hover:bg-[#FFEDD5] hover:text-[#C2410C] active:scale-[0.96]"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Interactive Photo Showcase */}
-          <div
-            onMouseEnter={() => setGalleryPaused(true)}
-            onMouseLeave={() => setGalleryPaused(false)}
-            className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-12"
-          >
-            {/* Main Active Photo */}
-            <div className="relative overflow-hidden rounded-2xl lg:col-span-8">
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#FAFAF9]">
-                <img
-                  src={ARENA_GALLERY_SLIDES[galleryIndex].photo}
-                  alt={ARENA_GALLERY_SLIDES[galleryIndex].title}
-                  className="h-full w-full object-cover transition duration-500"
-                />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#292524]/80 via-[#292524]/15 to-transparent" />
-              <div className="absolute inset-x-5 bottom-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                <div className="text-white">
-                  <span className="inline-block rounded-full bg-white/90 px-3 py-0.5 text-[10px] font-bold text-[#292524]">
-                    {ARENA_GALLERY_SLIDES[galleryIndex].tag}
-                  </span>
-                  <h3 className="mt-2 text-xl font-extrabold tracking-tight sm:text-2xl">
-                    {ARENA_GALLERY_SLIDES[galleryIndex].title}
-                  </h3>
-                  <p className="mt-1 max-w-md text-xs text-white/90">
-                    {ARENA_GALLERY_SLIDES[galleryIndex].subtitle}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onPickModeForBooking(ARENA_GALLERY_SLIDES[galleryIndex].mode)}
-                  className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 text-xs font-bold text-[#292524] transition hover:bg-[#FFEDD5] hover:text-[#C2410C] active:scale-[0.98]"
+        <div className="fact-strip mt-14 md:mt-20" aria-label="Fakta lapangan">
+          <div className="fact-track flex w-max gap-3">
+            {[0, 1].map((copy) =>
+              FACTS.map(([big, small]) => (
+                <div
+                  key={`${copy}-${big}`}
+                  aria-hidden={copy === 1}
+                  className="card flex w-[260px] shrink-0 flex-col gap-1 px-5 py-4"
                 >
-                  <span>Booking Mode Ini</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
+                  <span className="mono text-[20px] text-ink">{big}</span>
+                  <span className="text-sm text-ink-3">{small}</span>
+                </div>
+              )),
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Slot board: today's hours, read like a scoreboard */}
+      <section id="papan-jadwal" className="scroll-mt-24 pb-16 md:pb-24">
+        <div className="wrap">
+          <div className="card p-5 sm:p-8">
+            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+              <div>
+                <h2 className="text-[28px] leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-[36px]">
+                  Jam kosong {boardDayLabel}
+                </h2>
+                <p className="mt-2 text-[15px] text-ink-2">
+                  <Count value={openCount} className="mono text-ink" /> dari{' '}
+                  <span className="mono text-ink">{totalCount}</span> jam masih bisa dipesan untuk{' '}
+                  {activeMode.label.toLowerCase()}. Pilih jamnya untuk lanjut ke pemesanan.
+                </p>
+              </div>
+              <div className="segmented no-scrollbar max-w-full overflow-x-auto" aria-label="Mode">
+                {SPORT_MODES.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    aria-pressed={m.id === selectedMode}
+                    onClick={() => onSelectMode(m.id)}
+                    className="shrink-0"
+                  >
+                    {m.label}
+                  </button>
+                ))}
               </div>
             </div>
 
-            {/* Interactive Thumbnail Rail (Click any photo to jump) */}
-            <div className="grid grid-cols-3 gap-2.5 lg:col-span-4 lg:grid-cols-2">
-              {ARENA_GALLERY_SLIDES.map((slide, idx) => {
-                const isCur = idx === galleryIndex
+            <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto border-t border-line pt-6">
+              {upcomingDays.map((d) => {
+                const selected = d.iso === boardDate
                 return (
                   <button
-                    key={slide.id}
+                    key={d.iso}
                     type="button"
-                    onClick={() => setGalleryIndex(idx)}
-                    className={`group relative aspect-[4/3] overflow-hidden rounded-xl transition duration-200 ${
-                      isCur
-                        ? 'ring-2 ring-[#FB923C] ring-offset-2'
-                        : 'opacity-75 hover:opacity-100'
+                    aria-pressed={selected}
+                    onClick={() => setBoardDate(d.iso)}
+                    className={`flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium transition-[background-color,color,border-color] duration-150 ${
+                      selected
+                        ? 'bg-ink text-white'
+                        : 'border border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink'
                     }`}
                   >
-                    <img
-                      src={slide.photo}
-                      alt={slide.title}
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#292524]/65 via-transparent to-transparent" />
-                    <span className="absolute inset-x-2 bottom-1.5 truncate text-left text-[10px] font-bold text-white">
-                      {slide.title}
+                    <span>{d.dayName}</span>
+                    <span className={`mono text-[13px] ${selected ? 'text-white/70' : 'text-ink-3'}`}>
+                      {d.dayNum}
                     </span>
                   </button>
                 )
               })}
             </div>
+
+            <ol className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-7 xl:grid-cols-13">
+              {boardSlots.map((slot) => {
+                const available = slot.state === 'available'
+                const isNow = boardDate === todayISO && slot.hour === currentHour
+                const tone = available
+                  ? 'border-line-strong bg-surface text-ink hover:border-ink'
+                  : slot.state === 'my_booking'
+                    ? 'border-transparent bg-accent-soft text-accent-ink'
+                    : slot.state === 'past'
+                      ? 'border-transparent bg-transparent text-ink-3/60'
+                      : 'border-transparent bg-sunk text-ink-3'
+                return (
+                  <li key={slot.hour}>
+                    <button
+                      type="button"
+                      disabled={!available}
+                      onClick={() => onPickSlotToBook(boardDate, slot.hour, selectedMode)}
+                      aria-label={`${String(slot.hour).padStart(2, '0')}:00, ${slotStatus(slot)}`}
+                      className={`relative flex h-[84px] w-full flex-col justify-between overflow-hidden rounded-2xl border px-3 py-3 text-left transition-[border-color,background-color] duration-150 ${tone}`}
+                    >
+                      {isNow && (
+                        <span className="absolute inset-x-3 top-0 h-[3px] rounded-b-full bg-accent" aria-hidden="true" />
+                      )}
+                      <span className="mono text-[19px] leading-none font-medium">
+                        {String(slot.hour).padStart(2, '0')}
+                        <span className="opacity-50">:00</span>
+                      </span>
+                      <span
+                        className={`text-[13px] font-medium ${available ? 'text-ok' : ''}`}
+                      >
+                        {slotStatus(slot)}
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
+
+            <div className="mt-6 flex flex-col justify-between gap-4 border-t border-line pt-5 text-sm text-ink-3 sm:flex-row sm:items-center">
+              {showNowLegend ? (
+                <p className="flex items-center gap-2">
+                  <span className="h-[3px] w-4 rounded-full bg-accent" aria-hidden="true" />
+                  Garis oranye menandai jam yang sedang berjalan
+                </p>
+              ) : (
+                <p>Satu jam memakai seluruh lapangan</p>
+              )}
+              <button
+                type="button"
+                onClick={() => onPickDateForSchedule(boardDate)}
+                className="inline-flex items-center gap-1.5 self-start font-medium text-ink underline decoration-line-strong underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-ink sm:self-auto"
+              >
+                Buka jadwal lengkap
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ACT 3: Airy Pastel Steps + Clean Monthly Calendar on Pure White */}
-      <section className="border-t border-[#E7E5E4] bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            {/* Left 7 Cols: Pure White Monthly Calendar with Pastel Pills */}
-            <div className="lg:col-span-7">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <span className="inline-block rounded-full bg-[#DCFCE7] px-3 py-1 text-[11px] font-bold text-[#15803D]">
-                    Kalender Ketersediaan
-                  </span>
-                  <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#292524]">
-                    {MONTH_NAMES[calMonth]} {calYear}
-                  </h2>
-                </div>
-                <div className="flex items-center gap-1.5">
+      {/* The court: one wide photograph, four modes as a spec list */}
+      <section className="grow-panel bg-sand py-20 md:py-28">
+        <div className="grow-panel-content wrap grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="overflow-hidden rounded-[28px] lg:col-span-6">
+            <img
+              src={MEDIA.courtShoes}
+              alt="Pertandingan basket di lapangan indoor berlantai kayu"
+              className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+            />
+          </div>
+          <div className="lg:col-span-6">
+            <h2 className="text-[32px] leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-[40px]">
+              Satu lapangan, empat mode
+            </h2>
+            <p className="mt-3 max-w-[480px] text-[17px] leading-relaxed text-ink-2">
+              Petugas menyiapkan ring, gawang, atau net sesuai mode yang kamu pesan.
+            </p>
+
+            <ul className="mt-8 border-t border-ink/15">
+              {SPORT_MODES.map((m) => (
+                <li key={m.id} className="border-b border-ink/15">
                   <button
                     type="button"
-                    onClick={prevMonth}
-                    aria-label="Bulan sebelumnya"
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FAFAF9] text-[#292524] transition hover:bg-[#FFEDD5] hover:text-[#C2410C]"
+                    onClick={() => onPickModeForBooking(m.id)}
+                    className="group grid w-full grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-5 text-left"
                   >
-                    <ChevronLeft className="h-4 w-4" />
+                    <span className="flex items-baseline gap-3">
+                      <span className="text-[20px] font-medium text-ink">{m.label}</span>
+                      <span className="text-sm text-ink-2">{m.capacity}</span>
+                    </span>
+                    <span className="row-span-2 flex h-10 w-10 items-center justify-center rounded-full border border-ink/25 text-ink transition-[background-color,border-color,color] duration-150 group-hover:border-ink group-hover:bg-ink group-hover:text-white">
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                      <span className="sr-only">Pesan mode {m.label}</span>
+                    </span>
+                    <span className="text-[15px] text-ink-2">{m.equipment}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <StepsChapters />
+
+      {/* Month view for planning further ahead */}
+      <section className="border-t border-line py-16 md:py-24">
+        <div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <h2 className="text-[32px] leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-[40px]">
+              Rencanakan minggu depan
+            </h2>
+            <p className="mt-3 max-w-[420px] text-[17px] leading-relaxed text-ink-2">
+              Angka di bawah tanggal menunjukkan berapa jam yang sudah terisi. Pilih tanggal untuk
+              membuka jadwalnya.
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="card p-5 sm:p-7">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-[22px] font-semibold tracking-[-0.01em] text-ink">
+                  {MONTH_NAMES[calMonth]} {calYear}
+                </h3>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => shiftMonth(-1)}
+                    aria-label="Bulan sebelumnya"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink-2 transition-[background-color,color] duration-150 hover:bg-sunk hover:text-ink"
+                  >
+                    <ChevronLeft className="h-[18px] w-[18px]" strokeWidth={1.5} />
                   </button>
                   <button
                     type="button"
-                    onClick={nextMonth}
+                    onClick={() => shiftMonth(1)}
                     aria-label="Bulan berikutnya"
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FAFAF9] text-[#292524] transition hover:bg-[#FFEDD5] hover:text-[#C2410C]"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink-2 transition-[background-color,color] duration-150 hover:bg-sunk hover:text-ink"
                   >
-                    <ChevronRight className="h-4 w-4" />
+                    <ChevronRight className="h-[18px] w-[18px]" strokeWidth={1.5} />
                   </button>
                 </div>
               </div>
 
-              <div className="mt-6 grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-[#78716C]">
+              <div className="mt-5 grid grid-cols-7 gap-1 text-center text-[13px] text-ink-3">
                 {DAY_SHORT.map((d) => (
                   <div key={d} className="py-1">
                     {d}
@@ -501,109 +593,68 @@ export const HomePage: React.FC<HomePageProps> = ({
                 ))}
               </div>
 
-              <div className="mt-1 grid grid-cols-7 gap-1.5">
+              <div className="mt-1 grid grid-cols-7 gap-1">
                 {calendarCells.map((cell) => {
                   const bookedCount = bookingsByDate.get(cell.iso) ?? 0
+                  const clickable = cell.inCurrentMonth && !cell.isPast
                   return (
                     <button
                       key={cell.iso}
                       type="button"
-                      disabled={cell.isPast}
+                      disabled={!clickable}
                       onClick={() => onPickDateForSchedule(cell.iso)}
-                      className={`flex min-h-[48px] flex-col items-center justify-between rounded-xl p-1.5 text-center transition duration-150 sm:min-h-[58px] sm:p-2 ${
+                      aria-label={`${cell.dayNum} ${MONTH_NAMES[calMonth]}${bookedCount ? `, ${bookedCount} jam terisi` : ''}`}
+                      className={`flex h-12 flex-col items-center justify-center gap-0.5 rounded-xl transition-[background-color] duration-150 sm:h-14 ${
                         !cell.inCurrentMonth
-                          ? 'bg-transparent text-[#D6D3D1]'
+                          ? 'invisible'
                           : cell.isPast
-                            ? 'cursor-not-allowed bg-[#FAFAF9] text-[#A8A29E]'
+                            ? 'text-ink-3/50'
                             : cell.isToday
-                              ? 'bg-[#FFEDD5] text-[#C2410C] ring-1 ring-[#FDBA74] hover:bg-[#FED7AA]'
-                              : 'bg-white text-[#292524] ring-1 ring-[#E7E5E4] hover:bg-[#FFF7ED] hover:ring-[#FDBA74]'
+                              ? 'bg-ink text-white'
+                              : 'text-ink hover:bg-sunk'
                       }`}
                     >
-                      <span className="font-mono-code text-xs font-bold">{cell.dayNum}</span>
-                      {cell.inCurrentMonth && !cell.isPast && (
-                        <>
-                          <span
-                            className={`h-1.5 w-1.5 rounded-full sm:hidden ${
-                              bookedCount > 0 ? 'bg-[#FB923C]' : 'bg-[#4ADE80]'
-                            }`}
-                          />
-                          <span
-                            className={`font-mono-code hidden rounded-full px-1.5 py-0.5 text-[9px] font-bold sm:inline-block ${
-                              bookedCount > 0
-                                ? 'bg-[#FFEDD5] text-[#C2410C]'
-                                : 'bg-[#DCFCE7] text-[#15803D]'
-                            }`}
-                          >
-                            {bookedCount > 0 ? `${bookedCount} isi` : 'Kosong'}
-                          </span>
-                        </>
+                      <span className="mono text-[15px]">{cell.dayNum}</span>
+                      {clickable && bookedCount > 0 && (
+                        <span className={`mono text-[11px] ${cell.isToday ? 'text-white/70' : 'text-accent-ink'}`}>
+                          {bookedCount} terisi
+                        </span>
                       )}
                     </button>
                   )
                 })}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Right 5 Cols: Airy 4-Step Walkthrough (Pastel Number Circles, Zero Bento Boxes) */}
-            <div className="lg:col-span-5">
-              <span className="inline-block rounded-full bg-[#EDE9FE] px-3 py-1 text-[11px] font-bold text-[#6D28D9]">
-                Cara Booking
-              </span>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#292524]">
-                Empat langkah santai sampai lapangan.
-              </h2>
-
-              <ol className="mt-7 space-y-6">
-                {[
-                  {
-                    num: '01',
-                    bg: 'bg-[#FFEDD5] text-[#C2410C]',
-                    title: 'Masuk dan lengkapi profil',
-                    desc: 'Daftar akun lalu isi Nama, NIM atau NIP, Jurusan, dan nomor HP aktif.',
-                  },
-                  {
-                    num: '02',
-                    bg: 'bg-[#DCFCE7] text-[#15803D]',
-                    title: 'Pilih mode dan jam kosong',
-                    desc: 'Satu reservasi mengunci seluruh lapangan selama 1 jam pada 06:00–19:00 WIB.',
-                  },
-                  {
-                    num: '03',
-                    bg: 'bg-[#FFEDD5] text-[#C2410C]',
-                    title: 'Terima QR dan pengingat 15 menit',
-                    desc: 'QR tiket langsung terbit dan bisa kamu bagikan ke grup WhatsApp tim.',
-                  },
-                  {
-                    num: '04',
-                    bg: 'bg-[#EDE9FE] text-[#6D28D9]',
-                    title: 'Scan QR ke petugas GOR',
-                    desc: 'Petugas memverifikasi kehadiran di lokasi dan menutup sesi billing selesai.',
-                  },
-                ].map((step) => (
-                  <li key={step.num} className="flex items-start gap-4">
-                    <span
-                      className={`font-mono-code flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold ${step.bg}`}
-                    >
-                      {step.num}
-                    </span>
-                    <div>
-                      <h3 className="text-sm font-bold text-[#292524]">{step.title}</h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[#78716C]">{step.desc}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-
-              <button
-                type="button"
-                onClick={() => onNavigate(currentUser ? 'booking' : 'auth')}
-                className="mt-8 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#F97316] text-xs font-semibold text-white transition duration-150 hover:bg-[#C2410C] active:scale-[0.98]"
-              >
-                <span>{currentUser ? 'Lanjut Pilih Jam Main' : 'Daftar atau Masuk Sekarang'}</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
+      {/* Closing band */}
+      <section className="bg-ink py-20 text-white md:py-28">
+        <div className="wrap flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <h2 className="max-w-[640px] text-[36px] leading-[1.08] font-semibold tracking-[-0.025em] sm:text-[48px]">
+              Kumpulkan tim, kunci jam mainnya
+            </h2>
+            <p className="mt-4 max-w-[520px] text-[17px] leading-relaxed text-white/70">
+              Satu jam, satu lapangan penuh. QR tiket langsung terbit setelah kamu konfirmasi.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={goBook}
+              className="btn bg-ground text-ink hover:bg-white"
+            >
+              Pesan lapangan
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('jadwal')}
+              className="btn border border-white/25 text-white hover:border-white/60"
+            >
+              Lihat jadwal
+            </button>
           </div>
         </div>
       </section>

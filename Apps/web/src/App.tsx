@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { DEFAULT_COURT } from './data/media'
 import type {
   BookingRecord,
@@ -16,6 +16,8 @@ import {
 } from './lib/store'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 import { Navbar } from './components/Navbar'
+import { CourtMark } from './components/Logo'
+import { scrollToTarget, startSmoothScroll } from './lib/motion'
 import { HomePage } from './pages/HomePage'
 import { JadwalPage } from './pages/JadwalPage'
 import { BookingPage } from './pages/BookingPage'
@@ -53,8 +55,10 @@ export default function App() {
   const navigate = useCallback((page: PageRoute) => {
     setCurrentPage(page)
     window.location.hash = page === 'home' ? '' : `#/${page}`
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    scrollToTarget(0, { immediate: true })
   }, [])
+
+  useEffect(() => startSmoothScroll(), [])
 
   useEffect(() => {
     const onHashChange = () => setCurrentPage(getRouteFromHash())
@@ -68,9 +72,9 @@ export default function App() {
       setCourt(res.court)
       setBookings(res.bookings)
       setOverrides(res.overrides)
-      setSyncError(res.connected ? null : 'Koneksi data sedang tidak stabil. Coba muat ulang.')
+      setSyncError(res.connected ? null : 'Jadwal terbaru belum termuat. Coba muat ulang.')
     } catch {
-      setSyncError('Gagal memuat jadwal terbaru. Periksa koneksi internet Anda.')
+      setSyncError('Jadwal gagal dimuat. Cek koneksi internetmu.')
     }
   }, [])
 
@@ -106,7 +110,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#292524]">
+    <div className="flex min-h-screen flex-col bg-ground text-ink">
       <Navbar
         currentPage={currentPage}
         onNavigate={navigate}
@@ -116,21 +120,31 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {syncError && (
-          <div className="border-b border-[#FECACA] bg-[#FEF2F2] px-4 py-2.5 text-xs font-medium text-[#991B1B]">
-            <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-              <span>{syncError}</span>
-              <button
-                type="button"
-                onClick={() => void refreshData()}
-                className="rounded-md bg-[#991B1B] px-3 py-1 text-[11px] font-semibold text-white transition duration-150 active:scale-[0.98]"
-              >
-                Coba Lagi
-              </button>
-            </div>
+        {!isSupabaseConfigured ? (
+          <div className="border-b border-line bg-warn-soft text-sm text-warn">
+            <p className="wrap py-2.5">
+              Database belum tersambung, jadi jadwal dan akun belum bisa dimuat. Isi
+              VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di Apps/web/.env
+            </p>
           </div>
+        ) : (
+          syncError && (
+            <div className="border-b border-line bg-bad-soft text-sm text-bad">
+              <div className="wrap flex items-center justify-between gap-3 py-2">
+                <span>{syncError}</span>
+                <button
+                  type="button"
+                  onClick={() => void refreshData()}
+                  className="btn btn-sm border border-bad/25 bg-surface text-bad hover:bg-bad-soft"
+                >
+                  Coba lagi
+                </button>
+              </div>
+            </div>
+          )
         )}
 
+        <div key={currentPage === 'profil' ? 'auth' : currentPage} className="page-enter">
         {currentPage === 'home' && (
           <HomePage
             court={court}
@@ -224,22 +238,23 @@ export default function App() {
             onNavigate={navigate}
           />
         )}
+        </div>
       </main>
 
-      <footer className="border-t border-[#E7E5E4] bg-white pt-8 pb-24 md:pb-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 text-xs text-[#78716C] sm:flex-row sm:items-center sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#FFEDD5] text-[11px] font-extrabold text-[#C2410C]">
-              B.
-            </span>
-            <span className="font-semibold text-[#292524]">
-              BINUS @Malang GOR · Lapangan Serbaguna
-            </span>
+      <footer className="border-t border-line pt-10 pb-28 md:pb-10">
+        <div className="wrap flex flex-col gap-6 text-sm text-ink-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex items-center gap-3">
+            <CourtMark className="h-8 w-8 shrink-0" />
+            <div>
+              <div className="font-medium text-ink">BeeSports, lapangan serbaguna BINUS @Malang</div>
+              <div>Kampus BINUS @Malang</div>
+            </div>
           </div>
-          <div className="font-mono-code flex flex-wrap items-center gap-3 text-[11px] text-[#78716C]">
-            <span>06:00–19:00 WIB</span>
-            <span>·</span>
-            <span>Check-In QR 15 Menit Sebelum Mulai</span>
+          <div className="flex flex-wrap gap-x-6 gap-y-1">
+            <span>
+              Buka <span className="mono text-ink-2">06:00–19:00</span> WIB
+            </span>
+            <span>Check-in 15 menit sebelum main</span>
           </div>
         </div>
       </footer>
