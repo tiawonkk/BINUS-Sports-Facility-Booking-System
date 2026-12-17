@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import {
   AlertCircle,
@@ -6,11 +6,13 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  Download,
   Loader2,
   Lock,
   QrCode,
   UserCheck,
 } from 'lucide-react'
+import { downloadSvgAsPng } from '../lib/qrDownload'
 import { getSportModeMeta, SPORT_MODES } from '../data/media'
 import type {
   BookingRecord,
@@ -63,6 +65,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [confirmed, setConfirmed] = useState<BookingRecord | null>(null)
   const [copied, setCopied] = useState(false)
+  const qrRef = useRef<SVGSVGElement | null>(null)
 
   const slots = useMemo(
     () => computeCourtSlots(court, selectedDate, bookings, overrides, currentUser?.id ?? null),
@@ -326,8 +329,8 @@ export const BookingPage: React.FC<BookingPageProps> = ({
               </span>
 
               <div className="mt-5 flex flex-col items-center rounded-md bg-white p-5 text-[#111318]">
-                <QRCodeSVG value={confirmed.booking_code} size={172} level="M" />
-                <div className="mt-3 flex items-center gap-2">
+                <QRCodeSVG ref={qrRef} value={confirmed.booking_code} size={172} level="M" />
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                   <span className="font-mono-code text-base font-extrabold tracking-tight text-[#111318]">
                     {confirmed.booking_code}
                   </span>
@@ -338,10 +341,18 @@ export const BookingPage: React.FC<BookingPageProps> = ({
                       setCopied(true)
                       setTimeout(() => setCopied(false), 1600)
                     }}
-                    className="inline-flex items-center gap-1 rounded border border-[#CBD5E1] px-2 py-0.5 text-[10px] font-bold text-[#334155]"
+                    className="inline-flex items-center gap-1 rounded border border-[#CBD5E1] px-2 py-0.5 text-[10px] font-bold text-[#334155] hover:border-[#111318]"
                   >
                     {copied ? <Check className="h-3 w-3 text-[#15803D]" /> : <Copy className="h-3 w-3" />}
                     <span>{copied ? 'Disalin' : 'Salin'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => downloadSvgAsPng(qrRef.current, `QR-${confirmed.booking_code}.png`)}
+                    className="inline-flex items-center gap-1 rounded bg-[#111318] px-2 py-0.5 text-[10px] font-bold text-[#D4FF3F] hover:bg-[#0E74D8] hover:text-white"
+                  >
+                    <Download className="h-3 w-3" />
+                    <span>Unduh QR</span>
                   </button>
                 </div>
               </div>

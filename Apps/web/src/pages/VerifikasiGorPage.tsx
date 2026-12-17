@@ -1,10 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertCircle,
+  BarChart3,
   Camera,
   CameraOff,
   CheckCircle2,
   Clock,
+  Download,
   Lock,
   QrCode,
   Search,
@@ -59,6 +61,40 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
 
   const todayISO = formatDateISO(new Date())
   const todayQueue = bookings.filter((b) => b.booking_date === todayISO && b.status !== 'cancelled')
+
+  const stats = useMemo(() => {
+    const total = bookings.length
+    const active = bookings.filter((b) => b.status === 'active' || b.status === 'checked_in').length
+    const completed = bookings.filter((b) => b.status === 'completed').length
+    const cancelled = bookings.filter((b) => b.status === 'cancelled').length
+    const todayOccupied = todayQueue.length
+    const todayUtilPct = Math.round((todayOccupied / 13) * 1000) / 10
+    return { total, active, completed, cancelled, todayUtilPct }
+  }, [bookings, todayQueue.length])
+
+  const handleExportCsv = () => {
+    const headers = ['Kode Booking', 'Tanggal', 'Jam', 'Mode Olahraga', 'Nama', 'NIM atau NIP', 'Status']
+    const rows = bookings.map((b) =>
+      [
+        b.booking_code,
+        b.booking_date,
+        formatSlotRange(b.slot_hour),
+        getSportModeMeta(b.sport_mode).shortLabel,
+        `"${b.user_name}"`,
+        b.user_identifier,
+        b.status,
+      ].join(','),
+    )
+    const blob = new Blob([[headers.join(','), ...rows].join('\n')], {
+      type: 'text/csv;charset=utf-8;',
+    })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `Laporan-GOR-BINUS-${todayISO}.csv`
+    a.click()
+    URL.revokeObjectURL(url)
+  }
 
   const stopCamera = () => {
     if (scanTimerRef.current) {
@@ -528,6 +564,49 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
               </div>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* Ringkasan Utilisasi & Export CSV (PRD US-06) */}
+      <div className="mt-8 rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-6 sm:gap-10">
+            <div className="flex items-center gap-2 text-sm font-extrabold text-[#111318]">
+              <BarChart3 className="h-4 w-4 text-[#0E74D8]" />
+              <span>Ringkasan Utilisasi GOR</span>
+            </div>
+            <div>
+              <div className="text-[10px] font-bold text-[#64748B] uppercase">Total Reservasi</div>
+              <div className="tabular-nums text-lg font-extrabold text-[#111318]">{stats.total}</div>
+            </div>
+            <div>
+              <div className="text-[10px] font-bold text-[#64748B] uppercase">Aktif</div>
+              <div className="tabular-nums text-lg font-extrabold text-[#0E74D8]">{stats.active}</div>
+            </div>
+            <div>
+              <div className="text-[10px] font-bold text-[#64748B] uppercase">Selesai</div>
+              <div className="tabular-nums text-lg font-extrabold text-[#146C3B]">{stats.completed}</div>
+            </div>
+            <div>
+              <div className="text-[10px] font-bold text-[#64748B] uppercase">Batal</div>
+              <div className="tabular-nums text-lg font-extrabold text-[#B91C1C]">{stats.cancelled}</div>
+            </div>
+            <div>
+              <div className="text-[10px] font-bold text-[#64748B] uppercase">Utilisasi Hari Ini</div>
+              <div className="tabular-nums text-lg font-extrabold text-[#111318]">
+                {stats.todayUtilPct}%
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#111318] px-4 py-2 text-xs font-extrabold text-[#D4FF3F] transition hover:bg-[#0E74D8] hover:text-white"
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span>Export Laporan CSV</span>
+          </button>
         </div>
       </div>
     </div>

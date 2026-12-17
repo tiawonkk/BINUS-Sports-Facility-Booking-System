@@ -44,6 +44,7 @@ export default function App() {
   const [court, setCourt] = useState<MultipurposeCourt>(DEFAULT_COURT)
   const [bookings, setBookings] = useState<BookingRecord[]>([])
   const [overrides, setOverrides] = useState<ScheduleOverride[]>([])
+  const [syncError, setSyncError] = useState<string | null>(null)
 
   // Shared selection state across Jadwal -> Booking navigation
   const [selectedDate, setSelectedDate] = useState<string>(() => formatDateISO())
@@ -63,10 +64,15 @@ export default function App() {
   }, [])
 
   const refreshData = useCallback(async () => {
-    const res = await fetchAllData()
-    setCourt(res.court)
-    setBookings(res.bookings)
-    setOverrides(res.overrides)
+    try {
+      const res = await fetchAllData()
+      setCourt(res.court)
+      setBookings(res.bookings)
+      setOverrides(res.overrides)
+      setSyncError(res.connected ? null : 'Koneksi data sedang tidak stabil. Coba muat ulang.')
+    } catch {
+      setSyncError('Gagal memuat jadwal terbaru. Periksa koneksi internet Anda.')
+    }
   }, [])
 
   useEffect(() => {
@@ -112,6 +118,20 @@ export default function App() {
       />
 
       <main className="flex-1">
+        {syncError && (
+          <div className="border-b border-[#FECACA] bg-[#FEF2F2] px-4 py-2.5 text-xs font-semibold text-[#991B1B]">
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+              <span>{syncError}</span>
+              <button
+                type="button"
+                onClick={() => void refreshData()}
+                className="rounded bg-[#991B1B] px-2.5 py-1 text-[11px] font-bold text-white"
+              >
+                Coba Lagi
+              </button>
+            </div>
+          </div>
+        )}
         {currentPage === 'home' && (
           <HomePage
             court={court}
