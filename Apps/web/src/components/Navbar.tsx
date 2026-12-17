@@ -38,7 +38,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => clearInterval(t)
   }, [])
 
-  // Find next active booking for current booker to power 15-min check-in reminder bar
   const nextActiveBooking = currentUser
     ? bookings
         .filter((b) => b.user_id === currentUser.id && b.status === 'active')
@@ -48,100 +47,98 @@ export const Navbar: React.FC<NavbarProps> = ({
     : undefined
 
   const navItems: { id: PageRoute; label: string; icon: React.ReactNode; show: boolean }[] = [
-    { id: 'home', label: 'Beranda', icon: <Home className="h-3.5 w-3.5" />, show: true },
-    { id: 'jadwal', label: 'Jadwal', icon: <CalendarDays className="h-3.5 w-3.5" />, show: true },
+    { id: 'home', label: 'Beranda', icon: <Home className="h-4 w-4" />, show: true },
+    { id: 'jadwal', label: 'Jadwal', icon: <CalendarDays className="h-4 w-4" />, show: true },
     {
       id: 'booking',
       label: 'Booking',
-      icon: <Ticket className="h-3.5 w-3.5" />,
+      icon: <Ticket className="h-4 w-4" />,
       show: currentUser?.role !== 'gor_verifier',
     },
     {
       id: 'riwayat',
       label: 'Riwayat',
-      icon: <ClipboardList className="h-3.5 w-3.5" />,
+      icon: <ClipboardList className="h-4 w-4" />,
       show: currentUser?.role !== 'gor_verifier',
     },
     {
       id: 'verifikasi',
       label: 'Verifikasi QR GOR',
-      icon: <QrCode className="h-3.5 w-3.5" />,
+      icon: <QrCode className="h-4 w-4" />,
       show: currentUser?.role === 'gor_verifier',
     },
   ]
 
   return (
     <div className="sticky top-0 z-40 w-full">
-      {/* 15-Minute Check-In Reminder Top Bar (only when user has an upcoming active booking) */}
+      {/* 15-Minute Check-In Reminder Top Bar */}
       {nextActiveBooking && (
         <div
-          className={`border-b px-4 py-2 text-xs font-semibold ${
+          className={`border-b px-4 py-2 text-xs font-medium ${
             nextActiveBooking.info.isCheckInWindow
-              ? 'border-[#15803D]/30 bg-[#14532D] text-[#DCFCE7]'
-              : 'border-[#0E74D8]/20 bg-[#0B1F3A] text-white'
+              ? 'border-[#BBF7D0] bg-[#14532D] text-white'
+              : 'border-[#004488] bg-[#0055A5] text-white'
           }`}
         >
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <BellRing
-                className={`h-3.5 w-3.5 shrink-0 ${
-                  nextActiveBooking.info.isCheckInWindow ? 'text-[#D4FF3F]' : 'text-[#38BDF8]'
-                }`}
-              />
+              <BellRing className="h-3.5 w-3.5 shrink-0 text-white" />
               {nextActiveBooking.info.isCheckInWindow ? (
                 <span>
-                  <strong>Waktunya Check-In!</strong> Sesi{' '}
-                  <span className="font-mono-code">{nextActiveBooking.booking.booking_code}</span>{' '}
+                  <strong>Waktunya Check-In.</strong> Sesi{' '}
+                  <span className="font-mono-code font-bold">
+                    {nextActiveBooking.booking.booking_code}
+                  </span>{' '}
                   pukul {formatSlotRange(nextActiveBooking.booking.slot_hour)} WIB segera dimulai —
-                  scan QR ke Petugas GOR sekarang.
+                  tunjukkan QR ke Petugas GOR.
                 </span>
               ) : (
                 <span>
-                  Pengingat Check-In: Reservasi{' '}
-                  <span className="font-mono-code text-[#D4FF3F]">
+                  Pengingat Check-In: Tiket{' '}
+                  <span className="font-mono-code font-bold">
                     {nextActiveBooking.booking.booking_code}
                   </span>{' '}
-                  tanggal {nextActiveBooking.booking.booking_date} pukul{' '}
-                  {formatSlotRange(nextActiveBooking.booking.slot_hour)} WIB. Harap hadir 15 menit
-                  sebelum mulai pada {nextActiveBooking.info.checkInDeadline}.
+                  pada {nextActiveBooking.booking.booking_date} pukul{' '}
+                  {formatSlotRange(nextActiveBooking.booking.slot_hour)} WIB. Hadir 15 menit sebelum
+                  mulai pukul {nextActiveBooking.info.checkInDeadline}.
                 </span>
               )}
             </div>
             <button
               type="button"
               onClick={() => onNavigate('riwayat')}
-              className="rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-white/25"
+              className="rounded-md bg-white px-2.5 py-1 text-[11px] font-bold text-[#0F172A] transition hover:bg-[#EFF6FF]"
             >
-              Buka QR Tiket →
+              Buka QR Tiket
             </button>
           </div>
         </div>
       )}
 
-      {/* Main Architectural Header */}
-      <header className="border-b border-[#E2E8F0] bg-white/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-          {/* Brand */}
+      {/* Swiss Sport Utility Header */}
+      <header className="border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+          {/* Brand Mark */}
           <button
             type="button"
             onClick={() => onNavigate('home')}
             className="flex items-center gap-2.5 text-left"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#111318] text-sm font-extrabold tracking-tight text-[#D4FF3F]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#0055A5] text-sm font-extrabold tracking-tight text-white">
               B.
             </span>
             <div>
-              <div className="text-sm leading-none font-extrabold tracking-tight text-[#111318]">
+              <div className="text-sm leading-none font-extrabold tracking-[-0.02em] text-[#0F172A]">
                 BINUS @Malang GOR
               </div>
-              <div className="mt-0.5 text-[10px] font-semibold tracking-wider text-[#64748B] uppercase">
+              <div className="mt-0.5 text-[11px] font-medium text-[#64748B]">
                 Lapangan Serbaguna
               </div>
             </div>
           </button>
 
-          {/* Desktop Multi-Page Navigation */}
-          <nav aria-label="Navigasi Halaman" className="hidden items-center gap-1 md:flex">
+          {/* Desktop Navigation */}
+          <nav aria-label="Navigasi Utama" className="hidden items-center gap-1 md:flex">
             {navItems
               .filter((item) => item.show)
               .map((item) => {
@@ -151,10 +148,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     key={item.id}
                     type="button"
                     onClick={() => onNavigate(item.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-bold transition ${
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-md px-3.5 text-xs font-semibold transition duration-150 ${
                       active
-                        ? 'bg-[#111318] text-white'
-                        : 'text-[#475569] hover:bg-[#F1F5F9] hover:text-[#111318]'
+                        ? 'bg-[#EFF6FF] font-bold text-[#0055A5]'
+                        : 'text-[#475569] hover:bg-[#F3F5F8] hover:text-[#0F172A]'
                     }`}
                   >
                     {item.icon}
@@ -164,17 +161,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               })}
           </nav>
 
-          {/* Right: Auth/Profile */}
+          {/* Right Auth Controls */}
           <div className="hidden items-center gap-2 md:flex">
             {currentUser ? (
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => onNavigate('profil')}
-                  className="inline-flex items-center gap-2 rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-bold text-[#111318] transition hover:border-[#111318]"
+                  className="inline-flex h-9 items-center gap-2 rounded-md border border-[#E2E8F0] bg-white px-3 text-xs font-semibold text-[#0F172A] transition hover:border-[#94A3B8]"
                 >
-                  <UserCheck className="h-3.5 w-3.5 text-[#0E74D8]" />
-                  <span className="max-w-[120px] truncate">{currentUser.full_name}</span>
+                  <UserCheck className="h-3.5 w-3.5 text-[#0055A5]" />
+                  <span className="max-w-[130px] truncate">{currentUser.full_name}</span>
                   {!currentUser.profile_completed && (
                     <span className="rounded bg-[#FEF3C7] px-1.5 py-0.5 text-[10px] font-bold text-[#B45309]">
                       Lengkapi
@@ -186,16 +183,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={onLogout}
                   title="Keluar"
                   aria-label="Keluar"
-                  className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E2E8F0] text-[#64748B] transition hover:border-[#DC2626] hover:text-[#DC2626]"
+                  className="flex h-9 w-9 items-center justify-center rounded-md border border-[#E2E8F0] text-[#64748B] transition hover:border-[#FCA5A5] hover:bg-[#FEF2F2] hover:text-[#B91C1C]"
                 >
-                  <LogOut className="h-3.5 w-3.5" />
+                  <LogOut className="h-4 w-4" />
                 </button>
               </div>
             ) : (
               <button
                 type="button"
                 onClick={() => onNavigate('auth')}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#0E74D8] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0B5FB5]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#0055A5] px-4 text-xs font-bold text-white transition duration-150 hover:bg-[#004488]"
               >
                 <LogIn className="h-3.5 w-3.5" />
                 <span>Masuk atau Daftar</span>
@@ -203,14 +200,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </div>
 
-          {/* Mobile Hamburger */}
+          {/* Mobile Menu Button (>= 40px touch target) */}
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Buka menu"
-            className="flex h-9 w-9 items-center justify-center rounded-md border border-[#E2E8F0] text-[#111318] md:hidden"
+            aria-label="Buka menu navigasi"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E2E8F0] text-[#0F172A] md:hidden"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
@@ -228,17 +225,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                       onNavigate(item.id)
                       setMobileOpen(false)
                     }}
-                    className={`flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-xs font-bold ${
+                    className={`flex h-11 items-center gap-2.5 rounded-md px-3 text-left text-sm font-semibold ${
                       currentPage === item.id
-                        ? 'bg-[#111318] text-white'
-                        : 'text-[#334155] hover:bg-[#F1F5F9]'
+                        ? 'bg-[#EFF6FF] font-bold text-[#0055A5]'
+                        : 'text-[#334155] hover:bg-[#F3F5F8]'
                     }`}
                   >
                     {item.icon}
                     <span>{item.label}</span>
                   </button>
                 ))}
-              <div className="mt-2 border-t border-[#E2E8F0] pt-2">
+              <div className="mt-2 border-t border-[#E2E8F0] pt-3">
                 {currentUser ? (
                   <div className="flex items-center justify-between gap-2">
                     <button
@@ -247,9 +244,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                         onNavigate('profil')
                         setMobileOpen(false)
                       }}
-                      className="text-xs font-bold text-[#111318]"
+                      className="text-xs font-bold text-[#0F172A]"
                     >
-                      {currentUser.full_name} · {currentUser.role === 'gor_verifier' ? 'Petugas GOR' : 'User Book'}
+                      {currentUser.full_name} ·{' '}
+                      {currentUser.role === 'gor_verifier' ? 'Petugas GOR' : 'User Book'}
                     </button>
                     <button
                       type="button"
@@ -257,7 +255,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         onLogout()
                         setMobileOpen(false)
                       }}
-                      className="rounded-md border border-[#FECACA] px-3 py-1.5 text-xs font-bold text-[#B91C1C]"
+                      className="rounded-md border border-[#FECACA] px-3 py-2 text-xs font-bold text-[#B91C1C]"
                     >
                       Keluar
                     </button>
@@ -269,7 +267,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       onNavigate('auth')
                       setMobileOpen(false)
                     }}
-                    className="w-full rounded-md bg-[#0E74D8] py-2.5 text-xs font-bold text-white"
+                    className="h-11 w-full rounded-md bg-[#0055A5] text-xs font-bold text-white"
                   >
                     Masuk atau Daftar Akun
                   </button>

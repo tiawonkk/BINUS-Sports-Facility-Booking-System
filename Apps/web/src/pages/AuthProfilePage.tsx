@@ -105,15 +105,15 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
         <div className="rounded-lg border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-5">
             <div>
-              <span className="font-mono-code inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0E74D8] uppercase">
+              <span className="font-mono-code inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0055A5] uppercase">
                 <UserCheck className="h-3.5 w-3.5" />
                 {currentUser.profile_completed ? 'Profil Civitas Terverifikasi' : 'Langkah Wajib Sebelum Booking'}
               </span>
-              <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#111318]">
+              <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A]">
                 {currentUser.profile_completed ? 'Profil Akun Anda' : 'Lengkapi Profil Terlebih Dahulu'}
               </h1>
               <p className="mt-1 text-xs text-[#64748B]">
-                Akun: <span className="font-mono-code text-[#111318]">{currentUser.email}</span> · Peran:{' '}
+                Akun: <span className="font-mono-code text-[#0F172A]">{currentUser.email}</span> · Peran:{' '}
                 <strong>{currentUser.role === 'gor_verifier' ? 'Petugas Lapangan GOR' : 'User Book'}</strong>
               </p>
             </div>
@@ -148,7 +148,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Nama sesuai kartu BINUSIAN"
-                  className="mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#111318] focus:border-[#0E74D8] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0055A5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -159,7 +159,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   placeholder="Contoh: 2702248190 atau D5192"
-                  className="font-mono-code mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#111318] focus:border-[#0E74D8] focus:bg-white focus:outline-none"
+                  className="font-mono-code mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0055A5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -170,7 +170,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
                   value={department}
                   onChange={(e) => setDepartment(e.target.value)}
                   placeholder="Contoh: Computer Science · BINUS @Malang"
-                  className="mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#111318] focus:border-[#0E74D8] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0055A5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -181,7 +181,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Contoh: 081234567890"
-                  className="font-mono-code mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#111318] focus:border-[#0E74D8] focus:bg-white focus:outline-none"
+                  className="font-mono-code mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0055A5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -204,7 +204,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center gap-2 rounded-md bg-[#111318] px-6 py-2.5 text-xs font-extrabold text-[#D4FF3F] transition hover:bg-[#0E74D8] hover:text-white disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-md bg-[#0055A5] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#004488] transition hover:bg-[#0055A5] hover:text-white disabled:opacity-50"
               >
                 {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 <span>Simpan Profil &amp; Lanjut Booking</span>
@@ -216,7 +216,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
                   onClick={() =>
                     onNavigate(currentUser.role === 'gor_verifier' ? 'verifikasi' : 'booking')
                   }
-                  className="rounded-md border border-[#CBD5E1] px-4 py-2.5 text-xs font-bold text-[#334155] hover:border-[#111318]"
+                  className="rounded-md border border-[#CBD5E1] px-4 py-2.5 text-xs font-bold text-[#334155] hover:border-[#0F172A]"
                 >
                   Kembali ke {currentUser.role === 'gor_verifier' ? 'Verifikasi GOR' : 'Booking'}
                 </button>
@@ -233,14 +233,14 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
       <div className="grid grid-cols-1 overflow-hidden rounded-lg border border-[#E2E8F0] bg-white shadow-sm lg:grid-cols-12">
         {/* Left Photographic Panel */}
-        <div className="relative hidden flex-col justify-between bg-[#111318] p-8 text-white lg:col-span-5 lg:flex">
+        <div className="relative hidden flex-col justify-between bg-[#0F172A] p-8 text-white lg:col-span-5 lg:flex">
           <img
             src={MEDIA.arenaWide}
             alt="GOR BINUS @Malang"
             className="absolute inset-0 h-full w-full object-cover opacity-35"
           />
           <div className="relative z-10">
-            <span className="font-mono-code inline-block rounded bg-[#D4FF3F] px-2.5 py-1 text-[10px] font-extrabold text-[#111318] uppercase">
+            <span className="font-mono-code inline-block rounded bg-[#0055A5] px-2.5 py-1 text-[10px] font-bold text-white uppercase">
               2 Jenis Akses Sistem
             </span>
             <h2 className="mt-4 text-2xl leading-tight font-extrabold">
@@ -276,7 +276,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
             </div>
 
             <div className="rounded-md border border-white/15 bg-white/10 p-3 backdrop-blur-sm">
-              <div className="flex items-center gap-1.5 font-bold text-[#D4FF3F]">
+              <div className="flex items-center gap-1.5 font-bold text-[#93C5FD]">
                 <QrCode className="h-3.5 w-3.5" />
                 <span>Akun Admin Petugas GOR · Scan QR</span>
               </div>
@@ -310,8 +310,8 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
               }}
               className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-extrabold transition ${
                 authTab === 'login'
-                  ? 'bg-[#111318] text-white'
-                  : 'bg-[#F1F5F9] text-[#475569] hover:text-[#111318]'
+                  ? 'bg-[#0F172A] text-white'
+                  : 'bg-[#F1F5F9] text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               <KeyRound className="h-3.5 w-3.5" />
@@ -325,8 +325,8 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
               }}
               className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-extrabold transition ${
                 authTab === 'signup'
-                  ? 'bg-[#111318] text-white'
-                  : 'bg-[#F1F5F9] text-[#475569] hover:text-[#111318]'
+                  ? 'bg-[#0F172A] text-white'
+                  : 'bg-[#F1F5F9] text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               <UserPlus className="h-3.5 w-3.5" />
@@ -335,7 +335,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
           </div>
 
           <div className="mt-5">
-            <h1 className="text-xl font-extrabold text-[#111318]">
+            <h1 className="text-xl font-extrabold text-[#0F172A]">
               {authTab === 'login'
                 ? 'Masuk ke Akun BINUS GOR'
                 : 'Daftar Akun User Book Baru'}
@@ -365,7 +365,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
                     ? 'nama@binus.ac.id atau petugas.gor@binus.ac.id'
                     : 'nama@binus.ac.id'
                 }
-                className="mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#111318] focus:border-[#0E74D8] focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0055A5] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -378,7 +378,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
                 placeholder="Minimal 6 karakter"
-                className="mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#111318] focus:border-[#0E74D8] focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0055A5] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -392,7 +392,7 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-[#0E74D8] py-3 text-xs font-extrabold text-white transition hover:bg-[#0B5FB5] disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-[#0055A5] py-3 text-xs font-extrabold text-white transition hover:bg-[#004488] disabled:opacity-50"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>
@@ -401,8 +401,8 @@ export const AuthProfilePage: React.FC<AuthProfilePageProps> = ({
             </button>
           </form>
 
-          <div className="mt-6 flex items-start gap-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-[11px] text-[#475569]">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0E74D8]" />
+          <div className="mt-6 flex items-start gap-2 rounded-md border border-[#E2E8F0] bg-[#FAFBFD] p-3 text-[11px] text-[#475569]">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0055A5]" />
             <span>
               Seluruh reservasi &amp; status kehadiran tersinkronisasi secara real-time dengan
               proteksi anti double-booking.

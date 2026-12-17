@@ -183,10 +183,10 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
         <div className="rounded-lg border border-[#E2E8F0] bg-white p-8 text-center shadow-sm">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-[#111318] text-[#D4FF3F]">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-[#0055A5] text-white">
             <Lock className="h-5 w-5" />
           </div>
-          <h1 className="mt-4 text-2xl font-extrabold text-[#111318]">
+          <h1 className="mt-4 text-2xl font-extrabold text-[#0F172A]">
             Halaman Khusus Petugas Lapangan GOR
           </h1>
           <p className="mx-auto mt-2 max-w-md text-sm text-[#5B6475]">
@@ -197,7 +197,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('auth')}
-            className="mt-6 rounded-md bg-[#111318] px-6 py-2.5 text-xs font-extrabold text-[#D4FF3F] transition hover:bg-[#0E74D8] hover:text-white"
+            className="mt-6 rounded-md bg-[#0055A5] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#004488] transition hover:bg-[#0055A5] hover:text-white"
           >
             Masuk sebagai Petugas Lapangan GOR →
           </button>
@@ -255,11 +255,11 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-5 sm:flex-row sm:items-end">
         <div>
-          <span className="font-mono-code inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0E74D8] uppercase">
+          <span className="font-mono-code inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0055A5] uppercase">
             <QrCode className="h-3.5 w-3.5" />
             Portal Petugas Lapangan GOR · Verifikasi &amp; Billing
           </span>
-          <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#111318] sm:text-3xl">
+          <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
             Scan QR &amp; Verifikasi Kehadiran
           </h1>
           <p className="mt-1 text-xs text-[#64748B]">
@@ -295,7 +295,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
         <div className="space-y-5 lg:col-span-6">
           <div className="rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-extrabold text-[#111318]">
+              <h2 className="text-sm font-extrabold text-[#0F172A]">
                 1. Scan QR Code Peserta atau Input Kode
               </h2>
               <button
@@ -304,7 +304,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
                 className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-bold transition ${
                   cameraActive
                     ? 'bg-[#B91C1C] text-white'
-                    : 'bg-[#111318] text-[#D4FF3F] hover:bg-[#0E74D8] hover:text-white'
+                    : 'bg-[#0055A5] text-white hover:bg-[#0055A5] hover:text-white'
                 }`}
               >
                 {cameraActive ? (
@@ -320,7 +320,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
             </div>
 
             {cameraActive && (
-              <div className="mt-4 overflow-hidden rounded-md border border-[#111318] bg-black">
+              <div className="mt-4 overflow-hidden rounded-md border border-[#0F172A] bg-black">
                 <video
                   ref={videoRef}
                   playsInline
@@ -348,12 +348,12 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
                 value={codeInput}
                 onChange={(e) => setCodeInput(e.target.value)}
                 placeholder="Ketik atau tempel kode booking, misalnya BNS-20261214-123"
-                className="font-mono-code flex-1 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-xs font-bold text-[#111318] uppercase focus:border-[#0E74D8] focus:bg-white focus:outline-none"
+                className="font-mono-code flex-1 rounded-md border border-[#CBD5E1] bg-[#FAFBFD] px-3.5 py-2.5 text-xs font-bold text-[#0F172A] uppercase focus:border-[#0055A5] focus:bg-white focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={lookupLoading}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#0E74D8] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#0B5FB5] disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#0055A5] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#004488] disabled:opacity-50"
               >
                 <Search className="h-3.5 w-3.5" />
                 <span>{lookupLoading ? 'Mencari...' : 'Cek Kode'}</span>
@@ -377,7 +377,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
 
           {/* Today's Real-Time Verification Queue */}
           <div className="rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-sm">
-            <h2 className="text-sm font-extrabold text-[#111318]">
+            <h2 className="text-sm font-extrabold text-[#0F172A]">
               Antrean Reservasi Hari Ini · {todayISO}
             </h2>
             {todayQueue.length === 0 ? (
@@ -396,10 +396,10 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
                       setErrorMsg(null)
                       setSuccessMsg(null)
                     }}
-                    className="flex w-full items-center justify-between rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-left transition hover:border-[#0E74D8]"
+                    className="flex w-full items-center justify-between rounded-md border border-[#E2E8F0] bg-[#FAFBFD] px-3.5 py-2.5 text-left transition hover:border-[#0055A5]"
                   >
                     <div>
-                      <div className="font-mono-code text-xs font-extrabold text-[#111318]">
+                      <div className="font-mono-code text-xs font-extrabold text-[#0F172A]">
                         {bk.booking_code} · {formatSlotRange(bk.slot_hour)} WIB
                       </div>
                       <div className="text-[11px] text-[#5B6475]">
@@ -413,7 +413,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
                           ? 'bg-[#EAF7EF] text-[#146C3B]'
                           : bk.status === 'checked_in'
                             ? 'bg-[#FEF3C7] text-[#B45309]'
-                            : 'bg-[#EBF5FF] text-[#0B4F96]'
+                            : 'bg-[#EFF6FF] text-[#0B4F96]'
                       }`}
                     >
                       {bk.status}
@@ -428,12 +428,12 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
         {/* Right 6 Cols: Verification Result & Billing Completion Control */}
         <div className="lg:col-span-6">
           <div className="rounded-lg border border-[#E2E8F0] bg-white p-6 shadow-sm">
-            <h2 className="text-sm font-extrabold text-[#111318]">
+            <h2 className="text-sm font-extrabold text-[#0F172A]">
               2. Hasil Verifikasi &amp; Penyelesaian Billing Sesi
             </h2>
 
             {!foundBooking ? (
-              <div className="mt-5 rounded-md border border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-6 py-12 text-center">
+              <div className="mt-5 rounded-md border border-dashed border-[#CBD5E1] bg-[#FAFBFD] px-6 py-12 text-center">
                 <ShieldCheck className="mx-auto h-8 w-8 text-[#94A3B8]" />
                 <p className="mt-3 text-xs font-bold text-[#334155]">
                   Belum ada tiket QR yang dipilih
@@ -445,10 +445,10 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
               </div>
             ) : (
               <div className="mt-5 space-y-4">
-                <div className="flex items-center justify-between rounded-md bg-[#111318] px-4 py-3.5 text-white">
+                <div className="flex items-center justify-between rounded-md bg-[#0F172A] px-4 py-3.5 text-white">
                   <div>
                     <div className="text-[10px] text-white/60 uppercase">Kode Reservasi</div>
-                    <div className="font-mono-code text-lg font-extrabold text-[#D4FF3F]">
+                    <div className="font-mono-code text-lg font-extrabold text-[#93C5FD]">
                       {foundBooking.booking_code}
                     </div>
                   </div>
@@ -460,45 +460,45 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
                           ? 'bg-[#92400E] text-[#FDE68A]'
                           : foundBooking.status === 'cancelled'
                             ? 'bg-[#7F1D1D] text-[#FCA5A5]'
-                            : 'bg-[#0E74D8] text-white'
+                            : 'bg-[#0055A5] text-white'
                     }`}
                   >
                     {foundBooking.status}
                   </span>
                 </div>
 
-                <div className="space-y-2.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs">
+                <div className="space-y-2.5 rounded-md border border-[#E2E8F0] bg-[#FAFBFD] p-4 text-xs">
                   <div className="flex justify-between">
                     <span className="text-[#64748B]">Pemesan</span>
-                    <span className="font-bold text-[#111318]">{foundBooking.user_name}</span>
+                    <span className="font-bold text-[#0F172A]">{foundBooking.user_name}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#64748B]">NIM atau NIP</span>
-                    <span className="font-mono-code font-bold text-[#111318]">
+                    <span className="font-mono-code font-bold text-[#0F172A]">
                       {foundBooking.user_identifier}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#64748B]">Jurusan atau Unit</span>
-                    <span className="font-semibold text-[#111318]">
+                    <span className="font-semibold text-[#0F172A]">
                       {foundBooking.user_department ?? '-'}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#64748B]">No. HP</span>
-                    <span className="font-mono-code font-semibold text-[#111318]">
+                    <span className="font-mono-code font-semibold text-[#0F172A]">
                       {foundBooking.user_phone ?? '-'}
                     </span>
                   </div>
                   <div className="flex justify-between border-t border-[#E2E8F0] pt-2.5">
                     <span className="text-[#64748B]">Mode Lapangan Serbaguna</span>
-                    <span className="font-extrabold text-[#0E74D8]">
+                    <span className="font-extrabold text-[#0055A5]">
                       {getSportModeMeta(foundBooking.sport_mode).label}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#64748B]">Tanggal &amp; Jam</span>
-                    <span className="font-mono-code font-extrabold text-[#111318]">
+                    <span className="font-mono-code font-extrabold text-[#0F172A]">
                       {foundBooking.booking_date} · {formatSlotRange(foundBooking.slot_hour)} WIB
                     </span>
                   </div>
@@ -511,7 +511,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
                       type="button"
                       disabled={actionLoading}
                       onClick={handleCheckIn}
-                      className="flex-1 rounded-md bg-[#0E74D8] py-3 text-xs font-extrabold text-white transition hover:bg-[#0B5FB5] disabled:opacity-50"
+                      className="flex-1 rounded-md bg-[#0055A5] py-3 text-xs font-extrabold text-white transition hover:bg-[#004488] disabled:opacity-50"
                     >
                       Verifikasi QR dan Check-In
                     </button>
@@ -571,17 +571,17 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
       <div className="mt-8 rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-6 sm:gap-10">
-            <div className="flex items-center gap-2 text-sm font-extrabold text-[#111318]">
-              <BarChart3 className="h-4 w-4 text-[#0E74D8]" />
+            <div className="flex items-center gap-2 text-sm font-extrabold text-[#0F172A]">
+              <BarChart3 className="h-4 w-4 text-[#0055A5]" />
               <span>Ringkasan Utilisasi GOR</span>
             </div>
             <div>
               <div className="text-[10px] font-bold text-[#64748B] uppercase">Total Reservasi</div>
-              <div className="tabular-nums text-lg font-extrabold text-[#111318]">{stats.total}</div>
+              <div className="tabular-nums text-lg font-extrabold text-[#0F172A]">{stats.total}</div>
             </div>
             <div>
               <div className="text-[10px] font-bold text-[#64748B] uppercase">Aktif</div>
-              <div className="tabular-nums text-lg font-extrabold text-[#0E74D8]">{stats.active}</div>
+              <div className="tabular-nums text-lg font-extrabold text-[#0055A5]">{stats.active}</div>
             </div>
             <div>
               <div className="text-[10px] font-bold text-[#64748B] uppercase">Selesai</div>
@@ -593,7 +593,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
             </div>
             <div>
               <div className="text-[10px] font-bold text-[#64748B] uppercase">Utilisasi Hari Ini</div>
-              <div className="tabular-nums text-lg font-extrabold text-[#111318]">
+              <div className="tabular-nums text-lg font-extrabold text-[#0F172A]">
                 {stats.todayUtilPct}%
               </div>
             </div>
@@ -602,7 +602,7 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#111318] px-4 py-2 text-xs font-extrabold text-[#D4FF3F] transition hover:bg-[#0E74D8] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#0055A5] px-4 py-2 text-xs font-bold text-white hover:bg-[#004488] transition hover:bg-[#0055A5] hover:text-white"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export Laporan CSV</span>

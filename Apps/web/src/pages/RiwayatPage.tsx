@@ -49,10 +49,10 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
         <div className="rounded-lg border border-[#E2E8F0] bg-white p-8 text-center shadow-sm">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-[#EBF5FF] text-[#0E74D8]">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-[#EFF6FF] text-[#0055A5]">
             <Lock className="h-5 w-5" />
           </div>
-          <h1 className="mt-4 text-2xl font-extrabold text-[#111318]">
+          <h1 className="mt-4 text-2xl font-extrabold text-[#0F172A]">
             Masuk untuk Melihat Riwayat &amp; QR Tiket
           </h1>
           <p className="mx-auto mt-2 max-w-md text-sm text-[#5B6475]">
@@ -62,7 +62,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('auth')}
-            className="mt-6 rounded-md bg-[#0E74D8] px-6 py-2.5 text-xs font-extrabold text-white"
+            className="mt-6 rounded-md bg-[#0055A5] px-6 py-2.5 text-xs font-extrabold text-white"
           >
             Masuk atau Daftar Sekarang
           </button>
@@ -101,7 +101,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
   const statusBadge = (status: BookingRecord['status']) => {
     switch (status) {
       case 'active':
-        return 'bg-[#EBF5FF] text-[#0B4F96]'
+        return 'bg-[#EFF6FF] text-[#0B4F96]'
       case 'checked_in':
         return 'bg-[#FEF3C7] text-[#B45309]'
       case 'completed':
@@ -132,11 +132,11 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-5 sm:flex-row sm:items-end">
         <div>
-          <span className="font-mono-code inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0E74D8] uppercase">
+          <span className="font-mono-code inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0055A5] uppercase">
             <ClipboardList className="h-3.5 w-3.5" />
             Riwayat &amp; Tiket QR
           </span>
-          <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#111318] sm:text-3xl">
+          <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
             Reservasi Saya
           </h1>
         </div>
@@ -149,8 +149,8 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
               onClick={() => setFilter(tab)}
               className={`rounded-md px-3 py-1.5 text-xs font-bold transition ${
                 filter === tab
-                  ? 'bg-[#111318] text-white'
-                  : 'border border-[#E2E8F0] bg-white text-[#475569] hover:border-[#111318]'
+                  ? 'bg-[#0F172A] text-white'
+                  : 'border border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0F172A]'
               }`}
             >
               {tab === 'all'
@@ -173,7 +173,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
           className={`mt-6 flex flex-col justify-between gap-4 rounded-lg border p-5 sm:flex-row sm:items-center ${
             nextUpcoming.info.isCheckInWindow
               ? 'border-[#15803D] bg-[#F0FDF4] text-[#14532D]'
-              : 'border-[#0E74D8]/30 bg-[#EBF5FF] text-[#0B3B73]'
+              : 'border-[#0055A5]/30 bg-[#EFF6FF] text-[#0B3B73]'
           }`}
         >
           <div className="flex items-start gap-3">
@@ -215,7 +215,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
             <button
               type="button"
               onClick={() => setExpandedQrId(nextUpcoming.booking.id)}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#111318] px-3.5 py-2 text-xs font-extrabold text-[#D4FF3F]"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#0055A5] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#004488]"
             >
               <QrCode className="h-3.5 w-3.5" />
               <span>Tampilkan QR</span>
@@ -229,7 +229,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
         {filtered.length === 0 ? (
           <div className="rounded-lg border border-dashed border-[#CBD5E1] bg-white px-6 py-12 text-center">
             <ClipboardList className="mx-auto h-8 w-8 text-[#94A3B8]" />
-            <h3 className="mt-3 text-sm font-extrabold text-[#111318]">
+            <h3 className="mt-3 text-sm font-extrabold text-[#0F172A]">
               Belum ada data reservasi
             </h3>
             <p className="mt-1 text-xs text-[#64748B]">
@@ -238,7 +238,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('booking')}
-              className="mt-4 rounded-md bg-[#111318] px-5 py-2 text-xs font-extrabold text-[#D4FF3F]"
+              className="mt-4 rounded-md bg-[#0055A5] px-5 py-2 text-xs font-bold text-white hover:bg-[#004488]"
             >
               Buat Reservasi Baru
             </button>
@@ -264,7 +264,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
                     />
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono-code text-xs font-extrabold text-[#111318]">
+                        <span className="font-mono-code text-xs font-extrabold text-[#0F172A]">
                           {bk.booking_code}
                         </span>
                         <span
@@ -273,7 +273,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
                           {statusLabel(bk.status)}
                         </span>
                       </div>
-                      <h3 className="mt-1 text-sm font-extrabold text-[#111318]">
+                      <h3 className="mt-1 text-sm font-extrabold text-[#0F172A]">
                         Lapangan Serbaguna · {modeMeta.label}
                       </h3>
                       <div className="font-mono-code mt-0.5 flex flex-wrap items-center gap-3 text-xs text-[#64748B]">
@@ -292,7 +292,7 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
                       <button
                         type="button"
                         onClick={() => setExpandedQrId(isExpanded ? null : bk.id)}
-                        className="inline-flex items-center gap-1.5 rounded-md bg-[#111318] px-3.5 py-2 text-xs font-bold text-[#D4FF3F]"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-[#0055A5] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#004488]"
                       >
                         <QrCode className="h-3.5 w-3.5" />
                         <span>{isExpanded ? 'Tutup QR' : 'QR Check-In'}</span>
@@ -315,12 +315,12 @@ export const RiwayatPage: React.FC<RiwayatPageProps> = ({
 
                 {/* Expandable Real QR Pass */}
                 {isExpanded && (
-                  <div className="flex flex-col items-center gap-5 border-t border-[#E2E8F0] bg-[#F8FAFC] p-5 sm:flex-row">
+                  <div className="flex flex-col items-center gap-5 border-t border-[#E2E8F0] bg-[#FAFBFD] p-5 sm:flex-row">
                     <div className="rounded-md border border-[#E2E8F0] bg-white p-3">
                       <QRCodeSVG value={bk.booking_code} size={136} level="M" />
                     </div>
                     <div className="text-center sm:text-left">
-                      <div className="font-mono-code text-sm font-extrabold text-[#111318]">
+                      <div className="font-mono-code text-sm font-extrabold text-[#0F172A]">
                         {bk.booking_code}
                       </div>
                       <p className="mt-1 max-w-md text-xs text-[#5B6475]">
