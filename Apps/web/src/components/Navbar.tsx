@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react'
 import {
   BellRing,
+  CalendarDays,
+  ClipboardList,
+  Home,
   LogIn,
   LogOut,
   Menu,
   QrCode,
+  Ticket,
   UserCheck,
   X,
 } from 'lucide-react'
@@ -42,12 +46,27 @@ export const Navbar: React.FC<NavbarProps> = ({
         .sort((a, b) => a.info.startTime.getTime() - b.info.startTime.getTime())[0]
     : undefined
 
-  const navItems: { id: PageRoute; label: string; show: boolean }[] = [
-    { id: 'home', label: 'Beranda', show: true },
-    { id: 'jadwal', label: 'Jadwal', show: true },
-    { id: 'booking', label: 'Booking', show: currentUser?.role !== 'gor_verifier' },
-    { id: 'riwayat', label: 'Riwayat', show: currentUser?.role !== 'gor_verifier' },
-    { id: 'verifikasi', label: 'Verifikasi QR', show: currentUser?.role === 'gor_verifier' },
+  const navItems: { id: PageRoute; label: string; icon: React.ReactNode; show: boolean }[] = [
+    { id: 'home', label: 'Beranda', icon: <Home className="h-4 w-4" />, show: true },
+    { id: 'jadwal', label: 'Jadwal', icon: <CalendarDays className="h-4 w-4" />, show: true },
+    {
+      id: 'booking',
+      label: 'Booking',
+      icon: <Ticket className="h-4 w-4" />,
+      show: currentUser?.role !== 'gor_verifier',
+    },
+    {
+      id: 'riwayat',
+      label: 'Riwayat',
+      icon: <ClipboardList className="h-4 w-4" />,
+      show: currentUser?.role !== 'gor_verifier',
+    },
+    {
+      id: 'verifikasi',
+      label: 'Verifikasi QR',
+      icon: <QrCode className="h-4 w-4" />,
+      show: currentUser?.role === 'gor_verifier',
+    },
   ]
 
   return (
@@ -260,6 +279,33 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         )}
       </header>
+
+      {/* Mobile Bottom Thumb-Zone Navigation (Fitts's Law, md:hidden) */}
+      <nav
+        aria-label="Navigasi Mobile"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-[#E6E5E0] bg-white/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
+      >
+        <div className="mx-auto grid max-w-md auto-cols-fr grid-flow-col gap-1">
+          {navItems
+            .filter((item) => item.show)
+            .map((item) => {
+              const active = currentPage === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1 text-[10px] font-semibold transition duration-150 active:scale-[0.96] ${
+                    active ? 'bg-[#EEF4FF] text-[#0057FF]' : 'text-[#57564F]'
+                  }`}
+                >
+                  {item.icon}
+                  <span className="truncate">{item.label}</span>
+                </button>
+              )
+            })}
+        </div>
+      </nav>
     </div>
   )
 }

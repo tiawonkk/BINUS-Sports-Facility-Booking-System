@@ -510,6 +510,28 @@ export const BookingPage: React.FC<BookingPageProps> = ({
           )}
         </div>
       </div>
+      {/* Mobile Sticky Bottom Confirm Bar (Fitts's Law — visible on < lg when a slot is picked) */}
+      {!confirmed && selectedHour !== null && (
+        <div className="fixed inset-x-0 bottom-[60px] z-40 border-t border-[#E6E5E0] bg-white/95 px-4 py-3 backdrop-blur-md lg:hidden">
+          <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="truncate text-xs font-bold text-[#111111]">
+                {activeModeMeta.shortLabel} · {formatSlotRange(selectedHour)} WIB
+              </div>
+              <div className="font-mono-code text-[11px] text-[#57564F]">{selectedDate} · Rp 0</div>
+            </div>
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={handleConfirmBooking}
+              className="flex h-11 shrink-0 items-center gap-1.5 rounded-lg bg-[#0057FF] px-4 text-xs font-semibold text-white transition duration-150 hover:bg-[#0043C7] active:scale-[0.98] disabled:opacity-45"
+            >
+              {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              <span>{submitting ? 'Memproses...' : 'Konfirmasi QR'}</span>
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

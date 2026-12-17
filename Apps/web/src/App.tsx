@@ -226,7 +226,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-[#E6E5E0] bg-[#F9F9F8] py-8">
+      <footer className="border-t border-[#E6E5E0] bg-[#F9F9F8] pt-8 pb-24 md:pb-8">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 text-xs text-[#57564F] sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-2.5">
             <span className="flex h-6 w-6 items-center justify-center rounded bg-[#111111] text-[11px] font-extrabold text-white">

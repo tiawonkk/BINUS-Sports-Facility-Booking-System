@@ -213,12 +213,12 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({
                       )}
                     </div>
 
-                    <div>
+                    <div className="w-full sm:w-auto">
                       {isAvailable ? (
                         <button
                           type="button"
                           onClick={() => onPickSlotToBook(selectedDate, slot.hour)}
-                          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#0057FF] px-4 text-xs font-semibold text-white transition duration-150 hover:bg-[#0043C7] active:scale-[0.98]"
+                          className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-[#0057FF] px-4 text-xs font-semibold text-white transition duration-150 hover:bg-[#0043C7] active:scale-[0.98] sm:h-10 sm:w-auto"
                         >
                           <span>Pilih Jam Ini</span>
                           <ArrowRight className="h-3.5 w-3.5" />

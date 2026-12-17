@@ -209,25 +209,31 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             {/* Compact Real Operational Facts (Hairline strip, zero fake numbers) */}
-            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[#E6E5E0] pt-6">
+            <div className="mt-8 grid grid-cols-3 gap-3 border-t border-[#E6E5E0] pt-5 sm:mt-10 sm:gap-4 sm:pt-6">
               <div>
-                <div className="font-mono-code text-2xl font-bold tracking-tight text-[#111111]">
+                <div className="font-mono-code text-lg font-bold tracking-tight text-[#111111] sm:text-2xl">
                   {openSlotsCount}
-                  <span className="text-sm font-medium text-[#85847C]"> dari {totalSlotsCount}</span>
+                  <span className="text-xs font-medium text-[#85847C] sm:text-sm"> dari {totalSlotsCount}</span>
                 </div>
-                <div className="mt-1 text-xs text-[#57564F]">Slot kosong tanggal dipilih</div>
+                <div className="mt-1 text-[11px] leading-snug text-[#57564F] sm:text-xs">
+                  Slot kosong dipilih
+                </div>
               </div>
               <div>
-                <div className="font-mono-code text-2xl font-bold tracking-tight text-[#111111]">
+                <div className="font-mono-code text-lg font-bold tracking-tight text-[#111111] sm:text-2xl">
                   Rp 0
                 </div>
-                <div className="mt-1 text-xs text-[#57564F]">Gratis khusus sivitas BINUS</div>
+                <div className="mt-1 text-[11px] leading-snug text-[#57564F] sm:text-xs">
+                  Gratis sivitas BINUS
+                </div>
               </div>
               <div>
-                <div className="font-mono-code text-2xl font-bold tracking-tight text-[#111111]">
+                <div className="font-mono-code text-lg font-bold tracking-tight text-[#111111] sm:text-2xl">
                   15 mnt
                 </div>
-                <div className="mt-1 text-xs text-[#57564F]">Batas check-in QR di GOR</div>
+                <div className="mt-1 text-[11px] leading-snug text-[#57564F] sm:text-xs">
+                  Batas check-in QR
+                </div>
               </div>
             </div>
           </div>
@@ -534,7 +540,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 ))}
               </div>
 
-              <div className="mt-1 grid grid-cols-7 gap-1.5">
+              <div className="mt-1 grid grid-cols-7 gap-1 sm:gap-1.5">
                 {calendarCells.map((cell) => {
                   const bookedCount = bookingsByDate.get(cell.iso) ?? 0
                   return (
@@ -543,7 +549,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       type="button"
                       disabled={cell.isPast}
                       onClick={() => onPickDateForSchedule(cell.iso)}
-                      className={`flex min-h-[54px] flex-col items-center justify-between rounded-lg border p-2 text-center transition duration-150 ${
+                      className={`flex min-h-[46px] flex-col items-center justify-between rounded-lg border p-1.5 text-center transition duration-150 sm:min-h-[54px] sm:p-2 ${
                         !cell.inCurrentMonth
                           ? 'border-transparent bg-transparent text-[#D0CEC7]'
                           : cell.isPast
@@ -555,15 +561,22 @@ export const HomePage: React.FC<HomePageProps> = ({
                     >
                       <span className="font-mono-code text-xs font-bold">{cell.dayNum}</span>
                       {cell.inCurrentMonth && !cell.isPast && (
-                        <span
-                          className={`font-mono-code rounded px-1.5 py-0.5 text-[9px] font-semibold ${
-                            bookedCount > 0
-                              ? 'bg-[#111111] text-white'
-                              : 'bg-[#F2F1EC] text-[#57564F]'
-                          }`}
-                        >
-                          {bookedCount > 0 ? `${bookedCount} isi` : 'Kosong'}
-                        </span>
+                        <>
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full sm:hidden ${
+                              bookedCount > 0 ? 'bg-[#111111]' : 'bg-[#16A34A]'
+                            }`}
+                          />
+                          <span
+                            className={`font-mono-code hidden rounded px-1.5 py-0.5 text-[9px] font-semibold sm:inline-block ${
+                              bookedCount > 0
+                                ? 'bg-[#111111] text-white'
+                                : 'bg-[#F2F1EC] text-[#57564F]'
+                            }`}
+                          >
+                            {bookedCount > 0 ? `${bookedCount} isi` : 'Kosong'}
+                          </span>
+                        </>
                       )}
                     </button>
                   )
