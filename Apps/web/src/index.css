@@ -3,36 +3,41 @@
 @layer base {
   :root {
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    /* Swiss Sport Utility Tokens */
-    --bg-canvas: #fafbfd;
-    --bg-surface: #ffffff;
-    --bg-subtle: #f3f5f8;
-    --border-subtle: #e2e8f0;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
-    --accent-primary: #0055a5;
-    --accent-hover: #004488;
-    --accent-tint: #eff6ff;
+    /* Swiss Editorial / Tactile Minimalism Tokens (90-10 Neutral + Single Cobalt Accent) */
+    --bg-canvas: #F9F9F8;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F2F1EC;
+    --border-hairline: #E6E5E0;
+    --border-strong: #D0CEC7;
+    --ink-primary: #111111;
+    --ink-secondary: #57564F;
+    --ink-muted: #85847C;
+    --accent-primary: #0057FF;
+    --accent-hover: #0043C7;
+    --accent-soft: #EEF4FF;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
   }
 
   body {
     background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    color: var(--ink-primary);
     overflow-x: hidden;
+    text-rendering: optimizeLegibility;
   }
 
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
-  select:focus-visible {
+  select:focus-visible,
+  textarea:focus-visible {
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
   }
@@ -63,7 +68,7 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

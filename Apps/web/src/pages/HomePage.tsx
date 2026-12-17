@@ -1,13 +1,14 @@
 import React, { useMemo, useState } from 'react'
 import {
   ArrowRight,
+  ArrowUpRight,
   CalendarDays,
-  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   MapPin,
-  Wrench,
 } from 'lucide-react'
-import { SPORT_MODES } from '../data/media'
+import { getSportModeMeta, SPORT_MODES } from '../data/media'
 import type {
   BookingRecord,
   MultipurposeCourt,
@@ -16,81 +17,78 @@ import type {
   SportMode,
   UserAccount,
 } from '../types'
-import { computeCourtSlots, formatDateISO } from '../lib/store'
+import { computeCourtSlots, formatDateISO, getMonthCalendarDays } from '../lib/store'
 
 interface HomePageProps {
   court: MultipurposeCourt
   bookings: BookingRecord[]
   overrides: ScheduleOverride[]
   currentUser: UserAccount | null
+  selectedMode: SportMode
+  onSelectMode: (mode: SportMode) => void
   onNavigate: (page: PageRoute) => void
   onPickDateForSchedule: (dateISO: string) => void
+  onPickSlotToBook: (dateISO: string, hour: number, mode: SportMode) => void
   onPickModeForBooking: (mode: SportMode) => void
-  onPickQuickSlot: (dateISO: string, mode: SportMode, hour: number) => void
 }
 
 const DAY_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']
-const MONTH_SHORT = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
+const MONTH_NAMES = [
+  'Januari',
+  'Februari',
+  'Maret',
+  'April',
   'Mei',
-  'Jun',
-  'Jul',
-  'Agu',
-  'Sep',
-  'Okt',
-  'Nov',
-  'Des',
+  'Juni',
+  'Juli',
+  'Agustus',
+  'September',
+  'Oktober',
+  'November',
+  'Desember',
 ]
-
-function buildNext7Days(): {
-  iso: string
-  dayLabel: string
-  dayNum: number
-  monthLabel: string
-  isToday: boolean
-}[] {
-  const out = []
-  const base = new Date()
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i)
-    out.push({
-      iso: formatDateISO(d),
-      dayLabel: i === 0 ? 'Hari ini' : DAY_SHORT[d.getDay()],
-      dayNum: d.getDate(),
-      monthLabel: MONTH_SHORT[d.getMonth()],
-      isToday: i === 0,
-    })
-  }
-  return out
-}
 
 export const HomePage: React.FC<HomePageProps> = ({
   court,
   bookings,
   overrides,
   currentUser,
+  selectedMode,
+  onSelectMode,
   onNavigate,
   onPickDateForSchedule,
+  onPickSlotToBook,
   onPickModeForBooking,
-  onPickQuickSlot,
 }) => {
-  const next7Days = useMemo(() => buildNext7Days(), [])
-  const [quickDate, setQuickDate] = useState<string>(() => next7Days[0].iso)
-  const [quickMode, setQuickMode] = useState<SportMode>('basketball')
-  const [previewMode, setPreviewMode] = useState<SportMode>('basketball')
+  const today = useMemo(() => new Date(), [])
+  const todayISO = formatDateISO(today)
+
+  // 7-day rolling strip (Hick's Law — concise immediate choices)
+  const upcomingDays = useMemo(() => {
+    return Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i)
+      return {
+        iso: formatDateISO(d),
+        dayName: i === 0 ? 'Hari ini' : DAY_SHORT[d.getDay()],
+        dayNum: d.getDate(),
+      }
+    })
+  }, [today])
+
+  const [quickDate, setQuickDate] = useState<string>(todayISO)
+  const [calYear, setCalYear] = useState(today.getFullYear())
+  const [calMonth, setCalMonth] = useState(today.getMonth())
 
   const quickSlots = useMemo(
     () => computeCourtSlots(court, quickDate, bookings, overrides, currentUser?.id ?? null),
     [court, quickDate, bookings, overrides, currentUser?.id],
   )
 
-  const openSlotsSelectedDay = quickSlots.filter((s) => s.state === 'available').length
-  const totalDailySlots = court.close_hour - court.open_hour
+  const openSlotsCount = quickSlots.filter((s) => s.state === 'available').length
+  const totalSlotsCount = court.close_hour - court.open_hour
+  const activeModeMeta = getSportModeMeta(selectedMode)
 
-  // Gestalt time-of-day grouping (Miller's Law chunking)
+  // Gestalt + Miller's Law: chunk 13 hourly slots into 3 readable periods
   const slotGroups = useMemo(
     () => [
       { label: 'Pagi', range: '06:00–11:00', items: quickSlots.filter((s) => s.hour < 11) },
@@ -104,313 +102,320 @@ export const HomePage: React.FC<HomePageProps> = ({
     [quickSlots],
   )
 
-  const activePreview = SPORT_MODES.find((m) => m.id === previewMode) ?? SPORT_MODES[0]
+  const calendarCells = useMemo(
+    () => getMonthCalendarDays(calYear, calMonth),
+    [calYear, calMonth],
+  )
+
+  const bookingsByDate = useMemo(() => {
+    const map = new Map<string, number>()
+    for (const b of bookings) {
+      if (b.status === 'active' || b.status === 'checked_in') {
+        map.set(b.booking_date, (map.get(b.booking_date) ?? 0) + 1)
+      }
+    }
+    return map
+  }, [bookings])
+
+  const prevMonth = () => {
+    if (calMonth === 0) {
+      setCalMonth(11)
+      setCalYear((y) => y - 1)
+    } else {
+      setCalMonth((m) => m - 1)
+    }
+  }
+
+  const nextMonth = () => {
+    if (calMonth === 11) {
+      setCalMonth(0)
+      setCalYear((y) => y + 1)
+    } else {
+      setCalMonth((m) => m + 1)
+    }
+  }
 
   return (
     <div className="w-full">
-      {/* SECTION 1: Compact Live Utility Header + Above-the-Fold Quick Slot Matrix */}
-      <section className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-10">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-md border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A]">
+      {/* SECTION 1: Asymmetric 7:5 Swiss Editorial Hero + Live Interactive Slot Matrix */}
+      <section className="border-b border-[#E6E5E0] bg-[#F9F9F8]">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 pt-10 pb-14 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-12 lg:pt-14 lg:pb-16">
+          {/* Left 7 Cols: Clear Thesis, Mode Selector, Direct Action */}
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E6E5E0] bg-white px-3 py-1">
               <span
                 className={`h-2 w-2 rounded-full ${
                   court.status === 'active' ? 'bg-[#16A34A]' : 'bg-[#DC2626]'
                 }`}
               />
-              <span>
-                {court.status === 'active'
-                  ? 'Lapangan Serbaguna Aktif'
-                  : 'Lapangan dalam Pemeliharaan'}
+              <span className="font-mono-code text-[11px] font-medium text-[#57564F]">
+                GOR BINUS @MALANG · 06:00–19:00 WIB
               </span>
-              <span className="text-[#CBD5E1]">·</span>
-              <span className="font-mono-code text-[#475569]">06:00–19:00 WIB</span>
             </div>
 
-            <h1 className="mt-4 text-3xl leading-[1.12] font-extrabold tracking-[-0.03em] text-[#0F172A] sm:text-4xl lg:text-[42px]">
-              Booking Lapangan Serbaguna GOR BINUS @Malang.
+            <h1 className="mt-5 max-w-xl text-4xl leading-[1.06] font-extrabold tracking-[-0.035em] text-[#111111] sm:text-5xl">
+              Pesan lapangan serbaguna kampus tanpa bentrok.
             </h1>
 
-            <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[#475569]">
-              Satu ruang lapangan serbaguna untuk Basket, Futsal, Voli, dan Bulu Tangkis. Pilih
-              mode olahraga, tanggal, lalu klik jam kosong di bawah untuk langsung mengunci sesi 1
-              jam tanpa bentrok.
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#57564F] sm:text-[15px]">
+              Satu arena untuk Basket, Futsal, Voli, dan Bulu Tangkis. Pilih jam kosong di sebelah,
+              kunci slot 1 jam untuk timmu, lalu tunjukkan QR ke petugas GOR.
             </p>
-          </div>
 
-          {/* Live Numeric Readout (Swiss Metric Bar) */}
-          <div className="flex shrink-0 items-stretch divide-x divide-[#E2E8F0] rounded-lg border border-[#E2E8F0] bg-white">
-            <div className="px-4 py-3">
-              <div className="text-[11px] font-medium text-[#64748B]">Slot Kosong</div>
-              <div className="tabular-nums mt-0.5 text-2xl font-extrabold text-[#0055A5]">
-                {openSlotsSelectedDay}
-                <span className="text-sm font-semibold text-[#94A3B8]">/{totalDailySlots}</span>
+            {/* 4 Mode Selector Pills */}
+            <div className="mt-7">
+              <div className="font-mono-code text-[11px] font-medium text-[#85847C] uppercase">
+                Pilih Mode Permainan
+              </div>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {SPORT_MODES.map((m) => {
+                  const active = m.id === selectedMode
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => onSelectMode(m.id)}
+                      className={`h-10 rounded-lg border px-4 text-xs font-semibold transition duration-150 active:scale-[0.98] ${
+                        active
+                          ? 'border-[#111111] bg-[#111111] text-white'
+                          : 'border-[#E6E5E0] bg-white text-[#57564F] hover:border-[#111111] hover:text-[#111111]'
+                      }`}
+                    >
+                      {m.shortLabel}
+                    </button>
+                  )
+                })}
               </div>
             </div>
-            <div className="px-4 py-3">
-              <div className="text-[11px] font-medium text-[#64748B]">Biaya Civitas</div>
-              <div className="mt-0.5 text-2xl font-extrabold tracking-tight text-[#15803D]">
-                Gratis
-              </div>
+
+            {/* Primary CTA Pair */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate(currentUser ? 'booking' : 'auth')}
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#0057FF] px-5 text-xs font-semibold text-white transition duration-150 hover:bg-[#0043C7] active:scale-[0.98]"
+              >
+                <span>{currentUser ? 'Booking Lapangan Sekarang' : 'Masuk untuk Booking'}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('jadwal')}
+                className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#E6E5E0] bg-white px-5 text-xs font-semibold text-[#111111] transition duration-150 hover:border-[#111111] active:scale-[0.98]"
+              >
+                <CalendarDays className="h-4 w-4 text-[#57564F]" />
+                <span>Lihat Jadwal Harian</span>
+              </button>
             </div>
-            <div className="hidden px-4 py-3 sm:block">
-              <div className="text-[11px] font-medium text-[#64748B]">Check-In QR</div>
-              <div className="tabular-nums mt-0.5 text-2xl font-extrabold text-[#0F172A]">
-                15 <span className="text-xs font-semibold text-[#64748B]">mnt</span>
+
+            {/* Compact Real Operational Facts (Hairline strip, zero fake numbers) */}
+            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[#E6E5E0] pt-6">
+              <div>
+                <div className="font-mono-code text-2xl font-bold tracking-tight text-[#111111]">
+                  {openSlotsCount}
+                  <span className="text-sm font-medium text-[#85847C]"> dari {totalSlotsCount}</span>
+                </div>
+                <div className="mt-1 text-xs text-[#57564F]">Slot kosong tanggal dipilih</div>
+              </div>
+              <div>
+                <div className="font-mono-code text-2xl font-bold tracking-tight text-[#111111]">
+                  Rp 0
+                </div>
+                <div className="mt-1 text-xs text-[#57564F]">Gratis khusus sivitas BINUS</div>
+              </div>
+              <div>
+                <div className="font-mono-code text-2xl font-bold tracking-tight text-[#111111]">
+                  15 mnt
+                </div>
+                <div className="mt-1 text-xs text-[#57564F]">Batas check-in QR di GOR</div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* ABOVE-THE-FOLD LIVE QUICK-BOOKING MATRIX (Hick + Fitts + Jakob + Gestalt) */}
-        <div className="mt-8 rounded-lg border border-[#E2E8F0] bg-white">
-          {/* Top Control Bar: Sport Mode Pills + Full Schedule Link */}
-          <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] p-4 sm:flex-row sm:items-center sm:px-6">
-            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Pilih mode olahraga">
-              {SPORT_MODES.map((m) => {
-                const active = quickMode === m.id
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setQuickMode(m.id)}
-                    className={`h-9 rounded-md px-3.5 text-xs font-bold transition duration-150 ${
-                      active
-                        ? 'bg-[#0055A5] text-white'
-                        : 'border border-[#E2E8F0] bg-white text-[#334155] hover:border-[#94A3B8] hover:text-[#0F172A]'
-                    }`}
-                  >
-                    {m.shortLabel}
-                  </button>
-                )
-              })}
+          {/* Right 5 Cols: Live Interactive Availability Matrix (Show, don't just tell) */}
+          <div className="rounded-xl border border-[#E6E5E0] bg-white p-5 lg:col-span-5">
+            <div className="flex items-center justify-between gap-2 border-b border-[#E6E5E0] pb-3.5">
+              <div>
+                <div className="font-mono-code text-[11px] font-semibold text-[#0057FF] uppercase">
+                  Jadwal Live · {activeModeMeta.shortLabel}
+                </div>
+                <div className="mt-0.5 text-sm font-bold text-[#111111]">
+                  Klik jam kosong untuk langsung booking
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onPickDateForSchedule(quickDate)}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#57564F] transition hover:text-[#111111]"
+              >
+                <span>Detail</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onPickDateForSchedule(quickDate)}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0055A5] transition hover:underline"
-            >
-              <CalendarDays className="h-4 w-4" />
-              <span>Lihat Detail Jadwal</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-
-          {/* 7-Day Horizontal Date Strip (Fitts's Law >= 44px targets) */}
-          <div className="border-b border-[#E2E8F0] bg-[#FAFBFD] px-4 py-3 sm:px-6">
-            <div className="no-scrollbar flex gap-2 overflow-x-auto">
-              {next7Days.map((d) => {
-                const selected = quickDate === d.iso
+            {/* 7-Day Horizontal Date Strip */}
+            <div className="no-scrollbar mt-4 flex gap-1.5 overflow-x-auto pb-1">
+              {upcomingDays.map((d) => {
+                const selected = d.iso === quickDate
                 return (
                   <button
                     key={d.iso}
                     type="button"
                     onClick={() => setQuickDate(d.iso)}
-                    className={`flex min-w-[82px] shrink-0 flex-col items-center justify-center rounded-md border px-3 py-2 text-center transition duration-150 ${
+                    className={`flex min-w-[60px] flex-1 flex-col items-center rounded-lg border py-2 transition duration-150 active:scale-[0.98] ${
                       selected
-                        ? 'border-[#0055A5] bg-[#0055A5] text-white'
-                        : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#94A3B8]'
+                        ? 'border-[#0057FF] bg-[#0057FF] text-white'
+                        : 'border-[#E6E5E0] bg-[#F9F9F8] text-[#111111] hover:border-[#111111]'
                     }`}
                   >
                     <span
-                      className={`text-[10px] font-semibold ${
-                        selected ? 'text-white/80' : 'text-[#64748B]'
+                      className={`text-[10px] font-medium ${
+                        selected ? 'text-white/85' : 'text-[#85847C]'
                       }`}
                     >
-                      {d.dayLabel}
+                      {d.dayName}
                     </span>
-                    <span className="tabular-nums mt-0.5 text-sm font-extrabold">
-                      {d.dayNum} {d.monthLabel}
-                    </span>
+                    <span className="font-mono-code mt-0.5 text-sm font-bold">{d.dayNum}</span>
                   </button>
                 )
               })}
             </div>
-          </div>
 
-          {/* Maintenance Alert if Active */}
-          {court.status !== 'active' && (
-            <div className="mx-4 mt-4 flex items-center gap-2.5 rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs font-semibold text-[#991B1B] sm:mx-6">
-              <Wrench className="h-4 w-4 shrink-0" />
-              <span>
-                Lapangan sedang tidak beroperasi: {court.maintenance_note || 'Pemeliharaan rutin.'}
-              </span>
-            </div>
-          )}
-
-          {/* Gestalt-Grouped Slot Matrix (Pagi / Siang / Sore) */}
-          <div className="divide-y divide-[#F1F5F9] p-4 sm:p-6">
-            {slotGroups.map((group) => (
-              <div
-                key={group.label}
-                className="grid grid-cols-1 gap-3 py-4 first:pt-0 last:pb-0 md:grid-cols-12 md:items-start"
-              >
-                <div className="md:col-span-2 md:pt-2">
-                  <div className="text-xs font-extrabold text-[#0F172A]">{group.label}</div>
-                  <div className="font-mono-code mt-0.5 text-[11px] text-[#64748B]">
-                    {group.range}
+            {/* Chunked Slot Matrix: Pagi, Siang, Sore */}
+            <div className="mt-4 space-y-4">
+              {slotGroups.map((group) => (
+                <div key={group.label}>
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-[11px] font-semibold text-[#57564F]">{group.label}</span>
+                    <span className="font-mono-code text-[10px] text-[#85847C]">
+                      {group.range} WIB
+                    </span>
                   </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:col-span-10 lg:grid-cols-5">
-                  {group.items.map((slot) => {
-                    const isAvailable = slot.state === 'available'
-                    const isMine = slot.state === 'my_booking'
-                    return (
-                      <button
-                        key={slot.hour}
-                        type="button"
-                        disabled={!isAvailable}
-                        onClick={() => onPickQuickSlot(quickDate, quickMode, slot.hour)}
-                        className={`flex min-h-[52px] flex-col items-start justify-center rounded-md border px-3 py-2 text-left transition duration-150 ${
-                          isAvailable
-                            ? 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0055A5] hover:bg-[#EFF6FF]'
-                            : isMine
-                              ? 'cursor-default border-[#BFDBFE] bg-[#EFF6FF] text-[#0055A5]'
-                              : 'cursor-not-allowed border-[#F1F5F9] bg-[#F3F5F8] text-[#94A3B8]'
-                        }`}
-                      >
-                        <span className="font-mono-code text-xs font-bold">{slot.label}</span>
-                        <span
-                          className={`mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold ${
-                            isAvailable
-                              ? 'text-[#15803D]'
-                              : isMine
-                                ? 'text-[#0055A5]'
-                                : 'text-[#94A3B8]'
+                  <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                    {group.items.map((slot) => {
+                      const available = slot.state === 'available'
+                      return (
+                        <button
+                          key={slot.hour}
+                          type="button"
+                          disabled={!available}
+                          onClick={() => onPickSlotToBook(quickDate, slot.hour, selectedMode)}
+                          className={`flex h-11 flex-col items-start justify-center rounded-lg border px-2.5 text-left transition duration-150 ${
+                            available
+                              ? 'border-[#E6E5E0] bg-white text-[#111111] hover:border-[#0057FF] hover:bg-[#EEF4FF] active:scale-[0.98]'
+                              : slot.state === 'my_booking'
+                                ? 'cursor-not-allowed border-[#0057FF]/30 bg-[#EEF4FF] text-[#0057FF]'
+                                : 'cursor-not-allowed border-transparent bg-[#F2F1EC] text-[#85847C]'
                           }`}
                         >
-                          {isAvailable && <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />}
-                          {isAvailable
-                            ? 'Tersedia'
-                            : isMine
-                              ? 'Tiket Saya'
-                              : slot.state === 'maintenance'
-                                ? 'Maintenance'
-                                : slot.state === 'past'
-                                  ? 'Lewat'
-                                  : 'Terisi'}
-                        </span>
-                      </button>
-                    )
-                  })}
+                          <span className="font-mono-code text-xs font-semibold leading-none">
+                            {String(slot.hour).padStart(2, '0')}:00
+                          </span>
+                          <span
+                            className={`mt-1 text-[10px] font-medium leading-none ${
+                              available
+                                ? 'text-[#15803D]'
+                                : slot.state === 'my_booking'
+                                  ? 'text-[#0057FF]'
+                                  : 'text-[#85847C]'
+                            }`}
+                          >
+                            {available
+                              ? 'Kosong'
+                              : slot.state === 'my_booking'
+                                ? 'Tiketmu'
+                                : slot.state === 'maintenance'
+                                  ? 'Tutup'
+                                  : slot.state === 'past'
+                                    ? 'Lewat'
+                                    : 'Terisi'}
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Bottom Utility Footer inside Matrix */}
-          <div className="flex flex-col justify-between gap-3 border-t border-[#E2E8F0] bg-[#FAFBFD] px-4 py-3 text-xs text-[#64748B] sm:flex-row sm:items-center sm:px-6">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0055A5]" />
-              <span>
-                Klik slot <strong>Tersedia</strong> untuk langsung menuju konfirmasi booking.
-              </span>
+              ))}
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate(currentUser ? 'booking' : 'auth')}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-[#0055A5] px-4 text-xs font-bold text-white transition hover:bg-[#004488]"
-            >
-              <span>{currentUser ? 'Buka Halaman Booking' : 'Masuk untuk Booking'}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
           </div>
         </div>
       </section>
 
-      {/* SECTION 2: Editorial Asymmetric Facility Spec (1 Court, 4 Convertible Modes) */}
-      <section className="border-t border-[#E2E8F0] bg-white py-14">
+      {/* SECTION 2: Asymmetric 8:4 Editorial Facility Preview (Zero 3D Carousel, Zero Slop) */}
+      <section className="border-b border-[#E6E5E0] bg-white py-14 sm:py-18">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <div className="font-mono-code text-[11px] font-bold tracking-wider text-[#0055A5] uppercase">
-                Spesifikasi Fasilitas
+              <div className="font-mono-code text-[11px] font-medium text-[#85847C] uppercase">
+                Fasilitas Arena
               </div>
-              <h2 className="mt-1 text-2xl font-extrabold tracking-[-0.025em] text-[#0F172A]">
-                Satu Ruang Serbaguna, Empat Konfigurasi
+              <h2 className="mt-1.5 text-2xl font-extrabold tracking-[-0.03em] text-[#111111] sm:text-3xl">
+                Satu lapangan, empat setelan perlengkapan.
               </h2>
             </div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
-              <MapPin className="h-3.5 w-3.5 text-[#0055A5]" />
-              <span>{court.location}</span>
+            <div className="inline-flex items-center gap-1.5 text-xs text-[#57564F]">
+              <MapPin className="h-3.5 w-3.5 text-[#0057FF]" />
+              <span>Gedung Olahraga Kampus BINUS @Malang</span>
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-            {/* Left 5 Cols: Clean Editorial Photograph */}
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F3F5F8]">
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* Left 8 Cols: Crisp Editorial Photograph */}
+            <div className="overflow-hidden rounded-xl border border-[#E6E5E0] bg-[#F9F9F8] lg:col-span-8">
+              <div className="aspect-[16/10] w-full overflow-hidden bg-[#111111]">
                 <img
-                  src={activePreview.photo}
-                  alt={activePreview.label}
-                  className="aspect-[4/3] w-full object-cover"
+                  src={activeModeMeta.photo}
+                  alt={activeModeMeta.label}
+                  className="h-full w-full object-cover transition duration-300"
                 />
-                <div className="flex items-center justify-between border-t border-[#E2E8F0] bg-white px-4 py-3">
-                  <div>
-                    <div className="text-sm font-extrabold text-[#0F172A]">
-                      {activePreview.label}
-                    </div>
-                    <div className="text-xs text-[#64748B]">{activePreview.capacity}</div>
+              </div>
+              <div className="flex flex-col justify-between gap-3 border-t border-[#E6E5E0] bg-white p-5 sm:flex-row sm:items-center">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono-code rounded bg-[#F2F1EC] px-2 py-0.5 text-[10px] font-semibold text-[#111111] uppercase">
+                      {activeModeMeta.capacity}
+                    </span>
+                    <span className="text-sm font-bold text-[#111111]">{activeModeMeta.label}</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => onPickModeForBooking(activePreview.id)}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#0055A5] px-3.5 text-xs font-bold text-white transition hover:bg-[#004488]"
-                  >
-                    <span>Booking Mode Ini</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
+                  <p className="mt-1 text-xs text-[#57564F]">{activeModeMeta.equipment}</p>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => onPickModeForBooking(activeModeMeta.id)}
+                  className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-[#111111] px-4 text-xs font-semibold text-white transition duration-150 hover:bg-[#0057FF] active:scale-[0.98]"
+                >
+                  <span>Booking {activeModeMeta.shortLabel}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
               </div>
             </div>
 
-            {/* Right 7 Cols: Crisp Hairline Specification Rows (Zero Card-in-Card) */}
-            <div className="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0] lg:col-span-7">
+            {/* Right 4 Cols: Hairline Mode Spec Switcher */}
+            <div className="flex flex-col divide-y divide-[#E6E5E0] overflow-hidden rounded-xl border border-[#E6E5E0] bg-white lg:col-span-4">
               {SPORT_MODES.map((m, idx) => {
-                const selected = previewMode === m.id
+                const active = m.id === selectedMode
                 return (
-                  <div
+                  <button
                     key={m.id}
-                    onClick={() => setPreviewMode(m.id)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => e.key === 'Enter' && setPreviewMode(m.id)}
-                    className={`flex cursor-pointer flex-col justify-between gap-3 px-4 py-4 transition duration-150 sm:flex-row sm:items-center ${
-                      selected ? 'bg-[#EFF6FF]/60' : 'bg-white hover:bg-[#FAFBFD]'
+                    type="button"
+                    onClick={() => onSelectMode(m.id)}
+                    className={`flex flex-1 flex-col justify-center p-5 text-left transition duration-150 ${
+                      active ? 'bg-[#F9F9F8]' : 'bg-white hover:bg-[#F9F9F8]'
                     }`}
                   >
-                    <div className="flex items-start gap-4">
-                      <span
-                        className={`font-mono-code mt-0.5 text-xs font-bold ${
-                          selected ? 'text-[#0055A5]' : 'text-[#94A3B8]'
-                        }`}
-                      >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono-code text-[11px] font-semibold text-[#85847C]">
                         0{idx + 1}
                       </span>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h3 className="text-sm font-extrabold text-[#0F172A]">{m.label}</h3>
-                          <span className="font-mono-code text-[11px] font-medium text-[#64748B]">
-                            · {m.capacity}
-                          </span>
-                        </div>
-                        <p className="mt-1 text-xs leading-relaxed text-[#475569]">{m.equipment}</p>
-                      </div>
+                      {active && (
+                        <span className="font-mono-code text-[10px] font-semibold text-[#0057FF] uppercase">
+                          Aktif
+                        </span>
+                      )}
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        onPickModeForBooking(m.id)
-                      }}
-                      className="shrink-0 self-start rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#0F172A] transition hover:border-[#0055A5] hover:text-[#0055A5] sm:self-center"
-                    >
-                      Pilih Mode
-                    </button>
-                  </div>
+                    <div className="mt-1.5 text-sm font-bold text-[#111111]">{m.label}</div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#57564F]">{m.equipment}</p>
+                  </button>
                 )
               })}
             </div>
@@ -418,54 +423,154 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* SECTION 3: Minimalist 4-Step Booking Guide (Miller's Law, Clean Hairline Grid) */}
-      <section className="border-t border-[#E2E8F0] bg-[#FAFBFD] py-14">
+      {/* SECTION 3: Cara Booking (Clean 4-Column Hairline Strip, Zero Card-in-Card) */}
+      <section className="border-b border-[#E6E5E0] bg-[#F9F9F8] py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <div className="font-mono-code text-[11px] font-bold tracking-wider text-[#0055A5] uppercase">
-                Alur Reservasi
-              </div>
-              <h2 className="mt-1 text-2xl font-extrabold tracking-[-0.025em] text-[#0F172A]">
-                Cara Booking dalam 4 Langkah
-              </h2>
-            </div>
-            <div className="inline-flex items-center gap-1.5 text-xs text-[#64748B]">
-              <Clock className="h-3.5 w-3.5 text-[#0055A5]" />
-              <span>Konfirmasi instan dengan QR Check-In</span>
-            </div>
+          <div className="font-mono-code text-[11px] font-medium text-[#85847C] uppercase">
+            Cara Booking
           </div>
+          <h2 className="mt-1.5 text-2xl font-extrabold tracking-[-0.03em] text-[#111111]">
+            Empat langkah dari akun hingga scan QR.
+          </h2>
 
-          <ol className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid grid-cols-1 divide-y divide-[#E6E5E0] rounded-xl border border-[#E6E5E0] bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
             {[
               {
                 num: '01',
-                title: 'Masuk & Lengkapi Profil',
-                desc: 'Login akun User Book lalu isi Nama Lengkap, NIM atau NIP, Jurusan, dan No. HP.',
+                title: 'Masuk dan lengkapi profil',
+                desc: 'Daftar akun lalu isi Nama, NIM atau NIP, Jurusan, dan nomor HP aktif.',
               },
               {
                 num: '02',
-                title: 'Pilih Mode & Slot Jam',
-                desc: 'Pilih Basket, Futsal, Voli, atau Bulu Tangkis pada slot 1 jam antara 06:00–19:00 WIB.',
+                title: 'Pilih mode dan jam kosong',
+                desc: 'Satu reservasi mengunci seluruh lapangan selama 1 jam pada 06:00–19:00 WIB.',
               },
               {
                 num: '03',
-                title: 'Simpan Tiket QR',
-                desc: 'Dapatkan kode booking QR resmi beserta pengingat otomatis 15 menit sebelum bermain.',
+                title: 'Terima QR dan pengingat',
+                desc: 'QR tiket langsung terbit. Sistem mengingatkan 15 menit sebelum jadwal main.',
               },
               {
                 num: '04',
-                title: 'Verifikasi di Petugas GOR',
-                desc: 'Tunjukkan QR saat tiba di lapangan agar petugas memverifikasi dan menyelesaikan billing.',
+                title: 'Scan QR ke petugas GOR',
+                desc: 'Petugas lapangan memverifikasi kehadiran dan menutup sesi billing selesai.',
               },
             ].map((step) => (
-              <li key={step.num} className="border-t-2 border-[#0F172A] pt-4">
-                <span className="font-mono-code text-xs font-bold text-[#0055A5]">{step.num}</span>
-                <h3 className="mt-2 text-sm font-extrabold text-[#0F172A]">{step.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{step.desc}</p>
+              <li key={step.num} className="p-5">
+                <div className="font-mono-code text-xs font-bold text-[#0057FF]">{step.num}</div>
+                <h3 className="mt-3 text-sm font-bold text-[#111111]">{step.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#57564F]">{step.desc}</p>
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* SECTION 4: Monthly Calendar Overview (Swiss Timetable Grid) */}
+      <section className="bg-white py-14 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-4">
+              <div className="font-mono-code text-[11px] font-medium text-[#85847C] uppercase">
+                Kalender Bulanan
+              </div>
+              <h2 className="mt-1.5 text-2xl font-extrabold tracking-[-0.03em] text-[#111111]">
+                Rencanakan jadwal latihan timmu lebih awal.
+              </h2>
+              <p className="mt-3 text-xs leading-relaxed text-[#57564F]">
+                Klik tanggal mana pun pada kalender untuk melihat rincian 13 slot jam pada halaman
+                Jadwal.
+              </p>
+
+              <div className="mt-6 space-y-2 border-t border-[#E6E5E0] pt-5 text-xs text-[#57564F]">
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#0057FF]" />
+                  <span>Hari ini</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#111111]" />
+                  <span>Ada sesi terpesan</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-sm border border-[#E6E5E0] bg-white" />
+                  <span>Seluruh 13 slot kosong</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-[#E6E5E0] bg-[#F9F9F8] p-5 lg:col-span-8">
+              <div className="flex items-center justify-between border-b border-[#E6E5E0] pb-4">
+                <div className="flex items-center gap-2">
+                  <Clock className="h-4 w-4 text-[#0057FF]" />
+                  <h3 className="text-base font-bold text-[#111111]">
+                    {MONTH_NAMES[calMonth]} {calYear}
+                  </h3>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={prevMonth}
+                    aria-label="Bulan sebelumnya"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E6E5E0] bg-white text-[#111111] transition duration-150 hover:border-[#111111] active:scale-[0.98]"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextMonth}
+                    aria-label="Bulan berikutnya"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E6E5E0] bg-white text-[#111111] transition duration-150 hover:border-[#111111] active:scale-[0.98]"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-[#85847C]">
+                {DAY_SHORT.map((d) => (
+                  <div key={d} className="py-1">
+                    {d}
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-1 grid grid-cols-7 gap-1.5">
+                {calendarCells.map((cell) => {
+                  const bookedCount = bookingsByDate.get(cell.iso) ?? 0
+                  return (
+                    <button
+                      key={cell.iso}
+                      type="button"
+                      disabled={cell.isPast}
+                      onClick={() => onPickDateForSchedule(cell.iso)}
+                      className={`flex min-h-[54px] flex-col items-center justify-between rounded-lg border p-2 text-center transition duration-150 ${
+                        !cell.inCurrentMonth
+                          ? 'border-transparent bg-transparent text-[#D0CEC7]'
+                          : cell.isPast
+                            ? 'cursor-not-allowed border-transparent bg-[#F2F1EC]/70 text-[#85847C]'
+                            : cell.isToday
+                              ? 'border-[#0057FF] bg-[#EEF4FF] text-[#0057FF] hover:bg-[#DBEAFE] active:scale-[0.98]'
+                              : 'border-[#E6E5E0] bg-white text-[#111111] hover:border-[#111111] active:scale-[0.98]'
+                      }`}
+                    >
+                      <span className="font-mono-code text-xs font-bold">{cell.dayNum}</span>
+                      {cell.inCurrentMonth && !cell.isPast && (
+                        <span
+                          className={`font-mono-code rounded px-1.5 py-0.5 text-[9px] font-semibold ${
+                            bookedCount > 0
+                              ? 'bg-[#111111] text-white'
+                              : 'bg-[#F2F1EC] text-[#57564F]'
+                          }`}
+                        >
+                          {bookedCount > 0 ? `${bookedCount} isi` : 'Kosong'}
+                        </span>
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
