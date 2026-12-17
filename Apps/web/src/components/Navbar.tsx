@@ -71,13 +71,13 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <div className="sticky top-0 z-40 w-full">
-      {/* 15-Minute Check-In Reminder Top Bar */}
+      {/* 15-Minute Check-In Reminder Top Bar (Cheerful Pastel Mint / Sky) */}
       {nextActiveBooking && (
         <div
           className={`border-b px-4 py-2 text-xs font-medium ${
             nextActiveBooking.info.isCheckInWindow
-              ? 'border-[#0057FF] bg-[#0057FF] text-white'
-              : 'border-[#27272A] bg-[#111111] text-[#F9F9F8]'
+              ? 'border-[#BBF7D0] bg-[#DCFCE7] text-[#14532D]'
+              : 'border-[#BAE6FD] bg-[#E0F2FE] text-[#0C4A6E]'
           }`}
         >
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
@@ -85,7 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <BellRing className="h-3.5 w-3.5 shrink-0" />
               {nextActiveBooking.info.isCheckInWindow ? (
                 <span>
-                  <strong>Waktunya Check-In.</strong> Sesi{' '}
+                  <strong>Waktunya Check-In!</strong> Sesi{' '}
                   <span className="font-mono-code font-semibold">
                     {nextActiveBooking.booking.booking_code}
                   </span>{' '}
@@ -110,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('riwayat')}
-              className="rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white transition duration-150 hover:bg-white/25 active:scale-[0.98]"
+              className="rounded-lg bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-[#0C4A6E] transition duration-150 hover:bg-white active:scale-[0.98]"
             >
               Buka QR Tiket →
             </button>
@@ -118,8 +118,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       )}
 
-      {/* Subtle macOS-style Glass Sticky Header */}
-      <header className="border-b border-[#E6E5E0] bg-[#F9F9F8]/88 backdrop-blur-md">
+      {/* Pure White Frosted Header */}
+      <header className="border-b border-[#ECEEF2] bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           {/* Brand */}
           <button
@@ -127,14 +127,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onNavigate('home')}
             className="flex items-center gap-2.5 text-left transition duration-150 active:scale-[0.98]"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#111111] text-sm font-extrabold tracking-tight text-white">
-              B<span className="text-[#0057FF]">.</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E0F2FE] text-sm font-extrabold tracking-tight text-[#0369A1]">
+              B.
             </span>
             <div>
-              <div className="text-sm leading-none font-bold tracking-tight text-[#111111]">
+              <div className="text-sm leading-none font-bold tracking-tight text-[#1F2937]">
                 BINUS @Malang GOR
               </div>
-              <div className="font-mono-code mt-1 text-[10px] font-medium tracking-wider text-[#85847C] uppercase">
+              <div className="font-mono-code mt-1 text-[10px] font-medium tracking-wider text-[#64748B] uppercase">
                 Lapangan Serbaguna
               </div>
             </div>
@@ -153,11 +153,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={() => onNavigate(item.id)}
                     className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold transition duration-150 active:scale-[0.98] ${
                       active
-                        ? 'bg-[#111111] text-white'
-                        : 'text-[#57564F] hover:bg-[#F2F1EC] hover:text-[#111111]'
+                        ? 'bg-[#E0F2FE] text-[#0369A1]'
+                        : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#1F2937]'
                     }`}
                   >
-                    {item.id === 'verifikasi' && <QrCode className="h-3.5 w-3.5" />}
                     <span>{item.label}</span>
                   </button>
                 )
@@ -171,12 +170,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('profil')}
-                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#E6E5E0] bg-white px-3 text-xs font-semibold text-[#111111] transition duration-150 hover:border-[#111111] active:scale-[0.98]"
+                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#ECEEF2] bg-white px-3 text-xs font-semibold text-[#1F2937] transition duration-150 hover:border-[#7DD3FC] hover:bg-[#F0F9FF] active:scale-[0.98]"
                 >
-                  <UserCheck className="h-3.5 w-3.5 text-[#0057FF]" />
+                  <UserCheck className="h-3.5 w-3.5 text-[#0284C7]" />
                   <span className="max-w-[130px] truncate">{currentUser.full_name}</span>
                   {!currentUser.profile_completed && (
-                    <span className="rounded bg-[#FEF3C7] px-1.5 py-0.5 text-[10px] font-semibold text-[#B45309]">
+                    <span className="rounded bg-[#FEF9C3] px-1.5 py-0.5 text-[10px] font-semibold text-[#A16207]">
                       Lengkapi
                     </span>
                   )}
@@ -186,7 +185,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={onLogout}
                   title="Keluar"
                   aria-label="Keluar"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E6E5E0] bg-white text-[#57564F] transition duration-150 hover:border-[#DC2626] hover:text-[#DC2626] active:scale-[0.98]"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#ECEEF2] bg-white text-[#64748B] transition duration-150 hover:border-[#FCA5A5] hover:bg-[#FEF2F2] hover:text-[#DC2626] active:scale-[0.98]"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                 </button>
@@ -195,7 +194,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('auth')}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0057FF] px-4 text-xs font-semibold text-white transition duration-150 hover:bg-[#0043C7] active:scale-[0.98]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0284C7] px-4 text-xs font-semibold text-white transition duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
               >
                 <LogIn className="h-3.5 w-3.5" />
                 <span>Masuk</span>
@@ -208,7 +207,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Buka menu"
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E6E5E0] bg-white text-[#111111] transition duration-150 active:scale-[0.98] md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#ECEEF2] bg-white text-[#1F2937] transition duration-150 active:scale-[0.98] md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -216,7 +215,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="border-t border-[#E6E5E0] bg-white px-4 py-3 md:hidden">
+          <div className="border-t border-[#ECEEF2] bg-white px-4 py-3 md:hidden">
             <div className="flex flex-col gap-1">
               {navItems
                 .filter((i) => i.show)
@@ -230,14 +229,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }}
                     className={`flex h-11 items-center gap-2 rounded-lg px-3.5 text-left text-xs font-semibold transition duration-150 ${
                       currentPage === item.id
-                        ? 'bg-[#111111] text-white'
-                        : 'text-[#57564F] hover:bg-[#F2F1EC]'
+                        ? 'bg-[#E0F2FE] text-[#0369A1]'
+                        : 'text-[#64748B] hover:bg-[#F8FAFC]'
                     }`}
                   >
                     <span>{item.label}</span>
                   </button>
                 ))}
-              <div className="mt-2 border-t border-[#E6E5E0] pt-2.5">
+              <div className="mt-2 border-t border-[#ECEEF2] pt-2.5">
                 {currentUser ? (
                   <div className="flex items-center justify-between gap-2">
                     <button
@@ -246,7 +245,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         onNavigate('profil')
                         setMobileOpen(false)
                       }}
-                      className="text-xs font-semibold text-[#111111]"
+                      className="text-xs font-semibold text-[#1F2937]"
                     >
                       {currentUser.full_name} ·{' '}
                       {currentUser.role === 'gor_verifier' ? 'Petugas GOR' : 'Mahasiswa'}
@@ -257,7 +256,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         onLogout()
                         setMobileOpen(false)
                       }}
-                      className="rounded-lg border border-[#FECACA] px-3 py-2 text-xs font-semibold text-[#B91C1C]"
+                      className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-xs font-semibold text-[#B91C1C]"
                     >
                       Keluar
                     </button>
@@ -269,7 +268,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       onNavigate('auth')
                       setMobileOpen(false)
                     }}
-                    className="h-11 w-full rounded-lg bg-[#0057FF] text-xs font-semibold text-white"
+                    className="h-11 w-full rounded-lg bg-[#0284C7] text-xs font-semibold text-white"
                   >
                     Masuk atau Daftar
                   </button>
@@ -280,10 +279,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         )}
       </header>
 
-      {/* Mobile Bottom Thumb-Zone Navigation (Fitts's Law, md:hidden) */}
+      {/* Mobile Bottom Thumb-Zone Navigation */}
       <nav
         aria-label="Navigasi Mobile"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-[#E6E5E0] bg-white/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-[#ECEEF2] bg-white/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
       >
         <div className="mx-auto grid max-w-md auto-cols-fr grid-flow-col gap-1">
           {navItems
@@ -296,7 +295,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   onClick={() => onNavigate(item.id)}
                   className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1 text-[10px] font-semibold transition duration-150 active:scale-[0.96] ${
-                    active ? 'bg-[#EEF4FF] text-[#0057FF]' : 'text-[#57564F]'
+                    active ? 'bg-[#E0F2FE] text-[#0369A1]' : 'text-[#64748B]'
                   }`}
                 >
                   {item.icon}

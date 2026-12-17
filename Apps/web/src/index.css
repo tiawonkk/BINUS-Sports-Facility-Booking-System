@@ -5,29 +5,34 @@
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    /* Swiss Editorial / Tactile Minimalism Tokens (90-10 Neutral + Single Cobalt Accent) */
-    --bg-canvas: #F9F9F8;
+    /* Pure White + Joyful Pastel Campus Palette */
+    --bg-canvas: #FFFFFF;
     --bg-surface: #FFFFFF;
-    --bg-subtle: #F2F1EC;
-    --border-hairline: #E6E5E0;
-    --border-strong: #D0CEC7;
-    --ink-primary: #111111;
-    --ink-secondary: #57564F;
-    --ink-muted: #85847C;
-    --accent-primary: #0057FF;
-    --accent-hover: #0043C7;
-    --accent-soft: #EEF4FF;
+    --border-hairline: #ECEEF2;
+    --ink-primary: #1F2937;
+    --ink-secondary: #64748B;
+
+    --pastel-sky-bg: #E0F2FE;
+    --pastel-sky-fg: #0284C7;
+    --pastel-mint-bg: #DCFCE7;
+    --pastel-mint-fg: #15803D;
+    --pastel-peach-bg: #FFEDD5;
+    --pastel-peach-fg: #C2410C;
+    --pastel-lavender-bg: #EDE9FE;
+    --pastel-lavender-fg: #6D28D9;
+    --pastel-butter-bg: #FEF9C3;
+    --pastel-butter-fg: #A16207;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: var(--bg-canvas);
+    background-color: #FFFFFF;
     color: var(--ink-primary);
   }
 
   body {
-    background-color: var(--bg-canvas);
+    background-color: #FFFFFF;
     color: var(--ink-primary);
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
@@ -38,7 +43,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--accent-primary);
+    outline: 2px solid #38BDF8;
     outline-offset: 2px;
   }
 }
@@ -59,6 +64,10 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.stage-perspective {
+  perspective: 1200px;
 }
 
 @media (prefers-reduced-motion: reduce) {

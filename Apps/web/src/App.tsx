@@ -106,7 +106,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F9F9F8] text-[#111111]">
+    <div className="flex min-h-screen flex-col bg-white text-[#1F2937]">
       <Navbar
         currentPage={currentPage}
         onNavigate={navigate}
@@ -226,20 +226,20 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-[#E6E5E0] bg-[#F9F9F8] pt-8 pb-24 md:pb-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 text-xs text-[#57564F] sm:flex-row sm:items-center sm:px-6">
+      <footer className="border-t border-[#ECEEF2] bg-white pt-8 pb-24 md:pb-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 text-xs text-[#64748B] sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded bg-[#111111] text-[11px] font-extrabold text-white">
-              B<span className="text-[#0057FF]">.</span>
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#E0F2FE] text-[11px] font-extrabold text-[#0369A1]">
+              B.
             </span>
-            <span className="font-semibold text-[#111111]">
+            <span className="font-semibold text-[#1F2937]">
               BINUS @Malang GOR · Lapangan Serbaguna
             </span>
           </div>
-          <div className="font-mono-code flex flex-wrap items-center gap-3 text-[11px] text-[#85847C]">
+          <div className="font-mono-code flex flex-wrap items-center gap-3 text-[11px] text-[#64748B]">
             <span>06:00–19:00 WIB</span>
             <span>·</span>
-            <span>CHECK-IN QR 15 MENIT SEBELUM MULAI</span>
+            <span>Check-In QR 15 Menit Sebelum Mulai</span>
           </div>
         </div>
       </footer>
