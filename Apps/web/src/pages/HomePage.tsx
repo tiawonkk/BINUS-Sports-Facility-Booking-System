@@ -293,7 +293,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               gratis untuk mahasiswa, dosen, dan staf.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <button type="button" onClick={goBook} className="btn btn-primary">
+              <button type="button" onClick={goBook} className="btn btn-accent">
                 Pesan lapangan
               </button>
               <button type="button" onClick={() => onNavigate('jadwal')} className="btn btn-secondary">
@@ -644,7 +644,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={goBook}
-              className="btn bg-ground text-ink hover:bg-white"
+              className="btn btn-accent"
             >
               Pesan lapangan
             </button>

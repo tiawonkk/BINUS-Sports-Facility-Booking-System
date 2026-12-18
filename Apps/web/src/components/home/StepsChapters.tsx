@@ -242,7 +242,7 @@ export const StepsChapters: React.FC = () => {
         }`}
         aria-hidden="true"
       >
-        <div className="relative rounded-full bg-ink p-1.5 text-white shadow-[0_12px_32px_-12px_rgb(18_48_42/0.45)]">
+        <div className="relative rounded-full bg-ink p-1.5 text-white shadow-[0_12px_32px_-12px_rgb(17_17_17/0.45)]">
           <div className="relative grid grid-cols-4">
             <span
               ref={tick}

@@ -51,6 +51,7 @@ export default function App() {
   const [selectedDate, setSelectedDate] = useState<string>(() => formatDateISO())
   const [selectedMode, setSelectedMode] = useState<SportMode>('basketball')
   const [preselectedHour, setPreselectedHour] = useState<number | null>(null)
+  const [verifyCode, setVerifyCode] = useState<string | null>(null)
 
   const navigate = useCallback((page: PageRoute) => {
     setCurrentPage(page)
@@ -80,8 +81,23 @@ export default function App() {
 
   useEffect(() => {
     void refreshData()
-    void restoreSessionUser().then((u) => setCurrentUser(u))
-  }, [refreshData])
+    void restoreSessionUser().then((u) => {
+      setCurrentUser(u)
+      if (u?.role === 'gor_verifier' && (currentPage === 'home' || currentPage === 'booking' || currentPage === 'riwayat')) {
+        navigate('jadwal')
+      }
+    })
+  }, [refreshData]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Keep staff accounts off booker-only pages (Beranda, Pesan, Riwayat)
+  useEffect(() => {
+    if (
+      currentUser?.role === 'gor_verifier' &&
+      (currentPage === 'home' || currentPage === 'booking' || currentPage === 'riwayat')
+    ) {
+      navigate('jadwal')
+    }
+  }, [currentUser, currentPage, navigate])
 
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) return
@@ -184,6 +200,11 @@ export default function App() {
               setPreselectedHour(hour)
               navigate('booking')
             }}
+            onRefreshData={refreshData}
+            onOpenVerifyCode={(code) => {
+              setVerifyCode(code)
+              navigate('verifikasi')
+            }}
           />
         )}
 
@@ -222,6 +243,8 @@ export default function App() {
             court={court}
             bookings={bookings}
             currentUser={currentUser}
+            initialCode={verifyCode}
+            onClearInitialCode={() => setVerifyCode(null)}
             onRefreshData={refreshData}
             onNavigate={navigate}
           />

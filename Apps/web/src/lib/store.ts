@@ -248,7 +248,7 @@ export async function fetchAllData(): Promise<{
     supabase.from('sports_facilities').select('*').eq('id', 'gor-serbaguna').maybeSingle(),
     supabase
       .from('bookings')
-      .select('*, users:user_id(full_name, identifier, department, phone)')
+      .select('*, users:user_id(full_name, identifier, email, department, phone)')
       .order('booking_date', { ascending: true })
       .order('slot_hour', { ascending: true }),
     supabase.from('schedule_overrides').select('*').order('created_at', { ascending: false }),
@@ -270,6 +270,7 @@ export async function fetchAllData(): Promise<{
     const u = row.users as {
       full_name?: string
       identifier?: string
+      email?: string | null
       department?: string | null
       phone?: string | null
     } | null
@@ -279,6 +280,7 @@ export async function fetchAllData(): Promise<{
       user_id: String(row.user_id),
       user_name: u?.full_name ?? 'Pengguna',
       user_identifier: u?.identifier ?? '-',
+      user_email: u?.email ?? null,
       user_department: u?.department ?? null,
       user_phone: u?.phone ?? null,
       facility_id: String(row.facility_id),
@@ -444,6 +446,7 @@ export async function createReservation(params: {
       user_id: params.user.id,
       user_name: params.user.full_name,
       user_identifier: params.user.identifier,
+      user_email: params.user.email,
       user_department: params.user.department,
       user_phone: params.user.phone,
       facility_id: params.court.id,
@@ -489,6 +492,7 @@ export async function lookupBookingByCode(
   const u = row.users as {
     full_name?: string
     identifier?: string
+    email?: string | null
     department?: string | null
     phone?: string | null
   } | null
@@ -501,6 +505,7 @@ export async function lookupBookingByCode(
       user_id: String(row.user_id),
       user_name: u?.full_name ?? 'Pengguna',
       user_identifier: u?.identifier ?? '-',
+      user_email: u?.email ?? null,
       user_department: u?.department ?? null,
       user_phone: u?.phone ?? null,
       facility_id: String(row.facility_id),

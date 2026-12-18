@@ -1,8 +1,8 @@
 {
   "name": "BeeSports @Malang",
   "short_name": "BeeSports",
-  "theme_color": "#12302A",
-  "background_color": "#F4F4F1",
+  "theme_color": "#FFFFFF",
+  "background_color": "#FFFFFF",
   "display": "standalone",
   "icons": [
     {

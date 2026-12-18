@@ -32,6 +32,8 @@ interface VerifikasiGorPageProps {
   court: MultipurposeCourt
   bookings: BookingRecord[]
   currentUser: UserAccount | null
+  initialCode?: string | null
+  onClearInitialCode?: () => void
   onRefreshData: () => Promise<void>
   onNavigate: (page: PageRoute) => void
 }
@@ -40,6 +42,8 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
   court,
   bookings,
   currentUser,
+  initialCode,
+  onClearInitialCode,
   onRefreshData,
   onNavigate,
 }) => {
@@ -109,6 +113,14 @@ export const VerifikasiGorPage: React.FC<VerifikasiGorPageProps> = ({
   useEffect(() => {
     return () => stopCamera()
   }, [])
+
+  useEffect(() => {
+    if (initialCode && currentUser?.role === 'gor_verifier') {
+      setCodeInput(initialCode)
+      void performLookup(initialCode)
+      onClearInitialCode?.()
+    }
+  }, [initialCode, currentUser?.role]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const performLookup = async (rawCode: string) => {
     setLookupLoading(true)

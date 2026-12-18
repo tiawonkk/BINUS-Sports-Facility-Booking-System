@@ -77,7 +77,7 @@ export const TypingPill: React.FC<{ onActivate: () => void }> = ({ onActivate })
       onFocus={() => (paused.current = true)}
       onBlur={() => (paused.current = false)}
       aria-label="Lihat jam kosong"
-      className="flex h-14 w-[min(520px,calc(100vw-40px))] items-center gap-3 rounded-full border border-line bg-surface/95 pr-2 pl-5 text-left shadow-[0_12px_32px_-12px_rgb(18_48_42/0.25)] backdrop-blur-md transition-[border-color] duration-150 hover:border-line-strong"
+      className="flex h-14 w-[min(520px,calc(100vw-40px))] items-center gap-3 rounded-full border border-line bg-surface/95 pr-2 pl-5 text-left shadow-[0_12px_32px_-12px_rgb(17_17_17/0.2)] backdrop-blur-md transition-[border-color] duration-150 hover:border-line-strong"
     >
       <Search className="h-[18px] w-[18px] shrink-0 text-ink-3" strokeWidth={1.5} />
       <span className="min-w-0 flex-1 truncate text-[15px] text-ink" aria-hidden="true">

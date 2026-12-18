@@ -42,6 +42,7 @@ export interface BookingRecord {
   user_id: string
   user_name: string
   user_identifier: string
+  user_email?: string | null
   user_department: string | null
   user_phone: string | null
   facility_id: string
